@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regras de Circulação - Exames</title>
+
+
+
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Código de Estrada</title>
+
+<button onclick="history.back()" style="padding:10px 20px; border-radius:8px; background-color:#3498db; color:white; border:none; cursor:pointer;">
+  Voltar
+</button>
+
+
+
+
+  <style>
+    /* Aqui vai todo o CSS */
+
+
+     .voltar-btn {
+  display: block;
+  margin: 20px auto;
+  padding: 10px 20px;
+  border-radius: 8px;
+  background-color: #e61b14;
+  color: white;
+  border: noe;
+  cursor: pointer;
+}
+
+
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+    }
+
+    .quiz-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .quiz-box {
+      background-color: #f0f0f0;
+      padding: 20px;
+      border-radius: 10px;
+      flex: 1 1 calc(25% - 20px); /* 4 caixas por linha no PC */
+      box-sizing: border-box;
+      min-width: 200px;
+    }
+
+    @media (max-width: 700px) {
+      .quiz-box {
+        flex: 1 1 calc(50% - 20px); /* 2 caixas por linha no celular */
+      }
+    }
+
+    @media (max-width: 400px) {
+      .quiz-box {
+        flex: 1 1 100%; /* 1 caixa por linha */
+      }
+    }
+  </style>
+</head>
+
+
+<style>
+/* ============================
+   CSS - Estilo Global e Exames
+============================ */
+
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-image: url('IMG/fundo.jpg'); /* coloque o nome da sua imagem */
+    background-size: cover;        /* cobre toda a tela */
+    background-repeat: no-repeat;  /* não repete */
+    background-position: center;   /* centraliza */
+    color: #000;
+    margin: 0;
+    padding: 0;
+
+}
+
+
+
+
+h1 {
+    color: #0033cc;
+    margin-top: 20px;
+}
+.exames-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 20px auto;
+}
+.exame {
+    cursor: pointer;
+    border: 2px solid #000;
+    border-radius: 15px;
+    overflow: hidden;
+    width: 220px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    background-color: #fff;
+}
+.exame img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.exame p {
+    background-color: #0033cc;
+    color: #fff;
+    margin: 0;
+    padding: 10px 0;
+    font-weight: bold;
+    font-size: 16px;
+}
+.exame:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.area-exame {
+    display: none;
+    position: fixed; /* Fixa no centro da tela */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    max-width: 650px;
+    padding: 25px;
+    border: 3px solid red;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    z-index: 999;
+
+    /* 🔹 Fundo com imagem */
+    background-image: url('IMG/temas.jpg'); /* 👉 coloque o nome da imagem aqui */
+    background-size: cover;       /* cobre toda a caixa */
+    background-position: center;  /* centraliza a imagem */
+    background-repeat: no-repeat; /* evita repetição */
+    
+    /* 🔹 Um leve filtro para manter legibilidade */
+    color: #d6c5c5;
+    backdrop-filter: brightness(0.95);
+}
+
+
+
+#pergunta-container h3 {
+    color: #f1f0f0ec;
+}
+.navegacao {
+    margin-top: 20px;
+}
+.navegacao button {
+    background-color: #d8dce400;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 25px;
+    margin: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s;
+}
+.navegacao button:hover {
+    background-color: #ac4fd6ab;
+    transform: scale(1.05);
+}
+.resposta {
+    display: block;
+    width: 90%;
+    margin: 10px auto;
+    padding: 12px;
+    border: 2px solid #f51d01f3;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background-color 0.3s, transform 0.2s;
+    background-color: #25457548;
+    color: #2cda09 ;
+}
+.resposta:hover {
+    background-color: #cce0ff;
+    transform: scale(1.02);
+}
+.resposta-selecionada {
+    background-color: #1ca809 !important;
+    border-color: #001a66;
+}
+#resultado {
+    margin-top: 15px;
+    padding: 10px;
+    border: 2px solid #0033cc;
+    border-radius: 15px;
+    background-color: #6b05dfe7;
+}
+#resultado h3 {
+    color: #dd1919;
+}
+#resultado p {
+    font-size: 18px;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+
+
+
+
+<h1>Exames de Regras de Circulação</h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="exames-container">
+    <div class="exame" onclick="abrirExame(1)">
+        <img src="IMG/fundoexcrculacao.jpg" alt="Exame 1">
+        <p>EXAME 1</p>
+    </div>
+    <div class="exame" onclick="abrirExame(2)">
+        <img src="IMG/fundoexcrculacao.jpg" alt="Exame 2">
+        <p>EXAME 2</p>
+    </div>
+    <div class="exame" onclick="abrirExame(3)">
+        <img src="IMG/fundoexcrculacao.jpg" alt="Exame 3">
+        <p>EXAME 3</p>
+    </div>
+
+
+<div class="exame" onclick="abrirExame(4)">
+    <img src="IMG/fundoexcrculacao.jpg" alt="Exame 4">
+    <p>EXAME 4</p>
+</div>
+
+<div class="exame" onclick="abrirExame(5)">
+    <img src="IMG/fundoexcrculacao.jpg" alt="Exame 5">
+    <p>EXAME 5</p>
+</div>
+
+<div class="exame" onclick="abrirExame(6)">
+    <img src="IMG/fundoexcrculacao.jpg" alt="Exame 6">
+    <p>EXAME 6</p>
+</div>
+
+<div class="exame" onclick="abrirExame(7)">
+    <img src="IMG/fundoexcrculacao.jpg" alt="Exame 7">
+    <p>EXAME 7</p>
+</div>
+
+<div class="exame" onclick="abrirExame(8)">
+    <img src="IMG/fundoexcrculacao.jpg" alt="Exame 8">
+    <p>EXAME 8</p>
+</div>
+
+<div class="exame" onclick="abrirExame(9)">
+    <img src="IMG/fundoexcrculacao.jpg" alt="Exame 9">
+    <p>EXAME 9</p>
+</div>
+
+<div class="exame" onclick="abrirExame(10)">
+    <img src="IMG/fundoexcrculacao.jpg" alt="Exame 10">
+    <p>EXAME 10</p>
+</div>
+
+<div class="exame" onclick="abrirExame(11)">
+    <img src="IMG/fundoexcrculacao.jpg" alt="Exame 11">
+    <p>EXAME 11</p>
+</div>
+
+
+<div class="exame" onclick="abrirExame(12)">
+    <img src="IMG/fundoexcrculacao.jpg" alt="Exame 12">
+    <p>EXAME 12</p>
+</div>
+
+<div class="exame" onclick="abrirExame(13)">
+    <img src="IMG/fundoexcrculacao.jpg" alt="Exame 13">
+    <p>EXAME 13</p>
+</div>
+
+<div class="exame" onclick="abrirExame(14)">
+    <img src="IMG/fundoexcrculacao.jpg" alt="Exame 14">
+    <p>EXAME 14</p>
+</div>
+
+<div class="exame" onclick="abrirExame(15)">
+    <img src="IMG/fundoexcrculacao.jpg" alt="Exame 15">
+    <p>EXAME 15</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+</div>
+
+<div id="area-exame" class="area-exame">
+    <button id="fechar-exame" onclick="fecharExame()" style="position:absolute; top:10px; right:15px; font-size:20px; font-weight:bold; border:none; background:none; cursor:pointer;">&times;</button>
+    <h2 id="titulo-exame">Exame</h2>
+    <div id="pergunta-container"></div>
+    <div class="navegacao">
+        <button onclick="voltarPergunta()">Anterior</button>
+        <button onclick="proximaPergunta()">Próxima</button>
+        <button onclick="terminarExame()">Terminar</button>
+    </div>
+    <div id="resultado" style="display:none;">
+        <h3>Resultado:</h3>
+        <p id="pontuacao"></p>
+    </div>
+</div>
+
+
+<script>
+/* ============================
+   Estrutura dos Exames
+============================ */
+
+
+
+
+/*  ===================================
+    TODOS EXAMES   ESTAO NO LET EXAMES SO ABRR >... NO 277
+======================================
+
+
+
+*/         
+let exames = {
+    
+     1: [
+
+  { pergunta: "1. Qual é a principal função das regras de circulação?", respostas: ["Garantir a segurança rodoviária", "Aumentar a velocidade dos veículos", "Evitar multas", "Facilitar o transporte de cargas"], correta: 0 },
+  { pergunta: "2. Quando dois veículos se cruzam em uma curva sem visibilidade, o que devem fazer?", respostas: ["Acelerar", "Usar sinais sonoros e reduzir a velocidade", "Parar completamente", "Ultrapassar rapidamente"], correta: 1 },
+  { pergunta: "3. O que deve fazer antes de mudar de direção à esquerda?", respostas: ["Dar sinal e aproximar-se do centro da via", "Dar sinal e aproximar-se do bordo direito", "Reduzir e parar", "Dar sinal e acelerar"], correta: 0 },
+  { pergunta: "4. Quando é permitido usar sinais sonoros?", respostas: ["Para chamar alguém", "Em situações de perigo iminente", "Para avisar amigos", "Sempre que quiser"], correta: 1 },
+  { pergunta: "5. Qual a ordem correta de prioridade num cruzamento sem sinalização?", respostas: ["Direita tem prioridade", "Esquerda tem prioridade", "Veículo maior tem prioridade", "O mais rápido tem prioridade"], correta: 0 },
+  { pergunta: "6. Em caso de acidente com feridos, o que deve fazer primeiro?", respostas: ["Ligar o motor", "Sinalizar o local", "Socorrer as vítimas", "Retirar o veículo da via"], correta: 1 },
+  { pergunta: "7. Quando o condutor deve usar o triângulo de sinalização?", respostas: ["Sempre que o veículo estiver imobilizado na via", "Apenas de noite", "Somente em estradas rurais", "Apenas em caso de multa"], correta: 0 },
+  { pergunta: "8. O que significa uma linha contínua no pavimento?", respostas: ["Pode ultrapassar com cuidado", "Indica fim da estrada", "Proíbe ultrapassagem", "Marca estacionamento"], correta: 2 },
+  { pergunta: "9. O que indica uma luz amarela intermitente num semáforo?", respostas: ["Pare imediatamente", "Avance com atenção", "Proibido passar", "Siga sem olhar"], correta: 1 },
+  { pergunta: "10. O que deve fazer ao aproximar-se de uma passadeira com peões?", respostas: ["Acelerar", "Tocar a buzina", "Reduzir e dar prioridade aos peões", "Ignorar"], correta: 2 },
+  { pergunta: "11. Qual é a distância mínima de segurança entre veículos?", respostas: ["5 metros", "2 metros", "1 metro", "Depende da velocidade"], correta: 3 },
+  { pergunta: "12. Quando é permitido ultrapassar pela direita?", respostas: ["Em curvas", "Apenas se o veículo da frente vai virar à esquerda", "Em lombas", "Nunca"], correta: 1 },
+  { pergunta: "13. O que deve fazer se o semáforo estiver avariado?", respostas: ["Seguir as regras de prioridade", "Esperar verde", "Voltar para trás", "Avançar sem parar"], correta: 0 },
+  { pergunta: "14. Em que situações deve usar o cinto de segurança?", respostas: ["Sempre que o veículo estiver em movimento", "Somente na estrada", "Apenas em viagens longas", "Nunca"], correta: 0 },
+  { pergunta: "15. O que deve fazer antes de abrir a porta do veículo?", respostas: ["Olhar pelo espelho e garantir que não há perigo", "Abrir rapidamente", "Avisar com buzina", "Nada"], correta: 0 },
+  { pergunta: "16. O que indica um sinal de fundo azul com uma seta branca?", respostas: ["Proibição de virar", "Cuidado", "Fim de via", "Obrigação de seguir na direção indicada"], correta: 3 },
+  { pergunta: "17. O que significa o triângulo vermelho invertido?", respostas: ["Paragem obrigatória", "Proibição", "Ceder passagem", "Perigo"], correta: 2 },
+  { pergunta: "18. O que deve fazer ao ver um sinal de STOP?", respostas: ["Parar completamente e seguir quando for seguro", "Reduzir e avançar", "Acelerar se não houver veículos", "Avançar devagar"], correta: 0 },
+  { pergunta: "19. Quem tem prioridade numa rotunda?", respostas: ["Quem já circula dentro da rotunda", "Peões", "Veículos pesados", "Quem vai entrar"], correta: 0 },
+  { pergunta: "20. Quando deve acender as luzes do veículo?", respostas: ["Em túneis, chuva, nevoeiro ou pouca visibilidade", "Quando quiser", "Nunca de dia", "Somente à noite"], correta: 0 },
+  { pergunta: "21. O que significa o limite de velocidade de 60 km/h?", respostas: ["Velocidade máxima permitida", "Velocidade mínima", "Velocidade obrigatória", "Velocidade recomendada"], correta: 0 },
+  { pergunta: "22. O que deve fazer se um agente de trânsito levantar o braço?", respostas: ["Acelerar", "Ignorar", "Virar à esquerda", "Parar"], correta: 3 },
+  { pergunta: "23. Quem deve usar capacete?", respostas: ["Condutor e passageiro de motorizadas", "Somente em autoestradas", "Apenas o condutor", "Ninguém"], correta: 0 },
+  { pergunta: "24. O que deve fazer ao ver um veículo de emergência com sirene ligada?", respostas: ["Dar prioridade e encostar à direita", "Continuar normalmente", "Acelerar para sair da frente", "Parar imediatamente no meio da via"], correta: 0 },
+  { pergunta: "25. Qual é o comportamento correto ao entrar numa via principal?", respostas: ["Dar prioridade aos veículos que já circulam nela", "Entrar rapidamente", "Tocar buzina", "Avançar sem parar"], correta: 0 }
+
+
+
+],
+
+
+
+
+
+
+
+
+  2: [
+    
+  { pergunta: "1. O que deve fazer se os travões falharem durante a condução?", respostas: ["Puxar o travão de mão bruscamente", "Desligar o motor imediatamente", "Reduzir a marcha e usar o travão de mão com cuidado", "Saltar do veículo"], correta: 2 },
+  { pergunta: "2. Qual é a função principal do velocímetro?", respostas: ["Medir o consumo de combustível", "Indicar a velocidade do veículo", "Mostrar a temperatura do motor", "Controlar a pressão dos pneus"], correta: 1 },
+  { pergunta: "3. Em caso de chuva intensa, o que deve fazer?", respostas: ["Aumentar a velocidade para sair da chuva rapidamente", "Manter distância e reduzir a velocidade", "Ligar as luzes altas", "Usar sinais sonoros"], correta: 1 },
+  { pergunta: "4. O que significa um sinal circular vermelho com um carro no centro?", respostas: ["Proibição de trânsito de automóveis", "Estacionamento permitido", "Via obrigatória para automóveis", "Fim de restrição"], correta: 0 },
+  { pergunta: "5. Quando é permitido estacionar em cima do passeio?", respostas: ["Nunca", "Apenas à noite", "Quando não houver espaço na via", "Se houver sinal que o permita"], correta: 3 },
+  { pergunta: "6. O que deve fazer ao aproximar-se de uma escola?", respostas: ["Aumentar a velocidade", "Usar a buzina", "Reduzir e estar atento às crianças", "Ignorar se não houver alunos"], correta: 2 },
+  { pergunta: "7. Quando deve usar o pisca-pisca?", respostas: ["Apenas à noite", "Sempre que for mudar de direção ou faixa", "Somente em estradas com sinalização", "Quando o veículo estiver parado"], correta: 1 },
+  { pergunta: "8. Se um pneu rebentar em andamento, o que deve fazer?", respostas: ["Travar bruscamente", "Aumentar a velocidade", "Segurar firme o volante e reduzir gradualmente", "Puxar o travão de mão"], correta: 2 },
+  { pergunta: "9. O que significa um sinal triangular com fundo branco e borda vermelha?", respostas: ["Indicação de direção", "Proibição", "Sinal de perigo", "Obrigação"], correta: 2 },
+  { pergunta: "10. Quando é necessário renovar a carta de condução?", respostas: ["A cada 10 anos", "Quando o condutor quiser", "A cada 5 anos ou conforme a idade", "Nunca"], correta: 2 },
+  { pergunta: "11. O que deve fazer se encontrar animais na estrada?", respostas: ["Tocar a buzina e avançar", "Acelerar para assustar", "Reduzir e parar se necessário", "Ignorar"], correta: 2 },
+  { pergunta: "12. O que significa o sinal com um caminhão e uma faixa diagonal vermelha?", respostas: ["Proibido ultrapassar caminhões", "Proibido trânsito de caminhões", "Trânsito apenas para caminhões", "Cuidado com curvas"], correta: 1 },
+  { pergunta: "13. O que indica uma faixa amarela descontínua no bordo da via?", respostas: ["Proibido estacionar", "Permitido estacionar", "Estacionamento exclusivo", "Faixa para peões"], correta: 0 },
+  { pergunta: "14. Qual é a forma correta de parar num semáforo vermelho?", respostas: ["Antes da passadeira", "Depois da passadeira", "Sobre a passadeira", "No meio do cruzamento"], correta: 0 },
+  { pergunta: "15. O que fazer se o veículo ficar imobilizado numa passagem de nível?", respostas: ["Sair do veículo e empurrar", "Pedir ajuda e sair imediatamente", "Ficar dentro e esperar", "Sinalizar e tentar arrancar"], correta: 1 },
+  { pergunta: "16. O que significa um sinal azul com a letra 'P'?", respostas: ["Proibido estacionar", "Estacionamento permitido", "Paragem obrigatória", "Zona de perigo"], correta: 1 },
+  { pergunta: "17. Quando é proibido ultrapassar?", respostas: ["Em lombas, curvas ou cruzamentos", "Em vias largas", "Em zonas urbanas", "Durante o dia"], correta: 0 },
+  { pergunta: "18. Quem deve dar prioridade numa subida estreita?", respostas: ["O veículo que sobe", "O veículo que desce", "O mais rápido", "O maior"], correta: 1 },
+  { pergunta: "19. Qual é a função das luzes de presença?", respostas: ["Melhorar a visibilidade em locais escuros", "Aumentar a potência dos faróis", "Indicar a presença do veículo parado", "Evitar multa"], correta: 2 },
+  { pergunta: "20. O que deve fazer ao ver um sinal de curva perigosa à direita?", respostas: ["Reduzir a velocidade", "Acelerar para sair rápido", "Usar buzina", "Parar"], correta: 0 },
+  { pergunta: "21. Qual é o limite de álcool no sangue permitido para conduzir?", respostas: ["0.3 g/l", "0.5 g/l", "1.0 g/l", "2.0 g/l"], correta: 1 },
+  { pergunta: "22. O que significa um sinal com duas setas, uma subindo e outra descendo?", respostas: ["Início de estrada dupla", "Fim de estrada", "Circulação nos dois sentidos", "Proibido ultrapassar"], correta: 2 },
+  { pergunta: "23. O que deve fazer antes de iniciar uma ultrapassagem?", respostas: ["Verificar o trânsito em sentido contrário", "Reduzir a velocidade", "Ligar as luzes de nevoeiro", "Tocar a buzina"], correta: 0 },
+  { pergunta: "24. Quem tem prioridade quando um veículo sai de um estacionamento?", respostas: ["O veículo que está na via", "O veículo que sai do estacionamento", "O maior veículo", "O mais rápido"], correta: 0 },
+  { pergunta: "25. O que deve fazer ao aproximar-se de uma zona de obras?", respostas: ["Aumentar a velocidade", "Ignorar os sinais", "Reduzir e seguir as instruções", "Ultrapassar rapidamente"], correta: 2 }
+
+
+  ],
+
+
+
+
+
+  3: [
+    
+  { pergunta: "1. O que deve fazer se os travões falharem durante a condução?", respostas: ["Puxar o travão de mão bruscamente", "Desligar o motor imediatamente", "Reduzir a marcha e usar o travão de mão com cuidado", "Saltar do veículo"], correta: 2 },
+  { pergunta: "2. Qual é a função principal do velocímetro?", respostas: ["Medir o consumo de combustível", "Indicar a velocidade do veículo", "Mostrar a temperatura do motor", "Controlar a pressão dos pneus"], correta: 1 },
+  { pergunta: "3. Em caso de chuva intensa, o que deve fazer?", respostas: ["Aumentar a velocidade para sair da chuva rapidamente", "Manter distância e reduzir a velocidade", "Ligar as luzes altas", "Usar sinais sonoros"], correta: 1 },
+  { pergunta: "4. O que significa um sinal circular vermelho com um carro no centro?", respostas: ["Proibição de trânsito de automóveis", "Estacionamento permitido", "Via obrigatória para automóveis", "Fim de restrição"], correta: 0 },
+  { pergunta: "5. Quando é permitido estacionar em cima do passeio?", respostas: ["Nunca", "Apenas à noite", "Quando não houver espaço na via", "Se houver sinal que o permita"], correta: 3 },
+  { pergunta: "6. O que deve fazer ao aproximar-se de uma escola?", respostas: ["Aumentar a velocidade", "Usar a buzina", "Reduzir e estar atento às crianças", "Ignorar se não houver alunos"], correta: 2 },
+  { pergunta: "7. Quando deve usar o pisca-pisca?", respostas: ["Apenas à noite", "Sempre que for mudar de direção ou faixa", "Somente em estradas com sinalização", "Quando o veículo estiver parado"], correta: 1 },
+  { pergunta: "8. Se um pneu rebentar em andamento, o que deve fazer?", respostas: ["Travar bruscamente", "Aumentar a velocidade", "Segurar firme o volante e reduzir gradualmente", "Puxar o travão de mão"], correta: 2 },
+  { pergunta: "9. O que significa um sinal triangular com fundo branco e borda vermelha?", respostas: ["Indicação de direção", "Proibição", "Sinal de perigo", "Obrigação"], correta: 2 },
+  { pergunta: "10. Quando é necessário renovar a carta de condução?", respostas: ["A cada 10 anos", "Quando o condutor quiser", "A cada 5 anos ou conforme a idade", "Nunca"], correta: 2 },
+  { pergunta: "11. O que deve fazer se encontrar animais na estrada?", respostas: ["Tocar a buzina e avançar", "Acelerar para assustar", "Reduzir e parar se necessário", "Ignorar"], correta: 2 },
+  { pergunta: "12. O que significa o sinal com um caminhão e uma faixa diagonal vermelha?", respostas: ["Proibido ultrapassar caminhões", "Proibido trânsito de caminhões", "Trânsito apenas para caminhões", "Cuidado com curvas"], correta: 1 },
+  { pergunta: "13. O que indica uma faixa amarela descontínua no bordo da via?", respostas: ["Proibido estacionar", "Permitido estacionar", "Estacionamento exclusivo", "Faixa para peões"], correta: 0 },
+  { pergunta: "14. Qual é a forma correta de parar num semáforo vermelho?", respostas: ["Antes da passadeira", "Depois da passadeira", "Sobre a passadeira", "No meio do cruzamento"], correta: 0 },
+  { pergunta: "15. O que fazer se o veículo ficar imobilizado numa passagem de nível?", respostas: ["Sair do veículo e empurrar", "Pedir ajuda e sair imediatamente", "Ficar dentro e esperar", "Sinalizar e tentar arrancar"], correta: 1 },
+  { pergunta: "16. O que significa um sinal azul com a letra 'P'?", respostas: ["Proibido estacionar", "Estacionamento permitido", "Paragem obrigatória", "Zona de perigo"], correta: 1 },
+  { pergunta: "17. Quando é proibido ultrapassar?", respostas: ["Em lombas, curvas ou cruzamentos", "Em vias largas", "Em zonas urbanas", "Durante o dia"], correta: 0 },
+  { pergunta: "18. Quem deve dar prioridade numa subida estreita?", respostas: ["O veículo que sobe", "O veículo que desce", "O mais rápido", "O maior"], correta: 1 },
+  { pergunta: "19. Qual é a função das luzes de presença?", respostas: ["Melhorar a visibilidade em locais escuros", "Aumentar a potência dos faróis", "Indicar a presença do veículo parado", "Evitar multa"], correta: 2 },
+  { pergunta: "20. O que deve fazer ao ver um sinal de curva perigosa à direita?", respostas: ["Reduzir a velocidade", "Acelerar para sair rápido", "Usar buzina", "Parar"], correta: 0 },
+  { pergunta: "21. Qual é o limite de álcool no sangue permitido para conduzir?", respostas: ["0.3 g/l", "0.5 g/l", "1.0 g/l", "2.0 g/l"], correta: 1 },
+  { pergunta: "22. O que significa um sinal com duas setas, uma subindo e outra descendo?", respostas: ["Início de estrada dupla", "Fim de estrada", "Circulação nos dois sentidos", "Proibido ultrapassar"], correta: 2 },
+  { pergunta: "23. O que deve fazer antes de iniciar uma ultrapassagem?", respostas: ["Verificar o trânsito em sentido contrário", "Reduzir a velocidade", "Ligar as luzes de nevoeiro", "Tocar a buzina"], correta: 0 },
+  { pergunta: "24. Quem tem prioridade quando um veículo sai de um estacionamento?", respostas: ["O veículo que está na via", "O veículo que sai do estacionamento", "O maior veículo", "O mais rápido"], correta: 0 },
+  { pergunta: "25. O que deve fazer ao aproximar-se de uma zona de obras?", respostas: ["Aumentar a velocidade", "Ignorar os sinais", "Reduzir e seguir as instruções", "Ultrapassar rapidamente"], correta: 2 }
+],
+
+
+
+4: [
+  { pergunta: "1. O que deve fazer ao aproximar-se de uma curva fechada?", respostas: ["Acelerar", "Reduzir a velocidade", "Manter velocidade", "Buzinar"], correta: 1 },
+  { pergunta: "2. Qual a distância mínima de segurança atrás de um veículo pesado?", respostas: ["2 segundos", "3 segundos", "4 segundos", "5 metros"], correta: 2 },
+  { pergunta: "3. Ao ver um sinal de ‘fim de via proibida a veículos pesados’, o que significa?", respostas: ["Veículos pesados devem entrar", "Veículos pesados não podem prosseguir", "Só transporte de passageiros permitido", "Veículos pesados podem ultrapassar"], correta: 1 },
+  { pergunta: "4. Qual a função do triângulo de sinalização de emergência?", respostas: ["Sinalizar perigo e avisar outros condutores", "Indicar velocidade máxima", "Avisar peões", "Mostrar estacionamento"], correta: 0 },
+  { pergunta: "5. Quando é obrigatório usar luzes de presença?", respostas: ["Durante o dia", "À noite ou baixa visibilidade", "Somente em autoestrada", "Nunca"], correta: 1 },
+  { pergunta: "6. O que indica uma linha contínua dupla no centro da via?", respostas: ["Permitido ultrapassar", "Proibido ultrapassar", "Fim de estrada", "Zona escolar"], correta: 1 },
+  { pergunta: "7. Quem tem prioridade ao sair de uma via privada?", respostas: ["Veículos na via", "Veículo que sai", "Veículo maior", "Veículo mais rápido"], correta: 0 },
+  { pergunta: "8. Ao conduzir em estrada molhada, deve:", respostas: ["Aumentar velocidade", "Reduzir velocidade e manter distância", "Parar sempre", "Acelerar"], correta: 1 },
+  { pergunta: "9. O que deve fazer ao avistar um semáforo amarelo?", respostas: ["Acelerar para passar", "Reduzir e preparar para parar", "Ignorar", "Parar somente se houver polícia"], correta: 1 },
+  { pergunta: "10. Qual a velocidade máxima em zona urbana?", respostas: ["30 km/h", "50 km/h", "60 km/h", "70 km/h"], correta: 3 },
+  { pergunta: "11. O que significa um sinal triangular com um carro derrapando?", respostas: ["Perigo de escorregamento", "Proibição", "Fim de via", "Zona escolar"], correta: 0 },
+  { pergunta: "12. Qual a prioridade numa rotunda sem sinais?", respostas: ["Quem entra", "Quem circula", "Veículo maior", "Veículo mais rápido"], correta: 1 },
+  { pergunta: "13. Quando usar cinto de segurança?", respostas: ["Sempre", "Somente em autoestrada", "Apenas passageiros da frente", "Se houver fiscalização"], correta: 0 },
+  { pergunta: "14. Ao ver um pedestre a atravessar fora da passadeira:", respostas: ["Buzinar", "Reduzir velocidade e dar prioridade", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "15. O que deve fazer ao aproximar-se de uma passagem de nível?", respostas: ["Parar sempre", "Reduzir e atravessar com cuidado", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "16. Ao ultrapassar ciclistas, deve:", respostas: ["Buzinar", "Manter distância e ultrapassar devagar", "Acelerar ao lado", "Parar e esperar"], correta: 1 },
+  { pergunta: "17. O que significa linha branca descontínua no centro da via?", respostas: ["Proibido ultrapassar", "Permitido ultrapassar quando seguro", "Fim de via", "Zona escolar"], correta: 1 },
+  { pergunta: "18. Quando usar luzes de nevoeiro dianteiras?", respostas: ["Sempre que chover", "Em neblina intensa", "Durante o dia", "Em autoestrada"], correta: 1 },
+  { pergunta: "19. Qual a prioridade numa subida estreita?", respostas: ["Veículo que sobe", "Veículo que desce", "Veículo maior", "Mais rápido"], correta: 1 },
+  { pergunta: "20. O que deve fazer ao avistar um sinal de ‘lombada’?", respostas: ["Reduzir velocidade", "Acelerar", "Ignorar", "Ultrapassar"], correta: 0 },
+  { pergunta: "21. Qual a conduta correta em zona de obras?", respostas: ["Acelerar para passar rápido", "Reduzir velocidade e seguir instruções", "Ignorar sinais", "Ultrapassar rapidamente"], correta: 1 },
+  { pergunta: "22. Quem deve ceder passagem numa estrada estreita?", respostas: ["Veículo que sobe", "Veículo que desce", "Veículo maior", "Mais rápido"], correta: 0 },
+  { pergunta: "23. Quando usar travão de mão?", respostas: ["Ao estacionar", "Durante ultrapassagem", "Em curvas", "Ao arrancar"], correta: 0 },
+  { pergunta: "24. Qual a função dos indicadores de direção?", respostas: ["Avisar mudança de direção", "Aumentar velocidade", "Acender faróis", "Decorar veículo"], correta: 0 },
+  { pergunta: "25. Ao conduzir à noite em estrada rural, deve:", respostas: ["Usar luzes baixas e atenção", "Usar luzes altas sempre", "Acelerar", "Ignorar sinais"], correta: 0 }
+],
+
+
+
+5: [
+  { pergunta: "1. O que significa um sinal redondo com borda vermelha e uma linha branca horizontal?", respostas: ["Proibido entrar", "Proibido estacionar", "Perigo", "Velocidade máxima"], correta: 0 },
+  { pergunta: "2. Qual a distância mínima de segurança em autoestrada?", respostas: ["2 segundos", "3 segundos", "4 segundos", "5 segundos"], correta: 2 },
+  { pergunta: "3. Ao aproximar-se de um cruzamento sem sinalização, deve:", respostas: ["Parar sempre", "Dar prioridade à direita", "Dar prioridade à esquerda", "Acelerar"], correta: 1 },
+  { pergunta: "4. Qual a função das luzes de presença?", respostas: ["Indicar que o veículo está parado", "Melhorar visibilidade em locais escuros", "Acender faróis altos", "Evitar multa"], correta: 1 },
+  { pergunta: "5. Qual a conduta correta ao avistar um sinal de 'lombada'?", respostas: ["Reduzir velocidade", "Acelerar", "Ignorar", "Ultrapassar"], correta: 0 },
+  { pergunta: "6. Ao estacionar em via pública, deve:", respostas: ["Estacionar sempre à esquerda", "Respeitar linhas de estacionamento e sinais", "Estacionar em qualquer lugar", "Bloquear a estrada"], correta: 1 },
+  { pergunta: "7. Se o veículo aquaplanar, deve:", respostas: ["Frear bruscamente", "Segurar firme o volante e não travar", "Acelerar", "Saltar do veículo"], correta: 1 },
+  { pergunta: "8. O que significa um sinal azul com a letra 'P'?", respostas: ["Proibido estacionar", "Estacionamento permitido", "Paragem obrigatória", "Perigo"], correta: 1 },
+  { pergunta: "9. Quem deve ceder passagem numa passagem de nível?", respostas: ["Veículos", "Comboios", "Pedestres", "Ciclistas"], correta: 1 },
+  { pergunta: "10. Qual a prioridade numa rotunda?", respostas: ["Quem entra", "Quem circula dentro da rotunda", "Veículo maior", "Veículo mais rápido"], correta: 1 },
+  { pergunta: "11. Quando deve acender luzes de nevoeiro dianteiras?", respostas: ["Quando chover", "Em neblina intensa", "Durante o dia", "Dentro da cidade"], correta: 1 },
+  { pergunta: "12. Ao ultrapassar outro veículo, deve:", respostas: ["Acelerar e passar rápido", "Buzinar e ultrapassar", "Certificar-se que é seguro e deixar distância", "Ultrapassar sempre pela direita"], correta: 2 },
+  { pergunta: "13. Qual a conduta correta ao ver um peão atravessando fora da passadeira?", respostas: ["Buzinar", "Reduzir velocidade e dar prioridade", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "14. O que indica linha branca contínua no centro da via?", respostas: ["Permitido ultrapassar", "Proibido ultrapassar", "Fim da estrada", "Zona escolar"], correta: 1 },
+  { pergunta: "15. Quando usar a buzina?", respostas: ["Para advertir perigo ou alertar", "Sempre que estiver irritado", "Ao estacionar", "Nunca"], correta: 0 },
+  { pergunta: "16. Qual é a velocidade máxima permitida em zona urbana?", respostas: ["30 km/h", "50 km/h", "60 km/h", "70 km/h"], correta: 1 },
+  { pergunta: "17. Ao ver um semáforo amarelo intermitente, deve:", respostas: ["Acelerar", "Reduzir e avançar com cuidado", "Parar sempre", "Ignorar"], correta: 1 },
+  { pergunta: "18. Em estrada estreita, quem tem prioridade?", respostas: ["Veículo que sobe", "Veículo que desce", "Veículo maior", "Veículo mais rápido"], correta: 1 },
+  { pergunta: "19. Qual a conduta correta em zona de obras?", respostas: ["Acelerar para passar rápido", "Reduzir velocidade e seguir instruções", "Ignorar sinais", "Ultrapassar rapidamente"], correta: 1 },
+  { pergunta: "20. Quando deve usar travão de mão?", respostas: ["Ao estacionar", "Durante ultrapassagem", "Em curvas", "Ao arrancar"], correta: 0 },
+  { pergunta: "21. O que significa um sinal triangular com borda vermelha?", respostas: ["Perigo", "Proibição", "Cedência de passagem", "Fim de via"], correta: 0 },
+  { pergunta: "22. Ao conduzir à noite em estrada rural, deve:", respostas: ["Usar luzes baixas e atenção", "Usar luzes altas sempre", "Acelerar", "Ignorar sinais"], correta: 0 },
+  { pergunta: "23. Quem tem prioridade ao sair de um estacionamento?", respostas: ["Veículos na via", "Veículo que sai", "Veículo maior", "Veículo mais rápido"], correta: 0 },
+  { pergunta: "24. O que deve fazer ao encontrar um animal na estrada?", respostas: ["Acelerar", "Reduzir velocidade e parar se necessário", "Ignorar", "Buzinar"], correta: 1 },
+  { pergunta: "25. Ao conduzir em estrada molhada, deve:", respostas: ["Manter velocidade normal", "Reduzir velocidade e aumentar distância de segurança", "Acelerar", "Parar"], correta: 1 }
+],
+
+
+
+6: [
+  { pergunta: "1. Qual a distância mínima para ultrapassagem segura?", respostas: ["1 metro", "2 metros", "3 metros", "4 metros"], correta: 2 },
+  { pergunta: "2. Ao aproximar-se de semáforo vermelho, deve:", respostas: ["Reduzir e parar antes da linha", "Acelerar", "Ignorar", "Parar na interseção"], correta: 0 },
+  { pergunta: "3. O que indica uma linha amarela descontínua junto ao bordo da via?", respostas: ["Permitido estacionar", "Proibido estacionar", "Zona de peões", "Fim de via"], correta: 0 },
+  { pergunta: "4. Quem tem prioridade numa rotunda?", respostas: ["Quem entra", "Quem já circula dentro da rotunda", "Veículo maior", "Veículo mais rápido"], correta: 1 },
+  { pergunta: "5. Ao conduzir à noite, deve:", respostas: ["Usar luzes altas sempre", "Usar luzes baixas e atenção", "Acelerar", "Ignorar sinais"], correta: 1 },
+  { pergunta: "6. Quando deve acender as luzes de nevoeiro traseiras?", respostas: ["Sempre", "Em neblina intensa", "Durante o dia", "Em autoestrada"], correta: 1 },
+  { pergunta: "7. O que significa um triângulo vermelho com um carro a derrapar?", respostas: ["Perigo de estrada escorregadia", "Proibido entrar", "Fim de via", "Zona escolar"], correta: 0 },
+  { pergunta: "8. Ao estacionar, deve:", respostas: ["Respeitar linhas e sinais", "Estacionar onde houver espaço", "Sempre à direita", "Bloquear a estrada"], correta: 0 },
+  { pergunta: "9. O que deve fazer ao ver um semáforo verde intermitente?", respostas: ["Prosseguir com atenção", "Acelerar", "Parar sempre", "Ignorar"], correta: 0 },
+  { pergunta: "10. Qual a prioridade ao sair de um estacionamento?", respostas: ["Veículos na via", "Veículo que sai", "Veículo maior", "Veículo mais rápido"], correta: 0 },
+  { pergunta: "11. Ao conduzir em estrada molhada:", respostas: ["Aumentar velocidade", "Reduzir velocidade e manter distância", "Manter velocidade normal", "Parar"], correta: 1 },
+  { pergunta: "12. Quando usar cinto de segurança?", respostas: ["Sempre", "Apenas em autoestrada", "Somente passageiros da frente", "Se houver fiscalização"], correta: 0 },
+  { pergunta: "13. Ao ultrapassar outro veículo:", respostas: ["Certificar-se que é seguro e deixar distância", "Acelerar e passar rápido", "Buzinar antes de ultrapassar", "Ultrapassar sempre pela direita"], correta: 0 },
+  { pergunta: "14. Qual a velocidade máxima em estrada urbana?", respostas: ["30 km/h", "50 km/h", "60 km/h", "70 km/h"], correta: 1 },
+  { pergunta: "15. O que significa uma linha contínua no centro da via?", respostas: ["Permitido ultrapassar", "Proibido ultrapassar", "Fim da estrada", "Zona escolar"], correta: 1 },
+  { pergunta: "16. Quem tem prioridade numa subida estreita?", respostas: ["Veículo que sobe", "Veículo que desce", "Veículo maior", "Mais rápido"], correta: 1 },
+  { pergunta: "17. Qual a conduta ao avistar um sinal de curva perigosa?", respostas: ["Reduzir velocidade", "Acelerar", "Buzinar", "Parar"], correta: 0 },
+  { pergunta: "18. O que deve fazer ao encontrar um animal na estrada?", respostas: ["Acelerar", "Reduzir e parar se necessário", "Ignorar", "Buzinar"], correta: 1 },
+  { pergunta: "19. Quando usar travão de mão?", respostas: ["Ao estacionar", "Durante condução normal", "Ao ultrapassar", "Em rotundas"], correta: 0 },
+  { pergunta: "20. Qual é a função dos indicadores de direção?", respostas: ["Avisar mudança de direção", "Aumentar velocidade", "Acender faróis", "Decorar veículo"], correta: 0 },
+  { pergunta: "21. Ao conduzir em estrada com neblina:", respostas: ["Usar luzes altas", "Usar luzes de nevoeiro e reduzir velocidade", "Acelerar", "Parar sempre"], correta: 1 },
+  { pergunta: "22. O que indica uma faixa de peões?", respostas: ["Zona de estacionamento", "Passagem de peões", "Via exclusiva de veículos", "Início de curva"], correta: 1 },
+  { pergunta: "23. Ao ultrapassar ciclistas:", respostas: ["Manter distância e ultrapassar devagar", "Acelerar ao lado", "Buzinar", "Parar e esperar"], correta: 0 },
+  { pergunta: "24. Ao avistar um sinal de limite de velocidade:", respostas: ["Reduzir para a velocidade indicada", "Ignorar", "Acelerar", "Parar"], correta: 0 },
+  { pergunta: "25. Ao aproximar-se de zona de obras:", respostas: ["Acelerar", "Reduzir e seguir instruções", "Ignorar sinais", "Ultrapassar rapidamente"], correta: 1 }
+],
+
+
+
+7: [
+  { pergunta: "1. O que deve fazer ao avistar um sinal de 'ceda a passagem'?", respostas: ["Parar sempre", "Reduzir e ceder se houver veículos", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "2. Qual a prioridade numa rotunda sem sinalização?", respostas: ["Quem entra", "Quem circula", "Veículo maior", "Veículo mais rápido"], correta: 1 },
+  { pergunta: "3. Quando usar luzes de presença?", respostas: ["Sempre", "À noite ou baixa visibilidade", "Somente em autoestrada", "Nunca"], correta: 1 },
+  { pergunta: "4. Ao conduzir em estrada molhada, deve:", respostas: ["Acelerar", "Reduzir velocidade e manter distância", "Parar", "Usar buzina"], correta: 1 },
+  { pergunta: "5. O que indica uma linha branca descontínua no centro da via?", respostas: ["Proibido ultrapassar", "Permitido ultrapassar quando seguro", "Fim de via", "Zona escolar"], correta: 1 },
+  { pergunta: "6. Qual a função do triângulo de sinalização de emergência?", respostas: ["Avisar perigo e alertar outros condutores", "Indicar velocidade máxima", "Mostrar estacionamento", "Sinalizar curvas"], correta: 0 },
+  { pergunta: "7. Quem deve ceder passagem numa estrada estreita?", respostas: ["Veículo que sobe", "Veículo que desce", "Veículo maior", "Mais rápido"], correta: 1 },
+  { pergunta: "8. O que deve fazer ao ver um semáforo amarelo?", respostas: ["Acelerar para passar", "Reduzir e preparar para parar", "Ignorar", "Parar somente se houver polícia"], correta: 1 },
+  { pergunta: "9. Quando é permitido ultrapassar outro veículo?", respostas: ["Em curvas", "Em lombas", "Quando a via estiver livre e seguro", "Em cruzamentos"], correta: 2 },
+  { pergunta: "10. Ao conduzir à noite em estrada rural, deve:", respostas: ["Usar luzes baixas e atenção", "Usar luzes altas sempre", "Acelerar", "Ignorar sinais"], correta: 0 },
+  { pergunta: "11. Qual a conduta ao encontrar um animal na estrada?", respostas: ["Ignorar", "Acelerar", "Reduzir e parar se necessário", "Buzinar"], correta: 2 },
+  { pergunta: "12. Quem tem prioridade ao sair de um estacionamento?", respostas: ["Veículos na via", "Veículo que sai", "Veículo maior", "Mais rápido"], correta: 0 },
+  { pergunta: "13. Ao ultrapassar ciclistas, deve:", respostas: ["Manter distância e ultrapassar devagar", "Acelerar ao lado", "Buzinar", "Parar e esperar"], correta: 0 },
+  { pergunta: "14. O que indica um sinal triangular com carro derrapando?", respostas: ["Perigo de estrada escorregadia", "Proibido entrar", "Fim de via", "Zona escolar"], correta: 0 },
+  { pergunta: "15. Ao aproximar-se de zona de obras:", respostas: ["Acelerar", "Reduzir e seguir instruções", "Ignorar sinais", "Ultrapassar rapidamente"], correta: 1 },
+  { pergunta: "16. Qual a velocidade máxima em zona urbana?", respostas: ["30 km/h", "50 km/h", "60 km/h", "70 km/h"], correta: 1 },
+  { pergunta: "17. Quando usar travão de mão?", respostas: ["Ao estacionar", "Durante ultrapassagem", "Em curvas", "Ao arrancar"], correta: 0 },
+  { pergunta: "18. Qual a função dos indicadores de direção?", respostas: ["Avisar mudança de direção", "Aumentar velocidade", "Acender faróis", "Decorar veículo"], correta: 0 },
+  { pergunta: "19. O que deve fazer ao avistar um sinal de curva perigosa à direita?", respostas: ["Reduzir velocidade", "Acelerar para sair rápido", "Usar buzina", "Parar"], correta: 0 },
+  { pergunta: "20. Ao ver um pedestre a atravessar fora da passadeira:", respostas: ["Buzinar", "Reduzir velocidade e dar prioridade", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "21. Qual a conduta correta em estrada com neblina?", respostas: ["Usar luzes de nevoeiro e reduzir velocidade", "Usar luzes altas", "Acelerar", "Parar sempre"], correta: 0 },
+  { pergunta: "22. O que significa linha contínua dupla no centro da via?", respostas: ["Permitido ultrapassar", "Proibido ultrapassar", "Fim de via", "Zona escolar"], correta: 1 },
+  { pergunta: "23. Quando deve usar luzes de nevoeiro traseiras?", respostas: ["Sempre", "Em neblina intensa", "Durante o dia", "Em autoestrada"], correta: 1 },
+  { pergunta: "24. O que deve fazer ao ver um semáforo verde intermitente?", respostas: ["Prosseguir com atenção", "Acelerar", "Parar", "Ignorar"], correta: 0 },
+  { pergunta: "25. Ao estacionar em via pública, deve:", respostas: ["Estacionar em qualquer lugar", "Bloquear a estrada", "Respeitar sinais e linhas de estacionamento", "Sempre à direita"], correta: 2 }
+],
+
+
+
+8: [
+  { pergunta: "1. O que deve fazer ao avistar um sinal de 'proibido ultrapassar'?", respostas: ["Ultrapassar com cuidado", "Ignorar", "Não ultrapassar", "Acelerar"], correta: 2 },
+  { pergunta: "2. Qual a distância mínima de segurança atrás de um carro ligeiro?", respostas: ["1 segundo", "2 segundos", "3 segundos", "4 segundos"], correta: 2 },
+  { pergunta: "3. Ao avistar um semáforo vermelho, deve:", respostas: ["Reduzir e parar antes da linha", "Acelerar", "Parar na interseção", "Ignorar"], correta: 0 },
+  { pergunta: "4. Quando usar cinto de segurança?", respostas: ["Apenas na autoestrada", "Sempre", "Somente passageiros da frente", "Se houver fiscalização"], correta: 1 },
+  { pergunta: "5. Ao conduzir em estrada molhada:", respostas: ["Acelerar", "Reduzir velocidade e manter distância", "Parar sempre", "Manter velocidade"], correta: 1 },
+  { pergunta: "6. Quem tem prioridade numa subida estreita?", respostas: ["Veículo que sobe", "Veículo que desce", "Veículo maior", "Mais rápido"], correta: 1 },
+  { pergunta: "7. Ao aproximar-se de uma passadeira com pedestre:", respostas: ["Acelerar", "Ignorar", "Dar prioridade", "Buzinar"], correta: 2 },
+  { pergunta: "8. O que significa uma linha branca contínua no centro da via?", respostas: ["Permitido ultrapassar", "Proibido ultrapassar", "Fim de via", "Zona escolar"], correta: 1 },
+  { pergunta: "9. Qual a conduta ao ver um sinal de 'fim de via proibida a veículos pesados'?", respostas: ["Veículos pesados devem entrar", "Veículos pesados não podem prosseguir", "Só transporte de passageiros permitido", "Veículos pesados podem ultrapassar"], correta: 1 },
+  { pergunta: "10. Ao ultrapassar outro veículo, deve:", respostas: ["Acelerar e passar rápido", "Certificar-se que é seguro e deixar distância", "Buzinar", "Ultrapassar sempre pela direita"], correta: 1 },
+  { pergunta: "11. Ao conduzir à noite em estrada rural, deve:", respostas: ["Usar luzes baixas e atenção", "Usar luzes altas sempre", "Acelerar", "Ignorar sinais"], correta: 0 },
+  { pergunta: "12. O que indica um sinal triangular com carro derrapando?", respostas: ["Proibido entrar", "Fim de via", "Perigo de estrada escorregadia", "Zona escolar"], correta: 2 },
+  { pergunta: "13. Ao avistar um sinal de curva perigosa à esquerda:", respostas: ["Reduzir velocidade", "Acelerar", "Parar", "Usar buzina"], correta: 0 },
+  { pergunta: "14. Quem deve ceder passagem numa estrada estreita?", respostas: ["Veículo que sobe", "Veículo que desce", "Veículo maior", "Mais rápido"], correta: 1 },
+  { pergunta: "15. Quando usar travão de mão?", respostas: ["Ao arrancar", "Em curvas", "Durante ultrapassagem", "Ao estacionar"], correta: 3 },
+  { pergunta: "16. Qual a função dos indicadores de direção?", respostas: ["Avisar mudança de direção", "Aumentar velocidade", "Acender faróis", "Decorar veículo"], correta: 0 },
+  { pergunta: "17. Ao encontrar um animal na estrada:", respostas: ["Ignorar", "Acelerar", "Reduzir e parar se necessário", "Buzinar"], correta: 2 },
+  { pergunta: "18. Ao aproximar-se de zona de obras:", respostas: ["Reduzir e seguir instruções", "Acelerar", "Ignorar sinais", "Ultrapassar rapidamente"], correta: 0 },
+  { pergunta: "19. Qual a prioridade ao sair de um estacionamento?", respostas: ["Veículos na via", "Veículo que sai", "Veículo maior", "Mais rápido"], correta: 0 },
+  { pergunta: "20. Quando usar luzes de nevoeiro dianteiras?", respostas: ["Sempre", "Em neblina intensa", "Durante o dia", "Em autoestrada"], correta: 1 },
+  { pergunta: "21. O que fazer ao avistar um semáforo amarelo?", respostas: ["Acelerar para passar", "Reduzir e preparar para parar", "Ignorar", "Parar somente se houver polícia"], correta: 1 },
+  { pergunta: "22. Ao ultrapassar ciclistas, deve:", respostas: ["Manter distância e ultrapassar devagar", "Acelerar ao lado", "Buzinar", "Parar e esperar"], correta: 0 },
+  { pergunta: "23. Ao ver um pedestre atravessando fora da passadeira:", respostas: ["Acelerar", "Ignorar", "Reduzir velocidade e dar prioridade", "Buzinar"], correta: 2 },
+  { pergunta: "24. Qual a conduta correta em estrada com neblina?", respostas: ["Usar luzes altas", "Usar luzes de nevoeiro e reduzir velocidade", "Parar sempre", "Acelerar"], correta: 1 },
+  { pergunta: "25. Ao estacionar em via pública:", respostas: ["Estacionar em qualquer lugar", "Bloquear a estrada", "Respeitar sinais e linhas de estacionamento", "Sempre à direita"], correta: 2 }
+],
+
+
+9: [
+  { pergunta: "1. O que deve fazer ao avistar um sinal de ‘ceda a passagem’?", respostas: ["Parar sempre", "Reduzir e ceder se houver veículos", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "2. Ao conduzir em estrada molhada, deve:", respostas: ["Acelerar", "Manter velocidade normal", "Reduzir e aumentar distância de segurança", "Parar"], correta: 2 },
+  { pergunta: "3. Quem tem prioridade numa rotunda sem sinais?", respostas: ["Quem entra", "Quem circula", "Veículo maior", "Veículo mais rápido"], correta: 1 },
+  { pergunta: "4. Quando usar luzes de nevoeiro traseiras?", respostas: ["Sempre", "Durante o dia", "Em autoestrada", "Em neblina intensa"], correta: 3 },
+  { pergunta: "5. Qual a conduta ao avistar um pedestre fora da passadeira?", respostas: ["Buzinar", "Reduzir e dar prioridade", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "6. Ao ultrapassar outro veículo, deve:", respostas: ["Acelerar e passar rápido", "Certificar-se que é seguro e deixar distância", "Ultrapassar sempre pela direita", "Buzinar"], correta: 1 },
+  { pergunta: "7. O que indica linha contínua dupla no centro da via?", respostas: ["Permitido ultrapassar", "Proibido ultrapassar", "Fim de via", "Zona escolar"], correta: 1 },
+  { pergunta: "8. Ao conduzir à noite em estrada rural:", respostas: ["Usar luzes altas sempre", "Ignorar sinais", "Acelerar", "Usar luzes baixas e atenção"], correta: 3 },
+  { pergunta: "9. Quem deve ceder passagem numa subida estreita?", respostas: ["Veículo que sobe", "Veículo que desce", "Veículo maior", "Mais rápido"], correta: 1 },
+  { pergunta: "10. Qual a função dos indicadores de direção?", respostas: ["Avisar mudança de direção", "Aumentar velocidade", "Acender faróis", "Decorar veículo"], correta: 0 },
+  { pergunta: "11. Ao ver um semáforo amarelo, deve:", respostas: ["Acelerar para passar", "Reduzir e preparar para parar", "Ignorar", "Parar somente se houver polícia"], correta: 1 },
+  { pergunta: "12. Quando usar travão de mão?", respostas: ["Durante ultrapassagem", "Em curvas", "Ao arrancar", "Ao estacionar"], correta: 3 },
+  { pergunta: "13. Ao ultrapassar ciclistas, deve:", respostas: ["Buzinar", "Acelerar ao lado", "Parar e esperar", "Manter distância e ultrapassar devagar"], correta: 3 },
+  { pergunta: "14. Qual a velocidade máxima em zona urbana?", respostas: ["30 km/h", "60 km/h", "70 km/h", "50 km/h"], correta: 3 },
+  { pergunta: "15. O que indica um triângulo vermelho com carro derrapando?", respostas: ["Fim de via", "Proibido entrar", "Zona escolar", "Perigo de estrada escorregadia"], correta: 3 },
+  { pergunta: "16. Ao aproximar-se de zona de obras:", respostas: ["Ultrapassar rapidamente", "Ignorar sinais", "Acelerar", "Reduzir e seguir instruções"], correta: 3 },
+  { pergunta: "17. Qual a prioridade ao sair de um estacionamento?", respostas: ["Veículo que sai", "Veículos na via", "Veículo maior", "Mais rápido"], correta: 1 },
+  { pergunta: "18. Ao encontrar um animal na estrada:", respostas: ["Acelerar", "Ignorar", "Buzinar", "Reduzir e parar se necessário"], correta: 3 },
+  { pergunta: "19. Qual a conduta correta em estrada com neblina?", respostas: ["Parar sempre", "Acelerar", "Usar luzes altas", "Usar luzes de nevoeiro e reduzir velocidade"], correta: 3 },
+  { pergunta: "20. Ao estacionar em via pública:", respostas: ["Bloquear a estrada", "Estacionar em qualquer lugar", "Sempre à direita", "Respeitar sinais e linhas de estacionamento"], correta: 3 },
+  { pergunta: "21. O que deve fazer ao ver um pedestre atravessando fora da passadeira?", respostas: ["Acelerar", "Ignorar", "Buzinar", "Reduzir e dar prioridade"], correta: 3 },
+  { pergunta: "22. Ao avistar sinal de curva perigosa à direita:", respostas: ["Parar", "Acelerar para sair rápido", "Usar buzina", "Reduzir velocidade"], correta: 3 },
+  { pergunta: "23. Quem tem prioridade numa estrada estreita?", respostas: ["Veículo maior", "Veículo que sobe", "Mais rápido", "Veículo que desce"], correta: 3 },
+  { pergunta: "24. Ao ultrapassar outro veículo, deve:", respostas: ["Buzinar", "Ultrapassar sempre pela direita", "Certificar-se que é seguro e deixar distância", "Acelerar e passar rápido"], correta: 2 },
+  { pergunta: "25. Ao ver um semáforo verde intermitente:", respostas: ["Acelerar", "Ignorar", "Parar", "Prosseguir com atenção"], correta: 3 }
+],
+
+
+9: [
+  { pergunta: "1. O que deve fazer ao avistar um sinal de ‘ceda a passagem’?", respostas: ["Parar sempre", "Reduzir e ceder se houver veículos", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "2. Ao conduzir em estrada molhada, deve:", respostas: ["Acelerar", "Manter velocidade normal", "Reduzir e aumentar distância de segurança", "Parar"], correta: 2 },
+  { pergunta: "3. Quem tem prioridade numa rotunda sem sinais?", respostas: ["Quem entra", "Quem circula", "Veículo maior", "Veículo mais rápido"], correta: 1 },
+  { pergunta: "4. Quando usar luzes de nevoeiro traseiras?", respostas: ["Sempre", "Durante o dia", "Em autoestrada", "Em neblina intensa"], correta: 3 },
+  { pergunta: "5. Qual a conduta ao avistar um pedestre fora da passadeira?", respostas: ["Buzinar", "Reduzir e dar prioridade", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "6. Ao ultrapassar outro veículo, deve:", respostas: ["Acelerar e passar rápido", "Certificar-se que é seguro e deixar distância", "Ultrapassar sempre pela direita", "Buzinar"], correta: 1 },
+  { pergunta: "7. O que indica linha contínua dupla no centro da via?", respostas: ["Permitido ultrapassar", "Proibido ultrapassar", "Fim de via", "Zona escolar"], correta: 1 },
+  { pergunta: "8. Ao conduzir à noite em estrada rural:", respostas: ["Usar luzes altas sempre", "Ignorar sinais", "Acelerar", "Usar luzes baixas e atenção"], correta: 3 },
+  { pergunta: "9. Quem deve ceder passagem numa subida estreita?", respostas: ["Veículo que sobe", "Veículo que desce", "Veículo maior", "Mais rápido"], correta: 1 },
+  { pergunta: "10. Qual a função dos indicadores de direção?", respostas: ["Avisar mudança de direção", "Aumentar velocidade", "Acender faróis", "Decorar veículo"], correta: 0 },
+  { pergunta: "11. Ao ver um semáforo amarelo, deve:", respostas: ["Acelerar para passar", "Reduzir e preparar para parar", "Ignorar", "Parar somente se houver polícia"], correta: 1 },
+  { pergunta: "12. Quando usar travão de mão?", respostas: ["Durante ultrapassagem", "Em curvas", "Ao arrancar", "Ao estacionar"], correta: 3 },
+  { pergunta: "13. Ao ultrapassar ciclistas, deve:", respostas: ["Buzinar", "Acelerar ao lado", "Parar e esperar", "Manter distância e ultrapassar devagar"], correta: 3 },
+  { pergunta: "14. Qual a velocidade máxima em zona urbana?", respostas: ["30 km/h", "60 km/h", "70 km/h", "50 km/h"], correta: 3 },
+  { pergunta: "15. O que indica um triângulo vermelho com carro derrapando?", respostas: ["Fim de via", "Proibido entrar", "Zona escolar", "Perigo de estrada escorregadia"], correta: 3 },
+  { pergunta: "16. Ao aproximar-se de zona de obras:", respostas: ["Ultrapassar rapidamente", "Ignorar sinais", "Acelerar", "Reduzir e seguir instruções"], correta: 3 },
+  { pergunta: "17. Qual a prioridade ao sair de um estacionamento?", respostas: ["Veículo que sai", "Veículos na via", "Veículo maior", "Mais rápido"], correta: 1 },
+  { pergunta: "18. Ao encontrar um animal na estrada:", respostas: ["Acelerar", "Ignorar", "Buzinar", "Reduzir e parar se necessário"], correta: 3 },
+  { pergunta: "19. Qual a conduta correta em estrada com neblina?", respostas: ["Parar sempre", "Acelerar", "Usar luzes altas", "Usar luzes de nevoeiro e reduzir velocidade"], correta: 3 },
+  { pergunta: "20. Ao estacionar em via pública:", respostas: ["Bloquear a estrada", "Estacionar em qualquer lugar", "Sempre à direita", "Respeitar sinais e linhas de estacionamento"], correta: 3 },
+  { pergunta: "21. O que deve fazer ao ver um pedestre atravessando fora da passadeira?", respostas: ["Acelerar", "Ignorar", "Buzinar", "Reduzir e dar prioridade"], correta: 3 },
+  { pergunta: "22. Ao avistar sinal de curva perigosa à direita:", respostas: ["Parar", "Acelerar para sair rápido", "Usar buzina", "Reduzir velocidade"], correta: 3 },
+  { pergunta: "23. Quem tem prioridade numa estrada estreita?", respostas: ["Veículo maior", "Veículo que sobe", "Mais rápido", "Veículo que desce"], correta: 3 },
+  { pergunta: "24. Ao ultrapassar outro veículo, deve:", respostas: ["Buzinar", "Ultrapassar sempre pela direita", "Certificar-se que é seguro e deixar distância", "Acelerar e passar rápido"], correta: 2 },
+  { pergunta: "25. Ao ver um semáforo verde intermitente:", respostas: ["Acelerar", "Ignorar", "Parar", "Prosseguir com atenção"], correta: 3 }
+],
+
+
+
+
+11: [
+  { pergunta: "1. O que deve fazer ao avistar um sinal de ‘ceda a passagem’?", respostas: ["Parar sempre", "Reduzir e ceder se houver veículos", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "2. Quem tem prioridade numa rotunda sem sinais?", respostas: ["Quem entra", "Quem circula", "Veículo maior", "Mais rápido"], correta: 1 },
+  { pergunta: "3. Ao conduzir em estrada molhada:", respostas: ["Acelerar", "Manter velocidade", "Reduzir e aumentar distância de segurança", "Parar"], correta: 2 },
+  { pergunta: "4. Quando usar luzes de nevoeiro traseiras?", respostas: ["Sempre", "Durante o dia", "Em autoestrada", "Em neblina intensa"], correta: 3 },
+  { pergunta: "5. Ao ultrapassar ciclistas, deve:", respostas: ["Parar e esperar", "Buzinar", "Acelerar ao lado", "Manter distância e ultrapassar devagar"], correta: 3 },
+  { pergunta: "6. Qual a velocidade máxima em zona urbana?", respostas: ["30 km/h", "60 km/h", "70 km/h", "50 km/h"], correta: 3 },
+  { pergunta: "7. Quem deve ceder passagem numa subida estreita?", respostas: ["Veículo que sobe", "Veículo que desce", "Veículo maior", "Mais rápido"], correta: 1 },
+  { pergunta: "8. Ao ver um semáforo amarelo, deve:", respostas: ["Acelerar para passar", "Reduzir e preparar para parar", "Ignorar", "Parar somente se houver polícia"], correta: 1 },
+  { pergunta: "9. Ao conduzir à noite em estrada rural:", respostas: ["Usar luzes altas sempre", "Ignorar sinais", "Acelerar", "Usar luzes baixas e atenção"], correta: 3 },
+  { pergunta: "10. Ao aproximar-se de zona de obras:", respostas: ["Ignorar sinais", "Ultrapassar rapidamente", "Acelerar", "Reduzir e seguir instruções"], correta: 3 },
+  { pergunta: "11. Ao ver pedestre atravessando fora da passadeira:", respostas: ["Acelerar", "Ignorar", "Buzinar", "Reduzir e dar prioridade"], correta: 3 },
+  { pergunta: "12. Quando usar travão de mão?", respostas: ["Durante ultrapassagem", "Em curvas", "Ao arrancar", "Ao estacionar"], correta: 3 },
+  { pergunta: "13. Ao ultrapassar outro veículo, deve:", respostas: ["Acelerar e passar rápido", "Certificar-se que é seguro e deixar distância", "Buzinar", "Ultrapassar sempre pela direita"], correta: 1 },
+  { pergunta: "14. Qual a conduta correta em estrada com neblina?", respostas: ["Parar sempre", "Usar luzes altas", "Acelerar", "Usar luzes de nevoeiro e reduzir velocidade"], correta: 3 },
+  { pergunta: "15. Qual a função dos indicadores de direção?", respostas: ["Avisar mudança de direção", "Aumentar velocidade", "Acender faróis", "Decorar veículo"], correta: 0 },
+  { pergunta: "16. O que indica linha contínua dupla no centro da via?", respostas: ["Permitido ultrapassar", "Proibido ultrapassar", "Fim de via", "Zona escolar"], correta: 1 },
+  { pergunta: "17. Ao encontrar um animal na estrada:", respostas: ["Ignorar", "Acelerar", "Buzinar", "Reduzir e parar se necessário"], correta: 3 },
+  { pergunta: "18. Ao avistar sinal de curva perigosa à direita:", respostas: ["Parar", "Acelerar para sair rápido", "Usar buzina", "Reduzir velocidade"], correta: 3 },
+  { pergunta: "19. Ao ver um semáforo verde intermitente:", respostas: ["Parar", "Ignorar", "Acelerar", "Prosseguir com atenção"], correta: 3 },
+  { pergunta: "20. Ao estacionar em via pública:", respostas: ["Bloquear a estrada", "Estacionar em qualquer lugar", "Sempre à direita", "Respeitar sinais e linhas de estacionamento"], correta: 3 },
+  { pergunta: "21. Qual a prioridade ao sair de um estacionamento?", respostas: ["Veículo que sai", "Veículos na via", "Veículo maior", "Mais rápido"], correta: 1 },
+  { pergunta: "22. Ao ultrapassar ciclistas, deve:", respostas: ["Buzinar", "Acelerar ao lado", "Parar e esperar", "Manter distância e ultrapassar devagar"], correta: 3 },
+  { pergunta: "23. Quando usar luzes de presença?", respostas: ["Sempre", "À noite ou baixa visibilidade", "Somente em autoestrada", "Nunca"], correta: 1 },
+  { pergunta: "24. Ao ver um pedestre atravessando fora da passadeira:", respostas: ["Acelerar", "Ignorar", "Buzinar", "Reduzir e dar prioridade"], correta: 3 },
+  { pergunta: "25. Ao ver um pedestre na passadeira:", respostas: ["Acelerar", "Ignorar", "Buzinar", "Dar prioridade"], correta: 3 }
+],
+
+
+12: [
+  { pergunta: "1. O que deve fazer ao avistar um sinal de ‘proibido estacionar’?", respostas: ["Estacionar normalmente", "Ignorar", "Estacionar apenas com autorização", "Parar imediatamente"], correta: 2 },
+  { pergunta: "2. Ao conduzir em estrada molhada, deve:", respostas: ["Acelerar", "Reduzir velocidade e aumentar distância de segurança", "Manter velocidade normal", "Parar sempre"], correta: 1 },
+  { pergunta: "3. Quem tem prioridade numa rotunda sem sinais?", respostas: ["Veículo que entra", "Veículo que circula", "Veículo maior", "Veículo mais rápido"], correta: 1 },
+  { pergunta: "4. Quando usar luzes de nevoeiro dianteiras?", respostas: ["Sempre", "Em neblina intensa", "Durante o dia", "Em autoestrada"], correta: 1 },
+  { pergunta: "5. Ao ultrapassar ciclistas, deve:", respostas: ["Buzinar", "Parar e esperar", "Acelerar ao lado", "Manter distância e ultrapassar devagar"], correta: 3 },
+  { pergunta: "6. Qual a função do triângulo de sinalização de emergência?", respostas: ["Avisar perigo e alertar outros condutores", "Indicar velocidade máxima", "Mostrar estacionamento", "Sinalizar curvas"], correta: 0 },
+  { pergunta: "7. Quem deve ceder passagem numa subida estreita?", respostas: ["Veículo que sobe", "Veículo que desce", "Veículo maior", "Mais rápido"], correta: 1 },
+  { pergunta: "8. Ao aproximar-se de zona de obras:", respostas: ["Ignorar sinais", "Ultrapassar rapidamente", "Acelerar", "Reduzir e seguir instruções"], correta: 3 },
+  { pergunta: "9. Ao ver um semáforo amarelo:", respostas: ["Acelerar para passar", "Reduzir e preparar para parar", "Ignorar", "Parar somente se houver polícia"], correta: 1 },
+  { pergunta: "10. Ao avistar pedestre fora da passadeira:", respostas: ["Buzinar", "Reduzir e dar prioridade", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "11. Qual a velocidade máxima em zona urbana?", respostas: ["30 km/h", "50 km/h", "60 km/h", "70 km/h"], correta: 1 },
+  { pergunta: "12. Quando usar travão de mão?", respostas: ["Durante ultrapassagem", "Em curvas", "Ao arrancar", "Ao estacionar"], correta: 3 },
+  { pergunta: "13. Qual a conduta correta em estrada com neblina?", respostas: ["Parar sempre", "Usar luzes altas", "Acelerar", "Usar luzes de nevoeiro e reduzir velocidade"], correta: 3 },
+  { pergunta: "14. Ao conduzir à noite em estrada rural:", respostas: ["Usar luzes altas sempre", "Ignorar sinais", "Acelerar", "Usar luzes baixas e atenção"], correta: 3 },
+  { pergunta: "15. Qual a prioridade ao sair de um estacionamento?", respostas: ["Veículo que sai", "Veículos na via", "Veículo maior", "Mais rápido"], correta: 1 },
+  { pergunta: "16. Ao encontrar um animal na estrada:", respostas: ["Ignorar", "Acelerar", "Buzinar", "Reduzir e parar se necessário"], correta: 3 },
+  { pergunta: "17. O que indica linha contínua dupla no centro da via?", respostas: ["Permitido ultrapassar", "Proibido ultrapassar", "Fim de via", "Zona escolar"], correta: 1 },
+  { pergunta: "18. Ao ultrapassar outro veículo, deve:", respostas: ["Acelerar e passar rápido", "Certificar-se que é seguro e deixar distância", "Buzinar", "Ultrapassar sempre pela direita"], correta: 1 },
+  { pergunta: "19. Quem tem prioridade numa estrada estreita?", respostas: ["Veículo maior", "Veículo que sobe", "Mais rápido", "Veículo que desce"], correta: 3 },
+  { pergunta: "20. Qual a função dos indicadores de direção?", respostas: ["Avisar mudança de direção", "Aumentar velocidade", "Acender faróis", "Decorar veículo"], correta: 0 },
+  { pergunta: "21. Ao avistar sinal de curva perigosa à esquerda:", respostas: ["Reduzir velocidade", "Acelerar", "Parar", "Usar buzina"], correta: 0 },
+  { pergunta: "22. Ao ver um semáforo verde intermitente:", respostas: ["Parar", "Ignorar", "Acelerar", "Prosseguir com atenção"], correta: 3 },
+  { pergunta: "23. Quando usar luzes de presença?", respostas: ["Sempre", "À noite ou baixa visibilidade", "Somente em autoestrada", "Nunca"], correta: 1 },
+  { pergunta: "24. Ao ver um pedestre atravessando fora da passadeira:", respostas: ["Acelerar", "Ignorar", "Buzinar", "Reduzir e dar prioridade"], correta: 3 },
+  { pergunta: "25. Ao ver um pedestre na passadeira:", respostas: ["Acelerar", "Ignorar", "Buzinar", "Dar prioridade"], correta: 3 }
+],
+
+
+
+
+13: [
+  { pergunta: "1. O que significa um sinal redondo com borda vermelha e linha branca horizontal?", respostas: ["Proibido entrar", "Proibido estacionar", "Fim de via", "Velocidade máxima"], correta: 0 },
+  { pergunta: "2. Ao aproximar-se de cruzamento sem sinalização, deve:", respostas: ["Parar sempre", "Dar prioridade à direita", "Dar prioridade à esquerda", "Acelerar"], correta: 1 },
+  { pergunta: "3. Quando usar luzes de nevoeiro traseiras?", respostas: ["Sempre", "Durante o dia", "Em autoestrada", "Em neblina intensa"], correta: 3 },
+  { pergunta: "4. Quem tem prioridade numa subida estreita?", respostas: ["Veículo que sobe", "Veículo que desce", "Veículo maior", "Mais rápido"], correta: 1 },
+  { pergunta: "5. Ao conduzir em estrada molhada:", respostas: ["Acelerar", "Reduzir velocidade e manter distância", "Parar sempre", "Manter velocidade"], correta: 1 },
+  { pergunta: "6. Ao avistar pedestre fora da passadeira:", respostas: ["Buzinar", "Reduzir e dar prioridade", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "7. Quem deve ceder passagem numa rotunda sem sinais?", respostas: ["Quem entra", "Quem circula", "Veículo maior", "Veículo mais rápido"], correta: 1 },
+  { pergunta: "8. Qual a função do triângulo de sinalização de emergência?", respostas: ["Avisar perigo e alertar outros condutores", "Indicar velocidade máxima", "Mostrar estacionamento", "Sinalizar curvas"], correta: 0 },
+  { pergunta: "9. O que indica linha branca contínua no centro da via?", respostas: ["Permitido ultrapassar", "Proibido ultrapassar", "Fim de via", "Zona escolar"], correta: 1 },
+  { pergunta: "10. Ao ultrapassar outro veículo, deve:", respostas: ["Certificar-se que é seguro e deixar distância", "Reduzir a velocidade", "Ligar luzes de nevoeiro", "Tocar a buzina"], correta: 0 },
+  { pergunta: "11. Ao avistar sinal de ‘lombada’:", respostas: ["Reduzir velocidade", "Acelerar", "Ignorar", "Ultrapassar"], correta: 0 },
+  { pergunta: "12. Qual a velocidade máxima em zona urbana?", respostas: ["30 km/h", "50 km/h", "60 km/h", "70 km/h"], correta: 1 },
+  { pergunta: "13. Quando usar travão de mão?", respostas: ["Ao estacionar", "Durante ultrapassagem", "Em curvas", "Ao arrancar"], correta: 0 },
+  { pergunta: "14. O que significa triângulo vermelho com carro derrapando?", respostas: ["Perigo de estrada escorregadia", "Proibido entrar", "Fim de via", "Zona escolar"], correta: 0 },
+  { pergunta: "15. Ao aproximar-se de zona de obras:", respostas: ["Aumentar velocidade", "Ignorar sinais", "Ultrapassar rapidamente", "Reduzir e seguir instruções"], correta: 3 },
+  { pergunta: "16. Qual a conduta correta em estrada com neblina?", respostas: ["Usar luzes altas", "Acelerar", "Parar sempre", "Usar luzes de nevoeiro e reduzir velocidade"], correta: 3 },
+  { pergunta: "17. Quem tem prioridade ao sair de um estacionamento?", respostas: ["O veículo que está na via", "O veículo que sai do estacionamento", "O maior veículo", "O mais rápido"], correta: 0 },
+  { pergunta: "18. Ao conduzir à noite em estrada rural:", respostas: ["Usar luzes baixas e atenção", "Usar luzes altas sempre", "Acelerar", "Ignorar sinais"], correta: 0 },
+  { pergunta: "19. O que deve fazer ao encontrar animal na estrada?", respostas: ["Ignorar", "Acelerar", "Reduzir e parar se necessário", "Buzinar"], correta: 2 },
+  { pergunta: "20. Qual a função das luzes de presença?", respostas: ["Melhorar visibilidade em locais escuros", "Aumentar potência dos faróis", "Indicar presença do veículo parado", "Evitar multa"], correta: 2 },
+  { pergunta: "21. Ao ver semáforo amarelo:", respostas: ["Acelerar para passar", "Reduzir e preparar para parar", "Ignorar", "Parar apenas se houver polícia"], correta: 1 },
+  { pergunta: "22. Sinal com duas setas, uma subindo e outra descendo:", respostas: ["Início estrada dupla", "Fim de estrada", "Circulação nos dois sentidos", "Proibido ultrapassar"], correta: 2 },
+  { pergunta: "23. Antes de iniciar ultrapassagem:", respostas: ["Verificar trânsito em sentido contrário", "Reduzir velocidade", "Ligar luzes de nevoeiro", "Tocar a buzina"], correta: 0 },
+  { pergunta: "24. Quem tem prioridade ao sair de estacionamento:", respostas: ["O veículo que está na via", "O veículo que sai", "O maior veículo", "O mais rápido"], correta: 0 },
+  { pergunta: "25. Ao aproximar-se de zona de obras:", respostas: ["Aumentar velocidade", "Ignorar sinais", "Reduzir e seguir instruções", "Ultrapassar rapidamente"], correta: 2 }
+],
+
+
+
+14: [
+  { pergunta: "1. O que deve fazer se travões falharem durante a condução?", respostas: ["Travar bruscamente", "Reduzir marcha e usar travão de mão com cuidado", "Desligar motor", "Saltar do veículo"], correta: 1 },
+  { pergunta: "2. Qual a função principal do velocímetro?", respostas: ["Medir consumo de combustível", "Indicar velocidade do veículo", "Mostrar temperatura do motor", "Controlar pressão dos pneus"], correta: 1 },
+  { pergunta: "3. Em caso de chuva intensa, deve:", respostas: ["Aumentar velocidade", "Manter distância e reduzir velocidade", "Ligar luzes altas", "Usar sinais sonoros"], correta: 1 },
+  { pergunta: "4. Sinal circular vermelho com carro no centro:", respostas: ["Proibição de trânsito", "Estacionamento permitido", "Via obrigatória", "Fim de restrição"], correta: 0 },
+  { pergunta: "5. Estacionar em cima do passeio é permitido:", respostas: ["Nunca", "Apenas à noite", "Quando não houver espaço na via", "Se houver sinal que permita"], correta: 3 },
+  { pergunta: "6. Ao aproximar-se de escola:", respostas: ["Aumentar velocidade", "Usar buzina", "Reduzir e estar atento", "Ignorar"], correta: 2 },
+  { pergunta: "7. Pisca-pisca deve ser usado:", respostas: ["Apenas à noite", "Sempre que mudar de direção ou faixa", "Somente em estradas sinalizadas", "Quando veículo parado"], correta: 1 },
+  { pergunta: "8. Se pneu rebentar:", respostas: ["Travar bruscamente", "Aumentar velocidade", "Segurar volante e reduzir gradualmente", "Puxar travão de mão"], correta: 2 },
+  { pergunta: "9. Sinal triangular fundo branco e borda vermelha:", respostas: ["Indicação de direção", "Proibição", "Perigo", "Obrigação"], correta: 2 },
+  { pergunta: "10. Renovar carta de condução:", respostas: ["A cada 10 anos", "Quando condutor quiser", "A cada 5 anos ou idade", "Nunca"], correta: 2 },
+  { pergunta: "11. Encontrar animais na estrada:", respostas: ["Tocar buzina e avançar", "Acelerar para assustar", "Reduzir e parar se necessário", "Ignorar"], correta: 2 },
+  { pergunta: "12. Sinal caminhão com faixa diagonal vermelha:", respostas: ["Proibido ultrapassar caminhões", "Proibido trânsito caminhões", "Trânsito apenas caminhões", "Cuidado curvas"], correta: 1 },
+  { pergunta: "13. Faixa amarela descontínua no bordo da via:", respostas: ["Proibido estacionar", "Permitido estacionar", "Estacionamento exclusivo", "Faixa para peões"], correta: 0 },
+  { pergunta: "14. Parar num semáforo vermelho:", respostas: ["Antes da passadeira", "Depois da passadeira", "Sobre a passadeira", "No meio do cruzamento"], correta: 0 },
+  { pergunta: "15. Veículo imobilizado numa passagem de nível:", respostas: ["Sair e empurrar", "Pedir ajuda e sair imediatamente", "Ficar dentro e esperar", "Sinalizar e tentar arrancar"], correta: 1 },
+  { pergunta: "16. Sinal azul com letra 'P':", respostas: ["Proibido estacionar", "Estacionamento permitido", "Paragem obrigatória", "Zona de perigo"], correta: 1 },
+  { pergunta: "17. Quando é proibido ultrapassar?", respostas: ["Em lombas, curvas ou cruzamentos", "Em vias largas", "Em zonas urbanas", "Durante o dia"], correta: 0 },
+  { pergunta: "18. Prioridade numa subida estreita:", respostas: ["Veículo que sobe", "Veículo que desce", "O mais rápido", "O maior"], correta: 1 },
+  { pergunta: "19. Função das luzes de presença:", respostas: ["Melhorar visibilidade em locais escuros", "Aumentar potência dos faróis", "Indicar presença do veículo parado", "Evitar multa"], correta: 2 },
+  { pergunta: "20. Sinal curva perigosa à direita:", respostas: ["Reduzir velocidade", "Acelerar", "Usar buzina", "Parar"], correta: 0 },
+  { pergunta: "21. Limite de álcool no sangue:", respostas: ["0.3 g/l", "0.5 g/l", "1.0 g/l", "2.0 g/l"], correta: 1 },
+  { pergunta: "22. Sinal com setas subindo e descendo:", respostas: ["Início estrada dupla", "Fim de estrada", "Circulação nos dois sentidos", "Proibido ultrapassar"], correta: 2 },
+  { pergunta: "23. Antes de ultrapassagem:", respostas: ["Verificar trânsito contrário", "Reduzir velocidade", "Ligar luzes de nevoeiro", "Tocar buzina"], correta: 0 },
+  { pergunta: "24. Prioridade ao sair de estacionamento:", respostas: ["O veículo na via", "O veículo que sai", "O maior veículo", "O mais rápido"], correta: 0 },
+  { pergunta: "25. Aproximar-se de zona de obras:", respostas: ["Aumentar velocidade", "Ignorar sinais", "Reduzir e seguir instruções", "Ultrapassar rapidamente"], correta: 2 }
+],
+
+
+
+
+15: [
+  { pergunta: "1. O que deve fazer ao avistar um sinal de ‘pare’?", respostas: ["Reduzir e verificar trânsito", "Parar completamente", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "2. Ao conduzir em estrada escorregadia, deve:", respostas: ["Acelerar", "Travar bruscamente", "Reduzir velocidade e manter distância", "Usar buzina"], correta: 2 },
+  { pergunta: "3. Quem tem prioridade numa rotunda com sinalização?", respostas: ["Veículo que entra", "Veículo que circula", "Veículo maior", "Mais rápido"], correta: 1 },
+  { pergunta: "4. Luzes de presença devem ser usadas:", respostas: ["Sempre", "À noite ou baixa visibilidade", "Somente em autoestrada", "Nunca"], correta: 1 },
+  { pergunta: "5. Ao ultrapassar pedestre na faixa:", respostas: ["Acelerar", "Ignorar", "Dar prioridade", "Buzinar"], correta: 2 },
+  { pergunta: "6. Ao aproximar-se de escola, deve:", respostas: ["Acelerar", "Reduzir velocidade e atenção", "Usar buzina", "Ignorar"], correta: 1 },
+  { pergunta: "7. Pisca-pisca deve ser usado:", respostas: ["Apenas à noite", "Sempre que mudar de direção ou faixa", "Somente em estradas sinalizadas", "Quando veículo parado"], correta: 1 },
+  { pergunta: "8. Se pneu rebentar em andamento:", respostas: ["Travar bruscamente", "Segurar volante e reduzir gradualmente", "Acelerar", "Puxar travão de mão"], correta: 1 },
+  { pergunta: "9. Sinal triangular com fundo branco e borda vermelha indica:", respostas: ["Direção obrigatória", "Proibição", "Perigo", "Paragem obrigatória"], correta: 2 },
+  { pergunta: "10. Renovação da carta de condução deve ser feita:", respostas: ["Quando quiser", "A cada 5 anos ou conforme idade", "A cada 10 anos", "Nunca"], correta: 1 },
+  { pergunta: "11. Ao encontrar animais na estrada:", respostas: ["Ignorar", "Reduzir e parar se necessário", "Acelerar para assustar", "Buzinar"], correta: 1 },
+  { pergunta: "12. Sinal com caminhão e faixa diagonal vermelha significa:", respostas: ["Proibido ultrapassar caminhões", "Proibido trânsito de caminhões", "Trânsito apenas caminhões", "Cuidado com curvas"], correta: 1 },
+  { pergunta: "13. Faixa amarela descontínua indica:", respostas: ["Proibido estacionar", "Permitido estacionar", "Estacionamento exclusivo", "Zona de peões"], correta: 0 },
+  { pergunta: "14. Parar num semáforo vermelho:", respostas: ["Antes da passadeira", "Depois da passadeira", "Sobre a passadeira", "No meio do cruzamento"], correta: 0 },
+  { pergunta: "15. Veículo imobilizado numa passagem de nível deve:", respostas: ["Sair e empurrar", "Pedir ajuda e sair imediatamente", "Ficar dentro e esperar", "Sinalizar e tentar arrancar"], correta: 1 },
+  { pergunta: "16. Sinal azul com letra 'P' indica:", respostas: ["Proibido estacionar", "Estacionamento permitido", "Paragem obrigatória", "Zona de perigo"], correta: 1 },
+  { pergunta: "17. Quando é proibido ultrapassar?", respostas: ["Em lombas, curvas ou cruzamentos", "Em vias largas", "Em zonas urbanas", "Durante o dia"], correta: 0 },
+  { pergunta: "18. Prioridade numa subida estreita:", respostas: ["Veículo que sobe", "Veículo que desce", "O maior", "O mais rápido"], correta: 1 },
+  { pergunta: "19. Função das luzes de presença:", respostas: ["Melhorar visibilidade", "Aumentar potência dos faróis", "Indicar veículo parado", "Evitar multa"], correta: 2 },
+  { pergunta: "20. Sinal de curva perigosa à direita:", respostas: ["Reduzir velocidade", "Acelerar", "Usar buzina", "Parar"], correta: 0 },
+  { pergunta: "21. Limite de álcool permitido:", respostas: ["0.3 g/l", "0.5 g/l", "1.0 g/l", "2.0 g/l"], correta: 1 },
+  { pergunta: "22. Sinal com duas setas, subindo e descendo:", respostas: ["Início estrada dupla", "Fim de estrada", "Circulação nos dois sentidos", "Proibido ultrapassar"], correta: 2 },
+  { pergunta: "23. Antes de ultrapassagem deve:", respostas: ["Verificar trânsito contrário", "Reduzir velocidade", "Ligar luzes de nevoeiro", "Tocar buzina"], correta: 0 },
+  { pergunta: "24. Prioridade ao sair de estacionamento:", respostas: ["Veículo que está na via", "Veículo que sai", "O maior veículo", "O mais rápido"], correta: 0 },
+  { pergunta: "25. Ao aproximar-se de zona de obras:", respostas: ["Aumentar velocidade", "Ignorar sinais", "Reduzir e seguir instruções", "Ultrapassar rapidamente"], correta: 2 }
+],
+
+
+
+
+
+
+
+
+
+
+
+};
+
+/* ============================
+   Variáveis de Controle
+============================ */
+let exameAtual = [];
+let indicePergunta = 0;
+let respostasSelecionadas = [];
+
+/* ============================
+   Funções do Exame
+============================ */
+
+function fecharExame() {
+    document.getElementById("area-exame").style.display = "none"; // esconde a caixa
+    respostasSelecionadas = []; // limpa respostas selecionadas
+    indicePergunta = 0;         // reinicia índice de pergunta
+    exameAtual = [];            // limpa exame atual
+}
+
+
+
+
+function abrirExame(id) {
+    exameAtual = exames[id];
+    indicePergunta = 0;
+    respostasSelecionadas = new Array(exameAtual.length).fill(null);
+    document.getElementById("area-exame").style.display = "block";
+    document.getElementById("resultado").style.display = "none";
+    mostrarPergunta();
+}
+
+function mostrarPergunta() {
+    let container = document.getElementById("pergunta-container");
+    container.innerHTML = "";
+
+    let p = document.createElement("h3");
+    p.textContent = `Pergunta ${indicePergunta + 1}: ${exameAtual[indicePergunta].pergunta}`;
+    container.appendChild(p);
+
+    exameAtual[indicePergunta].respostas.forEach((res, i) => {
+        let btn = document.createElement("button");
+        btn.textContent = res;
+        btn.className = "resposta";
+        btn.onclick = () => selecionarResposta(i);
+        if (respostasSelecionadas[indicePergunta] === i) {
+            btn.classList.add("resposta-selecionada");
+        }
+        container.appendChild(btn);
+    });
+}
+
+function selecionarResposta(i) {
+    respostasSelecionadas[indicePergunta] = i;
+    mostrarPergunta();
+}
+
+function proximaPergunta() {
+    if (indicePergunta < exameAtual.length - 1) {
+        indicePergunta++;
+        mostrarPergunta();
+    }
+}
+
+function voltarPergunta() {
+    if (indicePergunta > 0) {
+        indicePergunta--;
+        mostrarPergunta();
+    }
+}
+
+function terminarExame() {
+    let acertos = 0;
+    respostasSelecionadas.forEach((res, i) => {
+        if (res === exameAtual[i].correta) acertos++;
+    });
+    document.getElementById("resultado").style.display = "block";
+    document.getElementById("pontuacao").textContent = `Você acertou ${acertos} de ${exameAtual.length} perguntas.`;
+}
+</script>
+
+
+
+
+<footer style="text-align:center; margin-top:20px;">
+  <a href="https://www.hitwebcounter.com/" target="_blank">
+    <img src="https://hitwebcounter.com/counter/counter.php?page=YOUR_PAGE&style=0006&nbdigits=5&type=page&initCount=0" title="Web Counter" alt="counter" />
+  </a>
+</footer>

@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>emergencia - Exames</title>
+
+
+
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Código de Estrada</title>
+
+<button onclick="history.back()" style="padding:10px 20px; border-radius:8px; background-color:#3498db; color:white; border:none; cursor:pointer;">
+  Voltar
+</button>
+
+
+
+
+  <style>
+    /* Aqui vai todo o CSS */
+
+
+     .voltar-btn {
+  display: block;
+  margin: 20px auto;
+  padding: 10px 20px;
+  border-radius: 8px;
+  background-color: #e61b14;
+  color: white;
+  border: noe;
+  cursor: pointer;
+}
+
+
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+    }
+
+    .quiz-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .quiz-box {
+      background-color: #f0f0f0;
+      padding: 20px;
+      border-radius: 10px;
+      flex: 1 1 calc(25% - 20px); /* 4 caixas por linha no PC */
+      box-sizing: border-box;
+      min-width: 200px;
+    }
+
+    @media (max-width: 700px) {
+      .quiz-box {
+        flex: 1 1 calc(50% - 20px); /* 2 caixas por linha no celular */
+      }
+    }
+
+    @media (max-width: 400px) {
+      .quiz-box {
+        flex: 1 1 100%; /* 1 caixa por linha */
+      }
+    }
+  </style>
+</head>
+
+
+<style>
+/* ============================
+   CSS - Estilo Global e Exames
+============================ */
+
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-image: url('IMG/fundo.jpg'); /* coloque o nome da sua imagem */
+    background-size: cover;        /* cobre toda a tela */
+    background-repeat: no-repeat;  /* não repete */
+    background-position: center;   /* centraliza */
+    color: #000;
+    margin: 0;
+    padding: 0;
+
+}
+
+
+
+
+h1 {
+    color: #0033cc;
+    margin-top: 20px;
+}
+.exames-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 20px auto;
+}
+.exame {
+    cursor: pointer;
+    border: 2px solid #000;
+    border-radius: 15px;
+    overflow: hidden;
+    width: 220px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    background-color: #fff;
+}
+.exame img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.exame p {
+    background-color: #0033cc;
+    color: #fff;
+    margin: 0;
+    padding: 10px 0;
+    font-weight: bold;
+    font-size: 16px;
+}
+.exame:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.area-exame {
+    display: none;
+    position: fixed; /* Fixa no centro da tela */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    max-width: 650px;
+    padding: 25px;
+    border: 3px solid red;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    z-index: 999;
+
+    /* 🔹 Fundo com imagem */
+    background-image: url('IMG/temas.jpg'); /* 👉 coloque o nome da imagem aqui */
+    background-size: cover;       /* cobre toda a caixa */
+    background-position: center;  /* centraliza a imagem */
+    background-repeat: no-repeat; /* evita repetição */
+    
+    /* 🔹 Um leve filtro para manter legibilidade */
+    color: #d6c5c5;
+    backdrop-filter: brightness(0.95);
+}
+
+
+
+#pergunta-container h3 {
+    color: #f1f0f0ec;
+}
+.navegacao {
+    margin-top: 20px;
+}
+.navegacao button {
+    background-color: #d8dce400;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 25px;
+    margin: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s;
+}
+.navegacao button:hover {
+    background-color: #ac4fd6ab;
+    transform: scale(1.05);
+}
+.resposta {
+    display: block;
+    width: 90%;
+    margin: 10px auto;
+    padding: 12px;
+    border: 2px solid #f51d01f3;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background-color 0.3s, transform 0.2s;
+    background-color: #25457548;
+    color: #2cda09 ;
+}
+.resposta:hover {
+    background-color: #cce0ff;
+    transform: scale(1.02);
+}
+.resposta-selecionada {
+    background-color: #1ca809 !important;
+    border-color: #001a66;
+}
+#resultado {
+    margin-top: 15px;
+    padding: 10px;
+    border: 2px solid #0033cc;
+    border-radius: 15px;
+    background-color: #6b05dfe7;
+}
+#resultado h3 {
+    color: #dd1919;
+}
+#resultado p {
+    font-size: 18px;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+
+
+
+
+<h1>EXAME EMERGENCIA RODOVIARIA</h1>
+
+
+
+
+<div class="exames-container">
+    <div class="exame" onclick="abrirExame(1)">
+        <img src="IMG/fundoexemergencia.jpg" alt="Exame 1">
+        <p>EXAME 1</p>
+    </div>
+    <div class="exame" onclick="abrirExame(2)">
+        <img src="IMG/fundoexemergencia.jpg" alt="Exame 2">
+        <p>EXAME 2</p>
+    </div>
+    <div class="exame" onclick="abrirExame(3)">
+        <img src="IMG/fundoexemergencia.jpg" alt="Exame 3">
+        <p>EXAME 3</p>
+    </div>
+
+
+<div class="exame" onclick="abrirExame(4)">
+    <img src="IMG/fundoexemergencia.jpg"  alt="Exame 4">
+    <p>EXAME 4</p>
+</div>
+
+<div class="exame" onclick="abrirExame(5)">
+    <img src="IMG/fundoexemergencia.jpg" alt="Exame 5">
+    <p>EXAME 5</p>
+</div>
+
+<div class="exame" onclick="abrirExame(6)">
+    <img src="IMG/fundoexemergencia.jpg" alt="Exame 6">
+    <p>EXAME 6</p>
+</div>
+
+<div class="exame" onclick="abrirExame(7)">
+    <img src="IMG/fundoexemergencia.jpg" alt="Exame 7">
+    <p>EXAME 7</p>
+</div>
+
+<div class="exame" onclick="abrirExame(8)">
+    <img src="IMG/fundoexemergencia.jpg" alt="Exame 8">
+    <p>EXAME 8</p>
+</div>
+
+<div class="exame" onclick="abrirExame(9)">
+    <img src="IMG/fundoexemergencia.jpg" alt="Exame 9">
+    <p>EXAME 9</p>
+</div>
+
+<div class="exame" onclick="abrirExame(10)">
+    <img src="IMG/fundoexemergencia.jpg" alt="Exame 10">
+    <p>EXAME 10</p>
+</div>
+
+<div class="exame" onclick="abrirExame(11)">
+    <img src="IMG/fundoexemergencia.jpg" alt="Exame 11">
+    <p>EXAME 11</p>
+</div>
+
+
+<div class="exame" onclick="abrirExame(12)">
+    <img src="IMG/fundoexemergencia.jpg" alt="Exame 12">
+    <p>EXAME 12</p>
+</div>
+
+<div class="exame" onclick="abrirExame(13)">
+    <img src="IMG/fundoexemergencia.jpg" alt="Exame 13">
+    <p>EXAME 13</p>
+</div>
+
+<div class="exame" onclick="abrirExame(14)">
+    <img src="IMG/fundoexemergencia.jpg" alt="Exame 14">
+    <p>EXAME 14</p>
+</div>
+
+<div class="exame" onclick="abrirExame(15)">
+    <img src="IMG/fundoexemergencia.jpg" alt="Exame 15">
+    <p>EXAME 15</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+<div id="area-exame" class="area-exame">
+    <button id="fechar-exame" onclick="fecharExame()" style="position:absolute; top:10px; right:15px; font-size:20px; font-weight:bold; border:none; background:none; cursor:pointer;">&times;</button>
+    <h2 id="titulo-exame">Exame</h2>
+    <div id="pergunta-container"></div>
+    <div class="navegacao">
+        <button onclick="voltarPergunta()">Anterior</button>
+        <button onclick="proximaPergunta()">Próxima</button>
+        <button onclick="terminarExame()">Terminar</button>
+    </div>
+    <div id="resultado" style="display:none;">
+        <h3>Resultado:</h3>
+        <p id="pontuacao"></p>
+    </div>
+</div>
+
+
+<script>
+/* ============================
+   Estrutura dos Exames
+============================ */
+
+
+
+
+/*  ===================================
+    TODOS EXAMES   ESTAO NO LET EXAMES SO ABRR >... NO 277
+======================================
+
+
+
+*/         
+let exames = {
+    
+ 1: [
+  { pergunta: "1. O que deve fazer ao encontrar um veículo acidentado na estrada?", respostas: ["Ignorar e seguir", "Sinalizar o local e chamar ajuda", "Acelerar para não atrasar", "Tentar remover o veículo sozinho"], correta: 1 },
+  { pergunta: "2. Como sinalizar um acidente à noite?", respostas: ["Apenas com o pisca-alerta", "Colocando triângulos refletivos", "Acender o farol alto constantemente", "Tocar buzina"], correta: 1 },
+  { pergunta: "3. Se houver derramamento de combustível na estrada, o que fazer?", respostas: ["Passar rápido para não se sujar", "Avisar autoridades e isolar a área", "Ignorar", "Molhar com água para diluir"], correta: 1 },
+  { pergunta: "4. Qual equipamento é essencial em emergências rodoviárias?", respostas: ["Kit de primeiros socorros", "Rádio portátil", "Almofada de carro", "Lanterna apenas"], correta: 0 },
+  { pergunta: "5. Ao se deparar com um pneu furado na estrada, você deve:", respostas: ["Parar em local seguro e trocar o pneu", "Parar no meio da estrada", "Empurrar o carro até casa", "Continuar dirigindo"], correta: 0 },
+  { pergunta: "6. Se um condutor estiver desmaiado ao volante, o que fazer?", respostas: ["Gritar para acordar", "Remover o condutor do carro sozinho", "Acionar serviços de emergência imediatamente", "Ignorar"], correta: 2 },
+  { pergunta: "7. Ao encontrar um veículo parado em curva, você deve:", respostas: ["Tocar buzina", "Reduzir velocidade e contornar com cuidado", "Ultrapassar rapidamente", "Parar atrás sem sinalizar"], correta: 1 },
+  { pergunta: "8. Como indicar perigo na estrada com visibilidade reduzida?", respostas: ["Sinalizar com colete refletivo e triângulo", "Apenas buzinar", "Não fazer nada", "Acelerar para sair do local"], correta: 0 },
+  { pergunta: "9. O que fazer se o carro aquecer e ferver o radiador?", respostas: ["Abrir o capô imediatamente e tocar metal quente", "Desligar o motor e aguardar resfriar", "Acelerar para esfriar mais rápido", "Ignorar e continuar"], correta: 1 },
+  { pergunta: "10. Em caso de acidente sem feridos, a primeira ação deve ser:", respostas: ["Sinalizar o local e mover os veículos com segurança", "Discutir com o outro condutor", "Deixar tudo como está", "Chamar amigos"], correta: 0 },
+  { pergunta: "11. Como reagir a um veículo descontrolado vindo na direção contrária?", respostas: ["Parar na pista e esperar", "Sair da pista e buscar local seguro", "Acender faróis e buzinar", "Ignorar"], correta: 1 },
+  { pergunta: "12. Ao ver um incêndio próximo à estrada, você deve:", respostas: ["Passar rápido para não se atrasar", "Manter distância e avisar bombeiros", "Tentar apagar sozinho com água", "Ignorar"], correta: 1 },
+  { pergunta: "13. Qual é a função do triângulo de sinalização?", respostas: ["Avisar outros condutores sobre perigo à frente", "Enfeitar o carro", "Iluminar a estrada", "Parar veículos de emergência"], correta: 0 },
+  { pergunta: "14. Se um passageiro estiver passando mal no carro, você deve:", respostas: ["Parar e buscar ajuda médica", "Dar água e continuar dirigindo", "Ignorar", "Mandar ele esperar até chegar em casa"], correta: 0 },
+  { pergunta: "15. Ao se deparar com um animal grande na estrada, o correto é:", respostas: ["Acelerar para ultrapassar", "Reduzir e contornar com segurança", "Buzinar e passar", "Parar no meio da estrada"], correta: 1 },
+  { pergunta: "16. Como reagir a um veículo de emergência com sirene ligada atrás de você?", respostas: ["Continuar normalmente", "Dar prioridade e encostar à direita", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "17. Em caso de acidente com feridos graves, o condutor deve:", respostas: ["Tocar buzina para atrair atenção", "Socorrer imediatamente com cuidado e chamar ajuda", "Mover os feridos sozinho", "Sair do local"], correta: 1 },
+  { pergunta: "18. Qual é a distância segura de veículos parados em emergência?", respostas: ["1 metro", "Depende da velocidade", "5 metros", "2 metros"], correta: 2 },
+  { pergunta: "19. Se houver neblina intensa, o condutor deve:", respostas: ["Acelerar para passar rápido", "Reduzir velocidade e usar luzes adequadas", "Manter velocidade normal", "Parar no meio da estrada"], correta: 1 },
+  { pergunta: "20. Como agir ao ver uma lombada com água acumulada?", respostas: ["Passar rápido", "Reduzir velocidade e contornar", "Ignorar", "Buzinar para alertar outros"], correta: 1 },
+  { pergunta: "21. Ao estacionar em emergência na estrada, é obrigatório:", respostas: ["Deixar veículo ligado", "Sinalizar e colocar triângulo de alerta", "Acelerar para não atrapalhar", "Ignorar"], correta: 1 },
+  { pergunta: "22. Se houver derrapagem em estrada molhada, o condutor deve:", respostas: ["Acelerar", "Frear bruscamente", "Manter direção firme e reduzir velocidade", "Virar rapidamente"], correta: 2 },
+  { pergunta: "23. Qual a prioridade de um condutor em emergência?", respostas: ["Chegar rápido em casa", "Evitar acidentes e proteger vidas", "Buzinar constantemente", "Ultrapassar todos os veículos"], correta: 1 },
+  { pergunta: "24. Ao presenciar um acidente com vários veículos, a primeira ação é:", respostas: ["Sinalizar o local e chamar ajuda", "Tentar mover todos os carros", "Buzinar para chamar atenção", "Continuar o trajeto"], correta: 0 },
+  { pergunta: "25. Se o carro ficar preso em atoleiro na estrada, você deve:", respostas: ["Acelerar com força", "Chamar ajuda e usar técnicas seguras", "Ignorar e sair do carro", "Empurrar sozinho"], correta: 1 }
+    ],
+    
+
+
+    2: [
+      { pergunta: "1. Veículo imobilizado em local perigoso, ação correta?", respostas: ["Sinalizar e reduzir velocidade", "Ignorar e seguir", "Acelerar para passar rápido", "Empurrar sozinho"], correta: 0 },
+      { pergunta: "2. Neblina intensa na estrada exige:", respostas: ["Ignorar e manter velocidade", "Reduzir velocidade e acender luzes adequadas", "Acelerar", "Parar no meio da pista"], correta: 1 },
+      { pergunta: "3. Derramamento de óleo na estrada, o correto é:", respostas: ["Avisar autoridades e isolar área", "Continuar normalmente", "Buzinar", "Passar rápido"], correta: 0 },
+      { pergunta: "4. Equipamento essencial em emergências rodoviárias:", respostas: ["Fita adesiva", "Kit de primeiros socorros", "Rádio portátil", "Protetor solar"], correta: 1 },
+      { pergunta: "5. Pneus danificados exigem:", respostas: ["Continuar dirigindo", "Parar em local seguro e trocar", "Chamar amigos", "Tocar buzina"], correta: 1 },
+      { pergunta: "6. Condutor desorientado:", respostas: ["Dar farol alto", "Ignorar", "Tentar guiá-lo sozinho", "Acionar serviços de emergência"], correta: 3 },
+      { pergunta: "7. Veículo parado em curva, ação correta:", respostas: ["Ultrapassar rapidamente", "Reduzir velocidade e contornar com cuidado", "Parar atrás sem sinalizar", "Ignorar"], correta: 1 },
+      { pergunta: "8. Sinalizar perigo com baixa visibilidade:", respostas: ["Ignorar", "Acelerar", "Apenas buzinar", "Usar colete refletivo e triângulo"], correta: 3 },
+      { pergunta: "9. Motor superaquecido:", respostas: ["Abrir capô e tocar metal quente", "Desligar motor e aguardar resfriar", "Acelerar para esfriar", "Ignorar"], correta: 1 },
+      { pergunta: "10. Veículo parado sem feridos:", respostas: ["Ignorar", "Discutir com outro condutor", "Sinalizar o local e mover com segurança", "Chamar amigos"], correta: 2 },
+      { pergunta: "11. Veículo descontrolado vindo na direção contrária:", respostas: ["Parar na pista", "Ignorar", "Sair da pista e buscar local seguro", "Buzinar"], correta: 2 },
+      { pergunta: "12. Fogo próximo à estrada:", respostas: ["Ignorar", "Tentar apagar sozinho", "Passar rápido", "Manter distância e avisar bombeiros"], correta: 3 },
+      { pergunta: "13. Função do triângulo de sinalização:", respostas: ["Enfeitar carro", "Parar veículos de emergência", "Iluminar estrada", "Avisar outros condutores sobre perigo"], correta: 3 },
+      { pergunta: "14. Passageiro passando mal:", respostas: ["Dar água e continuar dirigindo", "Ignorar", "Parar e buscar ajuda médica", "Mandar esperar"], correta: 2 },
+      { pergunta: "15. Animal na estrada:", respostas: ["Parar no meio da estrada", "Buzinar", "Acelerar para ultrapassar", "Reduzir e contornar com segurança"], correta: 3 },
+      { pergunta: "16. Veículo de emergência atrás:", respostas: ["Ignorar", "Continuar normalmente", "Acelerar", "Dar prioridade e encostar à direita"], correta: 3 },
+      { pergunta: "17. Pessoa ferida na estrada:", respostas: ["Ignorar", "Mover sozinho", "Socorrer com cuidado e chamar ajuda", "Tocar buzina"], correta: 2 },
+      { pergunta: "18. Distância segura de veículos parados:", respostas: ["Depende da velocidade", "1 metro", "5 metros", "2 metros"], correta: 2 },
+      { pergunta: "19. Estrada molhada exige:", respostas: ["Frear bruscamente", "Virar rapidamente", "Reduzir velocidade e manter direção firme", "Acelerar"], correta: 2 },
+      { pergunta: "20. Lombada com água acumulada:", respostas: ["Buzinar para alertar outros", "Ignorar", "Reduzir velocidade e contornar", "Passar rápido"], correta: 2 },
+      { pergunta: "21. Estacionar em emergência:", respostas: ["Ignorar", "Deixar veículo ligado", "Acelerar para não atrapalhar", "Sinalizar e colocar triângulo de alerta"], correta: 3 },
+      { pergunta: "22. Derrapagem em estrada molhada:", respostas: ["Acelerar", "Frear bruscamente", "Manter direção firme e reduzir velocidade", "Virar rapidamente"], correta: 2 },
+      { pergunta: "23. Prioridade do condutor:", respostas: ["Ultrapassar todos", "Evitar acidentes e proteger vidas", "Chegar rápido em casa", "Buzinar"], correta: 1 },
+      { pergunta: "24. Presenciar veículos parados:", respostas: ["Tentar mover veículos sozinho", "Continuar trajeto", "Sinalizar e chamar ajuda", "Buzinar"], correta: 2 },
+      { pergunta: "25. Veículo preso em atoleiro:", respostas: ["Empurrar sozinho", "Chamar ajuda e usar técnicas seguras", "Ignorar", "Acelerar com força"], correta: 1 }
+    ],
+  
+
+    3: [
+      { pergunta: "1. Veículo imobilizado em curva estreita, ação correta?", respostas: ["Sinalizar e reduzir velocidade", "Ignorar e seguir", "Acelerar para passar rápido", "Empurrar sozinho"], correta: 0 },
+      { pergunta: "2. Como sinalizar perigo à noite com visibilidade limitada?", respostas: ["Usar luzes de emergência e triângulo", "Acelerar para sair do local", "Apenas buzinar", "Parar no meio da pista"], correta: 0 },
+      { pergunta: "3. Derramamento de líquido escorregadio na estrada, ação segura?", respostas: ["Avisar autoridades e isolar área", "Continuar normalmente", "Buzinar para alertar", "Passar rápido"], correta: 0 },
+      { pergunta: "4. Equipamento essencial em qualquer emergência rodoviária?", respostas: ["Rádio portátil", "Fita adesiva", "Kit de primeiros socorros", "Protetor solar"], correta: 2 },
+      { pergunta: "5. Pneus com pressão baixa, qual atitude correta?", respostas: ["Continuar dirigindo", "Parar e ajustar pressão", "Chamar amigos", "Ignorar"], correta: 1 },
+      { pergunta: "6. Condutor mostrando sinais de desorientação, o que fazer?", respostas: ["Dar farol alto", "Ignorar", "Tentar guiá-lo sozinho", "Acionar serviços de emergência"], correta: 3 },
+      { pergunta: "7. Obstáculo na estrada em curva, como agir?", respostas: ["Ultrapassar rapidamente", "Reduzir velocidade e contornar com cuidado", "Parar atrás sem sinalizar", "Ignorar"], correta: 1 },
+      { pergunta: "8. Baixa visibilidade na estrada exige qual sinalização?", respostas: ["Ignorar", "Acelerar", "Apenas buzinar", "Usar colete refletivo e triângulo"], correta: 3 },
+      { pergunta: "9. Motor superaquecendo, qual é a ação correta?", respostas: ["Abrir capô e tocar metal quente", "Desligar motor e aguardar resfriar", "Acelerar para esfriar", "Ignorar"], correta: 1 },
+      { pergunta: "10. Veículo parado sem feridos, primeira ação?", respostas: ["Ignorar", "Discutir com outro condutor", "Sinalizar o local e mover com segurança", "Chamar amigos"], correta: 2 },
+      { pergunta: "11. Veículo descontrolado vindo na direção contrária, ação?", respostas: ["Parar na pista", "Ignorar", "Sair da pista e buscar local seguro", "Buzinar"], correta: 2 },
+      { pergunta: "12. Fogo próximo à estrada, qual atitude?", respostas: ["Ignorar", "Tentar apagar sozinho", "Passar rápido", "Manter distância e avisar bombeiros"], correta: 3 },
+      { pergunta: "13. Função do triângulo de sinalização?", respostas: ["Enfeitar carro", "Parar veículos de emergência", "Iluminar estrada", "Avisar outros condutores sobre perigo"], correta: 3 },
+      { pergunta: "14. Passageiro passando mal no carro, como agir?", respostas: ["Dar água e continuar dirigindo", "Ignorar", "Parar e buscar ajuda médica", "Mandar esperar"], correta: 2 },
+      { pergunta: "15. Animal na estrada, atitude correta?", respostas: ["Parar no meio da estrada", "Buzinar", "Acelerar para ultrapassar", "Reduzir e contornar com segurança"], correta: 3 },
+      { pergunta: "16. Veículo de emergência atrás, ação do condutor?", respostas: ["Ignorar", "Continuar normalmente", "Acelerar", "Dar prioridade e encostar à direita"], correta: 3 },
+      { pergunta: "17. Pessoa ferida na estrada, ação correta?", respostas: ["Ignorar", "Mover sozinho", "Socorrer com cuidado e chamar ajuda", "Tocar buzina"], correta: 2 },
+      { pergunta: "18. Distância segura de veículos parados?", respostas: ["Depende da velocidade", "1 metro", "5 metros", "2 metros"], correta: 2 },
+      { pergunta: "19. Estrada molhada, qual ação segura?", respostas: ["Frear bruscamente", "Virar rapidamente", "Reduzir velocidade e manter direção firme", "Acelerar"], correta: 2 },
+      { pergunta: "20. Lombada com água acumulada, como agir?", respostas: ["Buzinar para alertar", "Ignorar", "Reduzir velocidade e contornar", "Passar rápido"], correta: 2 },
+      { pergunta: "21. Estacionar em emergência na estrada, ação correta?", respostas: ["Ignorar", "Deixar veículo ligado", "Acelerar para não atrapalhar", "Sinalizar e colocar triângulo de alerta"], correta: 3 },
+      { pergunta: "22. Derrapagem em estrada molhada, atitude correta?", respostas: ["Acelerar", "Frear bruscamente", "Manter direção firme e reduzir velocidade", "Virar rapidamente"], correta: 2 },
+      { pergunta: "23. Prioridade do condutor em situação de risco?", respostas: ["Ultrapassar todos", "Evitar acidentes e proteger vidas", "Chegar rápido em casa", "Buzinar"], correta: 1 },
+      { pergunta: "24. Presenciar veículos parados em estrada, ação correta?", respostas: ["Tentar mover veículos sozinho", "Continuar trajeto", "Sinalizar e chamar ajuda", "Buzinar"], correta: 2 },
+      { pergunta: "25. Veículo preso em atoleiro, ação segura?", respostas: ["Empurrar sozinho", "Chamar ajuda e usar técnicas seguras", "Ignorar", "Acelerar com força"], correta: 1 }
+    ],
+  
+    
+
+4: [
+  { pergunta: "1. Sinal de fumaça na estrada, atitude correta?", respostas: ["Ignorar", "Parar e investigar sozinho", "Sinalizar e chamar serviços de emergência", "Acelerar"], correta: 2 },
+  { pergunta: "2. Veículo com freio de mão falhando, o que fazer?", respostas: ["Continuar viagem", "Reduzir marcha e buscar local seguro", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "3. Condutor distraído com celular, ação segura?", respostas: ["Buzinar", "Reduzir velocidade e manter distância", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "4. Derramamento de óleo na pista, como agir?", respostas: ["Passar rápido", "Avisar autoridades e isolar área", "Ignorar", "Empurrar sozinho"], correta: 1 },
+  { pergunta: "5. Condutor com sinais de embriaguez, atitude correta?", respostas: ["Ignorar", "Encostar e acionar polícia", "Continuar dirigindo", "Acelerar"], correta: 1 },
+  { pergunta: "6. Veículo preso em lama, ação segura?", respostas: ["Empurrar sozinho", "Chamar ajuda e usar técnicas seguras", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "7. Condutor com convulsão, como agir?", respostas: ["Continuar dirigindo", "Parar veículo com segurança e chamar ajuda médica", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "8. Obstáculo na estrada à noite, ação correta?", respostas: ["Passar rápido", "Reduzir velocidade e sinalizar", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "9. Motor superaquecendo, atitude correta?", respostas: ["Abrir capô e tocar metal quente", "Desligar motor e aguardar resfriar", "Acelerar para esfriar", "Ignorar"], correta: 1 },
+  { pergunta: "10. Passageiro passando mal, ação correta?", respostas: ["Dar água e continuar", "Ignorar", "Parar e buscar ajuda médica", "Mandar esperar"], correta: 2 },
+  { pergunta: "11. Sinalização de obras, conduta segura?", respostas: ["Acelerar", "Reduzir velocidade e seguir indicação", "Ignorar", "Buzinar"], correta: 1 },
+  { pergunta: "12. Veículo de emergência atrás, ação correta?", respostas: ["Ignorar", "Continuar normalmente", "Acelerar", "Dar prioridade e encostar à direita"], correta: 3 },
+  { pergunta: "13. Derrapagem em estrada molhada, como agir?", respostas: ["Acelerar", "Frear bruscamente", "Manter direção firme e reduzir velocidade", "Virar rapidamente"], correta: 2 },
+  { pergunta: "14. Estacionar em emergência, ação correta?", respostas: ["Ignorar", "Deixar veículo ligado", "Acelerar", "Sinalizar e colocar triângulo"], correta: 3 },
+  { pergunta: "15. Animal na estrada, atitude segura?", respostas: ["Parar no meio", "Buzinar", "Acelerar", "Reduzir e contornar com segurança"], correta: 3 },
+  { pergunta: "16. Veículo capotado, primeira ação?", respostas: ["Tentar virar sozinho", "Sinalizar, acionar emergência e não mover feridos", "Ignorar", "Buzinar"], correta: 1 },
+  { pergunta: "17. Derramamento de combustível, ação correta?", respostas: ["Tentar limpar sozinho", "Manter distância e avisar autoridades", "Passar rápido", "Ignorar"], correta: 1 },
+  { pergunta: "18. Prioridade em situação de risco?", respostas: ["Ultrapassar todos", "Evitar acidentes e proteger vidas", "Chegar rápido em casa", "Buzinar"], correta: 1 },
+  { pergunta: "19. Buraco grande na estrada, como agir?", respostas: ["Passar rápido", "Reduzir velocidade e contornar", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "20. Sinal de alerta de deslizamento de terra, ação correta?", respostas: ["Acelerar", "Reduzir velocidade e seguir com atenção", "Ignorar", "Buzinar"], correta: 1 },
+  { pergunta: "21. Condutor inconsciente no volante, ação correta?", respostas: ["Buzinar", "Parar veículo com segurança e chamar ajuda médica", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "22. Veículo preso em enchente, o que fazer?", respostas: ["Tentar atravessar sozinho", "Sair com segurança e chamar ajuda", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "23. Lombada com água, ação segura?", respostas: ["Buzinar", "Ignorar", "Reduzir velocidade e contornar", "Passar rápido"], correta: 2 },
+  { pergunta: "24. Veículo quebrado no acostamento, ação correta?", respostas: ["Sinalizar e chamar ajuda", "Ignorar", "Empurrar sozinho", "Continuar viagem"], correta: 0 },
+  { pergunta: "25. Condutor desorientado, ação correta?", respostas: ["Dar farol alto", "Ignorar", "Tentar guiá-lo sozinho", "Acionar serviços de emergência"], correta: 3 }
+],
+
+5: [
+  { pergunta: "1. Derrapagem em curva, como agir?", respostas: ["Acelerar", "Frear bruscamente", "Manter direção firme e reduzir velocidade", "Virar rapidamente"], correta: 2 },
+  { pergunta: "2. Motor superaquecendo, atitude correta?", respostas: ["Abrir capô e tocar metal quente", "Desligar motor e aguardar resfriar", "Acelerar para esfriar", "Ignorar"], correta: 1 },
+  { pergunta: "3. Sinal de alerta de obras, conduta do condutor?", respostas: ["Acelerar", "Reduzir velocidade e seguir indicação", "Ignorar", "Buzinar"], correta: 1 },
+  { pergunta: "4. Veículo de emergência atrás, atitude correta?", respostas: ["Ignorar", "Continuar normalmente", "Acelerar", "Dar prioridade e encostar à direita"], correta: 3 },
+  { pergunta: "5. Veículo preso em lama, ação segura?", respostas: ["Empurrar sozinho", "Chamar ajuda e usar técnicas seguras", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "6. Condutor embriagado, ação correta?", respostas: ["Continuar dirigindo", "Encostar e acionar polícia", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "7. Passageiro passando mal, atitude correta?", respostas: ["Dar água e continuar", "Ignorar", "Parar e buscar ajuda médica", "Mandar esperar"], correta: 2 },
+  { pergunta: "8. Obstáculo à noite, ação segura?", respostas: ["Passar rápido", "Reduzir velocidade e sinalizar", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "9. Veículo capotado, primeira ação?", respostas: ["Tentar virar sozinho", "Sinalizar, acionar emergência e não mover feridos", "Ignorar", "Buzinar"], correta: 1 },
+  { pergunta: "10. Animal na estrada, como agir?", respostas: ["Parar no meio", "Buzinar", "Acelerar", "Reduzir e contornar com segurança"], correta: 3 },
+  { pergunta: "11. Condutor desmaiado, ação correta?", respostas: ["Continuar dirigindo", "Encostar com segurança e chamar ajuda médica", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "12. Derramamento de óleo, ação segura?", respostas: ["Passar rápido", "Avisar autoridades e isolar área", "Ignorar", "Empurrar sozinho"], correta: 1 },
+  { pergunta: "13. Prioridade em situação de risco?", respostas: ["Ultrapassar todos", "Evitar acidentes e proteger vidas", "Chegar rápido em casa", "Buzinar"], correta: 1 },
+  { pergunta: "14. Estacionar em emergência, ação correta?", respostas: ["Ignorar", "Deixar veículo ligado", "Acelerar", "Sinalizar e colocar triângulo"], correta: 3 },
+  { pergunta: "15. Sinal de fumaça na estrada, atitude correta?", respostas: ["Ignorar", "Parar e investigar sozinho", "Sinalizar e chamar serviços de emergência", "Acelerar"], correta: 2 },
+  { pergunta: "16. Condutor distraído com celular, ação correta?", respostas: ["Buzinar", "Reduzir velocidade e manter distância", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "17. Buraco grande na estrada, como agir?", respostas: ["Passar rápido", "Reduzir velocidade e contornar", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "18. Veículo preso em enchente, o que fazer?", respostas: ["Tentar atravessar sozinho", "Sair com segurança e chamar ajuda", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "19. Lombada com água, ação segura?", respostas: ["Buzinar", "Ignorar", "Reduzir velocidade e contornar", "Passar rápido"], correta: 2 },
+  { pergunta: "20. Condutor inconsciente, ação correta?", respostas: ["Buzinar", "Parar veículo com segurança e chamar ajuda médica", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "21. Obstáculo visível à noite, como agir?", respostas: ["Reduzir velocidade e sinalizar", "Acelerar", "Ignorar", "Buzinar"], correta: 0 },
+  { pergunta: "22. Veículo com falha de direção, ação segura?", respostas: ["Continuar normalmente", "Reduzir velocidade e buscar local seguro", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "23. Condutor com sintomas de fadiga, atitude correta?", respostas: ["Continuar dirigindo", "Parar e descansar", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "24. Fogo próximo à estrada, atitude correta?", respostas: ["Ignorar", "Tentar apagar sozinho", "Passar rápido", "Manter distância e avisar bombeiros"], correta: 3 },
+  { pergunta: "25. Sinal de alerta de deslizamento de terra, ação correta?", respostas: ["Acelerar", "Reduzir velocidade e seguir com atenção", "Ignorar", "Buzinar"], correta: 1 }
+],
+
+
+6: [
+  { pergunta: "1. Veículo com pane elétrica na estrada, primeira ação?", respostas: ["Tentar religar sem sinalizar", "Sinalizar e desligar motor", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "2. Acidente sem feridos, como proceder?", respostas: ["Deixar veículos no meio da estrada", "Sinalizar e trocar informações", "Chamar polícia apenas se quiser", "Acelerar"], correta: 0 },
+  { pergunta: "3. Caminhão derramando carga perigosa, ação correta?", respostas: ["Passar rápido", "Avisar autoridades e isolar área", "Ignorar", "Tentar recolher sozinho"], correta: 1 },
+  { pergunta: "4. Condutor desmaia na estrada, como agir?", respostas: ["Tentar mover o carro sozinho", "Chamar ajuda médica e acionar freio de emergência", "Buzinar", "Ignorar"], correta: 2 },
+  { pergunta: "5. Neve ou gelo na estrada, atitude segura?", respostas: ["Acelerar para passar rápido", "Reduzir velocidade e dirigir com cuidado", "Parar no meio da pista", "Ignorar"], correta: 1 },
+  { pergunta: "6. Sinalização temporária na estrada, qual ação do condutor?", respostas: ["Ignorar", "Reduzir velocidade e seguir indicações", "Acelerar", "Passar sem olhar"], correta: 3 },
+  { pergunta: "7. Motorista sofre ataque de vertigem, como agir?", respostas: ["Continuar dirigindo", "Encostar com segurança e chamar ajuda", "Acelerar", "Parar no meio da estrada"], correta: 1 },
+  { pergunta: "8. Veículo em chamas, primeira ação?", respostas: ["Tentar apagar sozinho sem proteção", "Sair do veículo e chamar bombeiros", "Continuar viagem", "Buzinar"], correta: 1 },
+  { pergunta: "9. Condutor ultrapassando obstáculo, ação segura?", respostas: ["Ultrapassar rapidamente", "Reduzir velocidade e verificar segurança", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "10. Passageiro com ataque de pânico no veículo, atitude correta?", respostas: ["Ignorar", "Parar e acalmar o passageiro", "Continuar viagem", "Buzinar"], correta: 1 },
+  { pergunta: "11. Veículo capotado em estrada, o que fazer?", respostas: ["Buzinar e seguir", "Sinalizar, acionar serviços de emergência e não mover feridos", "Tentar virar sozinho", "Ignorar"], correta: 1 },
+  { pergunta: "12. Acidente com derramamento de combustível, ação segura?", respostas: ["Tentar limpar sozinho", "Manter distância, avisar autoridades e sinalizar", "Passar rápido", "Ignorar"], correta: 2 },
+  { pergunta: "13. Condutor distraído com celular, risco de colisão, como agir?", respostas: ["Buzinar", "Reduzir velocidade e manter distância segura", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "14. Veículo preso na lama, ação correta?", respostas: ["Chamar ajuda e usar técnicas seguras", "Empurrar sozinho", "Ignorar", "Acelerar com força"], correta: 0 },
+  { pergunta: "15. Condutor com sintomas de intoxicação, atitude segura?", respostas: ["Continuar dirigindo", "Encostar, chamar ajuda e não dirigir", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "16. Buraco grande na estrada, como agir?", respostas: ["Passar rápido", "Reduzir velocidade e contornar com cuidado", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "17. Sinal de alerta de deslizamento de terra, ação correta?", respostas: ["Acelerar", "Reduzir velocidade e seguir com atenção", "Ignorar", "Buzinar"], correta: 1 },
+  { pergunta: "18. Veículo com freio falhando, atitude correta?", respostas: ["Continuar normalmente", "Usar freio de mão gradualmente e buscar local seguro", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "19. Trânsito parado por acidente, como proceder?", respostas: ["Ignorar e ultrapassar", "Manter distância e seguir instruções da autoridade", "Acelerar", "Passar pelo acostamento"], correta: 1 },
+  { pergunta: "20. Sinal de alerta de obras, ação correta?", respostas: ["Acelerar", "Reduzir velocidade e seguir sinalização", "Ignorar", "Buzinar"], correta: 3 },
+  { pergunta: "21. Condutor sofrendo convulsão, atitude correta?", respostas: ["Continuar dirigindo", "Encostar imediatamente e chamar ajuda médica", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "22. Veículo preso em enchente, o que fazer?", respostas: ["Tentar atravessar sozinho", "Sair com segurança e chamar ajuda", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "23. Obstáculo na estrada à noite, atitude correta?", respostas: ["Passar rápido", "Reduzir velocidade e sinalizar", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "24. Veículo quebrado no acostamento, ação correta?", respostas: ["Sinalizar e chamar ajuda", "Ignorar", "Empurrar sozinho", "Continuar viagem"], correta: 0 },
+  { pergunta: "25. Condutor inconsciente no volante, ação correta?", respostas: ["Buzinar", "Parar o veículo com segurança e chamar ajuda médica", "Acelerar", "Ignorar"], correta: 1 }
+],
+
+7: [
+  { pergunta: "1. Veículo escorregando em curva, atitude correta?", respostas: ["Frear bruscamente", "Manter direção firme e reduzir velocidade", "Acelerar", "Virar rapidamente"], correta: 1 },
+  { pergunta: "2. Motor superaquecendo, ação segura?", respostas: ["Abrir capô e tocar metal quente", "Desligar motor e aguardar resfriar", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "3. Veículo de emergência atrás, conduta correta?", respostas: ["Ignorar", "Continuar normalmente", "Acelerar", "Dar prioridade e encostar à direita"], correta: 3 },
+  { pergunta: "4. Derrapagem em estrada molhada, como agir?", respostas: ["Acelerar", "Frear bruscamente", "Manter direção firme e reduzir velocidade", "Virar rapidamente"], correta: 2 },
+  { pergunta: "5. Animal na estrada, ação correta?", respostas: ["Parar no meio", "Buzinar", "Acelerar", "Reduzir e contornar com segurança"], correta: 3 },
+  { pergunta: "6. Condutor embriagado, atitude segura?", respostas: ["Continuar dirigindo", "Encostar e acionar polícia", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "7. Veículo preso em lama, como agir?", respostas: ["Empurrar sozinho", "Chamar ajuda e usar técnicas seguras", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "8. Sinalização de obras, conduta segura?", respostas: ["Acelerar", "Reduzir velocidade e seguir indicação", "Ignorar", "Buzinar"], correta: 1 },
+  { pergunta: "9. Fogo próximo à estrada, ação correta?", respostas: ["Ignorar", "Tentar apagar sozinho", "Passar rápido", "Manter distância e avisar bombeiros"], correta: 3 },
+  { pergunta: "10. Condutor desmaiado, atitude segura?", respostas: ["Continuar dirigindo", "Encostar com segurança e chamar ajuda médica", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "11. Derramamento de óleo na pista, ação correta?", respostas: ["Passar rápido", "Avisar autoridades e isolar área", "Ignorar", "Empurrar sozinho"], correta: 1 },
+  { pergunta: "12. Obstáculo visível à noite, conduta segura?", respostas: ["Reduzir velocidade e sinalizar", "Acelerar", "Ignorar", "Buzinar"], correta: 0 },
+  { pergunta: "13. Condutor com sintomas de fadiga, ação correta?", respostas: ["Continuar dirigindo", "Parar e descansar", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "14. Condutor inconsciente, atitude correta?", respostas: ["Buzinar", "Parar veículo com segurança e chamar ajuda médica", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "15. Lombada com água, como agir?", respostas: ["Buzinar", "Ignorar", "Reduzir velocidade e contornar", "Passar rápido"], correta: 2 },
+  { pergunta: "16. Buraco grande na estrada, atitude correta?", respostas: ["Passar rápido", "Reduzir velocidade e contornar", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "17. Veículo capotado, primeira ação?", respostas: ["Tentar virar sozinho", "Sinalizar, acionar emergência e não mover feridos", "Ignorar", "Buzinar"], correta: 1 },
+  { pergunta: "18. Sinal de alerta de deslizamento de terra, ação correta?", respostas: ["Acelerar", "Reduzir velocidade e seguir com atenção", "Ignorar", "Buzinar"], correta: 1 },
+  { pergunta: "19. Veículo preso em enchente, o que fazer?", respostas: ["Tentar atravessar sozinho", "Sair com segurança e chamar ajuda", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "20. Passageiro passando mal, conduta correta?", respostas: ["Dar água e continuar", "Ignorar", "Parar e buscar ajuda médica", "Mandar esperar"], correta: 2 },
+  { pergunta: "21. Condutor distraído com celular, ação segura?", respostas: ["Buzinar", "Reduzir velocidade e manter distância", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "22. Veículo com falha de direção, conduta segura?", respostas: ["Continuar normalmente", "Reduzir velocidade e buscar local seguro", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "23. Veículo com freio falhando, atitude correta?", respostas: ["Continuar viagem", "Usar freio de mão gradualmente e buscar local seguro", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "24. Derramamento de combustível, ação segura?", respostas: ["Tentar limpar sozinho", "Manter distância e avisar autoridades", "Passar rápido", "Ignorar"], correta: 1 },
+  { pergunta: "25. Veículo com pane elétrica, primeira ação?", respostas: ["Tentar religar sem sinalizar", "Sinalizar e desligar motor", "Acelerar", "Ignorar"], correta: 1 }
+],
+
+8: [
+  { pergunta: "1. Veículo em curva estreita, ação segura?", respostas: ["Sinalizar e reduzir velocidade", "Ignorar e seguir", "Acelerar para passar rápido", "Empurrar sozinho"], correta: 0 },
+  { pergunta: "2. Derrapagem em estrada molhada, como agir?", respostas: ["Acelerar", "Frear bruscamente", "Manter direção firme e reduzir velocidade", "Virar rapidamente"], correta: 2 },
+  { pergunta: "3. Condutor com sintomas de fadiga, atitude correta?", respostas: ["Continuar dirigindo", "Parar e descansar", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "4. Veículo capotado, o que fazer?", respostas: ["Tentar virar sozinho", "Sinalizar, acionar emergência e não mover feridos", "Ignorar", "Buzinar"], correta: 1 },
+  { pergunta: "5. Derramamento de óleo, ação correta?", respostas: ["Passar rápido", "Avisar autoridades e isolar área", "Ignorar", "Empurrar sozinho"], correta: 1 },
+  { pergunta: "6. Acidente sem feridos, como agir?", respostas: ["Deixar veículos no meio da estrada", "Sinalizar e trocar informações", "Chamar polícia apenas se quiser", "Acelerar"], correta: 1 },
+  { pergunta: "7. Condutor embriagado, conduta segura?", respostas: ["Continuar dirigindo", "Encostar e acionar polícia", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "8. Animal na estrada, ação correta?", respostas: ["Parar no meio", "Buzinar", "Acelerar", "Reduzir e contornar com segurança"], correta: 3 },
+  { pergunta: "9. Veículo de emergência atrás, atitude correta?", respostas: ["Ignorar", "Continuar normalmente", "Acelerar", "Dar prioridade e encostar à direita"], correta: 3 },
+  { pergunta: "10. Obstáculo à noite, conduta segura?", respostas: ["Passar rápido", "Reduzir velocidade e sinalizar", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "11. Condutor desmaiado, atitude correta?", respostas: ["Continuar dirigindo", "Encostar com segurança e chamar ajuda médica", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "12. Veículo preso em lama, ação segura?", respostas: ["Empurrar sozinho", "Chamar ajuda e usar técnicas seguras", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "13. Sinal de alerta de obras, conduta correta?", respostas: ["Acelerar", "Reduzir velocidade e seguir indicação", "Ignorar", "Buzinar"], correta: 1 },
+  { pergunta: "14. Condutor inconsciente, ação correta?", respostas: ["Buzinar", "Parar veículo com segurança e chamar ajuda médica", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "15. Veículo preso em enchente, o que fazer?", respostas: ["Tentar atravessar sozinho", "Sair com segurança e chamar ajuda", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "16. Fogo próximo à estrada, atitude segura?", respostas: ["Ignorar", "Tentar apagar sozinho", "Passar rápido", "Manter distância e avisar bombeiros"], correta: 3 },
+  { pergunta: "17. Lombada com água, ação correta?", respostas: ["Buzinar", "Ignorar", "Reduzir velocidade e contornar", "Passar rápido"], correta: 2 },
+  { pergunta: "18. Buraco grande na estrada, conduta segura?", respostas: ["Passar rápido", "Reduzir velocidade e contornar", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "19. Condutor distraído com celular, ação segura?", respostas: ["Buzinar", "Reduzir velocidade e manter distância", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "20. Passageiro passando mal, atitude correta?", respostas: ["Dar água e continuar", "Ignorar", "Parar e buscar ajuda médica", "Mandar esperar"], correta: 2 },
+  { pergunta: "21. Condutor com convulsão, ação correta?", respostas: ["Continuar dirigindo", "Encostar imediatamente e chamar ajuda médica", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "22. Obstáculo visível à noite, conduta segura?", respostas: ["Reduzir velocidade e sinalizar", "Acelerar", "Ignorar", "Buzinar"], correta: 0 },
+  { pergunta: "23. Condutor com sintomas de intoxicação, atitude correta?", respostas: ["Continuar dirigindo", "Encostar, chamar ajuda e não dirigir", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "24. Veículo com freio falhando, atitude correta?", respostas: ["Continuar viagem", "Usar freio de mão gradualmente e buscar local seguro", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "25. Veículo com pane elétrica, primeira ação?", respostas: ["Tentar religar sem sinalizar", "Sinalizar e desligar motor", "Acelerar", "Ignorar"], correta: 1 }
+],
+
+
+
+9: [
+  { pergunta: "1. Veículo imobilizado em ponte estreita, ação correta?", respostas: ["Ignorar e passar rápido", "Sinalizar e reduzir velocidade", "Acelerar para desviar", "Empurrar sozinho"], correta: 1 },
+  { pergunta: "2. Condutor desorientado na estrada, como agir?", respostas: ["Buzinar e seguir", "Acelerar", "Encostar com segurança e chamar ajuda", "Ignorar"], correta: 2 },
+  { pergunta: "3. Derramamento de combustível, ação segura?", respostas: ["Passar rapidamente", "Tentar limpar sozinho", "Manter distância e avisar autoridades", "Ignorar"], correta: 2 },
+  { pergunta: "4. Veículo pegando fogo, primeira ação?", respostas: ["Tentar apagar sem proteção", "Sair do veículo e chamar bombeiros", "Continuar viagem", "Buzinar"], correta: 1 },
+  { pergunta: "5. Animal cruzando a estrada, atitude correta?", respostas: ["Acelerar", "Buzinar", "Reduzir e contornar com segurança", "Parar no meio"], correta: 2 },
+  { pergunta: "6. Veículo derrapando em curva, ação correta?", respostas: ["Frear bruscamente", "Manter direção firme e reduzir velocidade", "Acelerar", "Virar rapidamente"], correta: 1 },
+  { pergunta: "7. Passageiro passando mal, conduta correta?", respostas: ["Ignorar", "Dar água e continuar viagem", "Parar e buscar ajuda médica", "Mandar esperar"], correta: 2 },
+  { pergunta: "8. Veículo com freio falhando, atitude segura?", respostas: ["Continuar normalmente", "Usar freio de mão gradualmente e buscar local seguro", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "9. Sinalização de obras, conduta correta?", respostas: ["Acelerar", "Reduzir velocidade e seguir indicação", "Ignorar", "Buzinar"], correta: 1 },
+  { pergunta: "10. Condutor com fadiga, o que fazer?", respostas: ["Continuar dirigindo", "Parar e descansar", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "11. Obstáculo à noite, atitude segura?", respostas: ["Reduzir velocidade e sinalizar", "Acelerar", "Ignorar", "Passar rápido"], correta: 0 },
+  { pergunta: "12. Veículo preso em enchente, ação correta?", respostas: ["Tentar atravessar sozinho", "Sair com segurança e chamar ajuda", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "13. Motorista desmaiando, conduta segura?", respostas: ["Continuar dirigindo", "Encostar e chamar ajuda médica", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "14. Derrapagem em estrada molhada, ação correta?", respostas: ["Frear bruscamente", "Manter direção firme e reduzir velocidade", "Acelerar", "Virar rapidamente"], correta: 1 },
+  { pergunta: "15. Veículo capotado, primeira ação?", respostas: ["Tentar virar sozinho", "Sinalizar e acionar emergência sem mover feridos", "Ignorar", "Buzinar"], correta: 1 },
+  { pergunta: "16. Veículo elétrico com pane, atitude correta?", respostas: ["Tentar religar sem sinalizar", "Sinalizar e desligar motor", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "17. Animal preso na estrada, conduta segura?", respostas: ["Acelerar para passar rápido", "Reduzir velocidade e contornar com cuidado", "Ignorar", "Buzinar"], correta: 1 },
+  { pergunta: "18. Sinal de alerta de deslizamento, ação correta?", respostas: ["Acelerar", "Reduzir velocidade e seguir com atenção", "Ignorar", "Buzinar"], correta: 1 },
+  { pergunta: "19. Condutor com sintomas de intoxicação, atitude correta?", respostas: ["Continuar dirigindo", "Encostar, chamar ajuda e não dirigir", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "20. Veículo de emergência atrás, o que fazer?", respostas: ["Ignorar", "Dar prioridade e encostar à direita", "Acelerar", "Continuar normalmente"], correta: 1 },
+  { pergunta: "21. Buraco grande na estrada, atitude correta?", respostas: ["Passar rápido", "Reduzir velocidade e contornar", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "22. Veículo preso em lama, conduta segura?", respostas: ["Empurrar sozinho", "Chamar ajuda e usar técnicas seguras", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "23. Fogo próximo à estrada, ação segura?", respostas: ["Ignorar", "Tentar apagar sozinho", "Passar rápido", "Manter distância e avisar bombeiros"], correta: 3 },
+  { pergunta: "24. Lombada com água acumulada, conduta correta?", respostas: ["Buzinar", "Ignorar", "Reduzir velocidade e contornar", "Passar rápido"], correta: 2 },
+  { pergunta: "25. Condutor inconsciente no volante, atitude correta?", respostas: ["Buzinar", "Parar veículo com segurança e chamar ajuda médica", "Acelerar", "Ignorar"], correta: 1 }
+],
+
+
+
+10: [
+  { pergunta: "1. Veículo derrapando em estrada molhada, ação correta?", respostas: ["Frear bruscamente", "Manter direção firme e reduzir velocidade", "Acelerar", "Virar rapidamente"], correta: 1 },
+  { pergunta: "2. Condutor embriagado, atitude segura?", respostas: ["Continuar dirigindo", "Encostar e acionar polícia", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "3. Obstáculo à noite, conduta correta?", respostas: ["Reduzir velocidade e sinalizar", "Acelerar", "Ignorar", "Passar rápido"], correta: 0 },
+  { pergunta: "4. Veículo com freio falhando, ação segura?", respostas: ["Continuar viagem", "Usar freio de mão gradualmente e buscar local seguro", "Acelerar", "Ignorar"], correta: 1 },
+  { pergunta: "5. Derrapagem em curva, conduta segura?", respostas: ["Frear bruscamente", "Acelerar", "Manter direção firme e reduzir velocidade", "Virar rapidamente"], correta: 2 },
+  { pergunta: "6. Veículo capotado, primeira ação?", respostas: ["Tentar virar sozinho", "Sinalizar e acionar emergência sem mover feridos", "Ignorar", "Buzinar"], correta: 1 },
+  { pergunta: "7. Passageiro passando mal, conduta correta?", respostas: ["Ignorar", "Dar água e continuar viagem", "Parar e buscar ajuda médica", "Mandar esperar"], correta: 2 },
+  { pergunta: "8. Veículo preso em enchente, atitude segura?", respostas: ["Tentar atravessar sozinho", "Sair com segurança e chamar ajuda", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "9. Derramamento de combustível, ação correta?", respostas: ["Passar rapidamente", "Ignorar", "Tentar limpar sozinho", "Manter distância e avisar autoridades"], correta: 3 },
+  { pergunta: "10. Veículo de emergência atrás, conduta correta?", respostas: ["Ignorar", "Dar prioridade e encostar à direita", "Acelerar", "Continuar normalmente"], correta: 1 },
+  { pergunta: "11. Condutor com fadiga, atitude correta?", respostas: ["Acelerar para compensar tempo", "Parar e descansar", "Continuar dirigindo", "Ignorar"], correta: 1 },
+  { pergunta: "12. Sinalização de obras, conduta segura?", respostas: ["Acelerar", "Ignorar", "Reduzir velocidade e seguir indicação", "Buzinar"], correta: 2 },
+  { pergunta: "13. Motorista desmaiando, o que fazer?", respostas: ["Acelerar", "Ignorar", "Encostar e chamar ajuda médica", "Continuar dirigindo"], correta: 2 },
+  { pergunta: "14. Buraco grande na estrada, conduta correta?", respostas: ["Ignorar", "Passar rápido", "Reduzir velocidade e contornar", "Acelerar"], correta: 2 },
+  { pergunta: "15. Veículo preso em lama, ação correta?", respostas: ["Empurrar sozinho", "Ignorar", "Acelerar", "Chamar ajuda e usar técnicas seguras"], correta: 3 },
+  { pergunta: "16. Condutor com sintomas de intoxicação, atitude correta?", respostas: ["Encostar, chamar ajuda e não dirigir", "Acelerar", "Continuar dirigindo", "Ignorar"], correta: 0 },
+  { pergunta: "17. Animal na estrada, atitude segura?", respostas: ["Parar no meio", "Buzinar", "Acelerar", "Reduzir e contornar com segurança"], correta: 3 },
+  { pergunta: "18. Veículo elétrico com pane, primeira ação?", respostas: ["Acelerar", "Ignorar", "Tentar religar sem sinalizar", "Sinalizar e desligar motor"], correta: 3 },
+  { pergunta: "19. Fogo próximo à estrada, ação segura?", respostas: ["Tentar apagar sozinho", "Ignorar", "Passar rápido", "Manter distância e avisar bombeiros"], correta: 3 },
+  { pergunta: "20. Lombada com água, conduta correta?", respostas: ["Reduzir velocidade e contornar", "Buzinar", "Ignorar", "Passar rápido"], correta: 0 },
+  { pergunta: "21. Condutor inconsciente, atitude correta?", respostas: ["Buzinar", "Ignorar", "Parar veículo com segurança e chamar ajuda médica", "Acelerar"], correta: 2 },
+  { pergunta: "22. Condutor distraído com celular, conduta correta?", respostas: ["Buzinar", "Reduzir velocidade e manter distância", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "23. Derrapagem em estrada com gelo, conduta correta?", respostas: ["Virar rapidamente", "Acelerar", "Frear bruscamente", "Manter direção firme e reduzir velocidade"], correta: 3 },
+  { pergunta: "24. Sinal de alerta de obras, conduta segura?", respostas: ["Ignorar", "Acelerar", "Reduzir velocidade e seguir indicação", "Buzinar"], correta: 2 },
+  { pergunta: "25. Condutor desmaiando, atitude correta?", respostas: ["Acelerar", "Encostar e chamar ajuda médica", "Ignorar", "Continuar dirigindo"], correta: 1 }
+],
+
+11: [
+  { pergunta: "1. Veículo com freio falhando, ação correta?", respostas: ["Ignorar", "Acelerar", "Usar freio de mão gradualmente e buscar local seguro", "Continuar viagem"], correta: 2 },
+  { pergunta: "2. Obstáculo à noite, conduta segura?", respostas: ["Passar rápido", "Ignorar", "Acelerar", "Reduzir velocidade e sinalizar"], correta: 3 },
+  { pergunta: "3. Veículo de emergência atrás, atitude correta?", respostas: ["Continuar normalmente", "Ignorar", "Acelerar", "Dar prioridade e encostar à direita"], correta: 3 },
+  { pergunta: "4. Condutor fadigado, ação correta?", respostas: ["Parar e descansar", "Acelerar", "Continuar dirigindo", "Ignorar"], correta: 0 },
+  { pergunta: "5. Derrapagem em curva, conduta segura?", respostas: ["Acelerar", "Manter direção firme e reduzir velocidade", "Virar rapidamente", "Frear bruscamente"], correta: 1 },
+  { pergunta: "6. Veículo capotado, primeira ação?", respostas: ["Tentar virar sozinho", "Buzinar", "Sinalizar e acionar emergência sem mover feridos", "Ignorar"], correta: 2 },
+  { pergunta: "7. Condutor embriagado, atitude correta?", respostas: ["Encostar e acionar polícia", "Acelerar", "Ignorar", "Continuar dirigindo"], correta: 0 },
+  { pergunta: "8. Animal na estrada, conduta segura?", respostas: ["Buzinar", "Parar no meio", "Reduzir e contornar com segurança", "Acelerar"], correta: 2 },
+  { pergunta: "9. Derramamento de combustível, ação correta?", respostas: ["Ignorar", "Passar rapidamente", "Manter distância e avisar autoridades", "Tentar limpar sozinho"], correta: 2 },
+  { pergunta: "10. Condutor inconsciente, ação segura?", respostas: ["Acelerar", "Buzinar", "Parar veículo com segurança e chamar ajuda médica", "Ignorar"], correta: 2 },
+  { pergunta: "11. Veículo preso em lama, ação correta?", respostas: ["Empurrar sozinho", "Chamar ajuda e usar técnicas seguras", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "12. Veículo elétrico com pane, primeira ação?", respostas: ["Acelerar", "Ignorar", "Sinalizar e desligar motor", "Tentar religar sem sinalizar"], correta: 2 },
+  { pergunta: "13. Fogo próximo à estrada, conduta segura?", respostas: ["Ignorar", "Manter distância e avisar bombeiros", "Passar rápido", "Tentar apagar sozinho"], correta: 1 },
+  { pergunta: "14. Lombada com água, ação correta?", respostas: ["Passar rápido", "Ignorar", "Buzinar", "Reduzir velocidade e contornar"], correta: 3 },
+  { pergunta: "15. Condutor com sintomas de intoxicação, atitude correta?", respostas: ["Acelerar", "Ignorar", "Continuar dirigindo", "Encostar, chamar ajuda e não dirigir"], correta: 3 },
+  { pergunta: "16. Buraco grande na estrada, conduta segura?", respostas: ["Acelerar", "Passar rápido", "Ignorar", "Reduzir velocidade e contornar"], correta: 3 },
+  { pergunta: "17. Veículo capotado, primeira ação?", respostas: ["Tentar virar sozinho", "Sinalizar e acionar emergência sem mover feridos", "Ignorar", "Buzinar"], correta: 1 },
+  { pergunta: "18. Condutor desorientado, o que fazer?", respostas: ["Encostar com segurança e chamar ajuda", "Buzinar", "Ignorar", "Acelerar"], correta: 0 },
+  { pergunta: "19. Derrapagem em estrada com gelo, conduta correta?", respostas: ["Frear bruscamente", "Virar rapidamente", "Acelerar", "Manter direção firme e reduzir velocidade"], correta: 3 },
+  { pergunta: "20. Passageiro passando mal, conduta segura?", respostas: ["Dar água e continuar", "Mandar esperar", "Ignorar", "Parar e buscar ajuda médica"], correta: 3 },
+  { pergunta: "21. Veículo preso em enchente, atitude correta?", respostas: ["Sair com segurança e chamar ajuda", "Tentar atravessar sozinho", "Ignorar", "Acelerar"], correta: 0 },
+  { pergunta: "22. Condutor com fadiga, ação segura?", respostas: ["Parar e descansar", "Continuar dirigindo", "Acelerar", "Ignorar"], correta: 0 },
+  { pergunta: "23. Obstáculo visível à noite, atitude correta?", respostas: ["Reduzir velocidade e sinalizar", "Passar rápido", "Ignorar", "Acelerar"], correta: 0 },
+  { pergunta: "24. Condutor desmaiando, conduta segura?", respostas: ["Encostar e chamar ajuda médica", "Continuar dirigindo", "Acelerar", "Ignorar"], correta: 0 },
+  { pergunta: "25. Veículo de emergência atrás, atitude correta?", respostas: ["Dar prioridade e encostar à direita", "Ignorar", "Acelerar", "Continuar normalmente"], correta: 0 }
+],
+
+12: [
+  { pergunta: "1. Derrapagem em estrada molhada, conduta correta?", respostas: ["Frear bruscamente", "Acelerar", "Virar rapidamente", "Manter direção firme e reduzir velocidade"], correta: 3 },
+  { pergunta: "2. Condutor embriagado, atitude correta?", respostas: ["Encostar e acionar polícia", "Continuar dirigindo", "Ignorar", "Acelerar"], correta: 0 },
+  { pergunta: "3. Veículo capotado, primeira ação?", respostas: ["Tentar virar sozinho", "Sinalizar e acionar emergência sem mover feridos", "Buzinar", "Ignorar"], correta: 1 },
+  { pergunta: "4. Obstáculo à noite, conduta segura?", respostas: ["Acelerar", "Reduzir velocidade e sinalizar", "Ignorar", "Passar rápido"], correta: 1 },
+  { pergunta: "5. Veículo preso em lama, ação correta?", respostas: ["Chamar ajuda e usar técnicas seguras", "Empurrar sozinho", "Ignorar", "Acelerar"], correta: 0 },
+  { pergunta: "6. Derramamento de combustível, conduta correta?", respostas: ["Tentar limpar sozinho", "Manter distância e avisar autoridades", "Ignorar", "Passar rapidamente"], correta: 1 },
+  { pergunta: "7. Fogo próximo à estrada, atitude correta?", respostas: ["Tentar apagar sozinho", "Passar rápido", "Ignorar", "Manter distância e avisar bombeiros"], correta: 3 },
+  { pergunta: "8. Condutor fadigado, ação correta?", respostas: ["Ignorar", "Continuar dirigindo", "Acelerar", "Parar e descansar"], correta: 3 },
+  { pergunta: "9. Passageiro passando mal, conduta correta?", respostas: ["Dar água e continuar", "Ignorar", "Mandar esperar", "Parar e buscar ajuda médica"], correta: 3 },
+  { pergunta: "10. Veículo de emergência atrás, atitude correta?", respostas: ["Continuar normalmente", "Ignorar", "Dar prioridade e encostar à direita", "Acelerar"], correta: 2 },
+  { pergunta: "11. Buraco grande na estrada, conduta segura?", respostas: ["Ignorar", "Passar rápido", "Reduzir velocidade e contornar", "Acelerar"], correta: 2 },
+  { pergunta: "12. Condutor desmaiando, conduta segura?", respostas: ["Ignorar", "Acelerar", "Encostar e chamar ajuda médica", "Continuar dirigindo"], correta: 2 },
+  { pergunta: "13. Animal na estrada, atitude correta?", respostas: ["Parar no meio", "Buzinar", "Acelerar", "Reduzir e contornar com segurança"], correta: 3 },
+  { pergunta: "14. Lombada com água, ação correta?", respostas: ["Reduzir velocidade e contornar", "Passar rápido", "Buzinar", "Ignorar"], correta: 0 },
+  { pergunta: "15. Condutor com sintomas de intoxicação, conduta correta?", respostas: ["Encostar, chamar ajuda e não dirigir", "Continuar dirigindo", "Ignorar", "Acelerar"], correta: 0 },
+  { pergunta: "16. Veículo capotado, conduta correta?", respostas: ["Tentar virar sozinho", "Sinalizar e acionar emergência sem mover feridos", "Buzinar", "Ignorar"], correta: 1 },
+  { pergunta: "17. Condutor distraído com celular, conduta correta?", respostas: ["Ignorar", "Reduzir velocidade e manter distância", "Acelerar", "Buzinar"], correta: 1 },
+  { pergunta: "18. Veículo preso em enchente, ação correta?", respostas: ["Sair com segurança e chamar ajuda", "Ignorar", "Tentar atravessar sozinho", "Acelerar"], correta: 0 },
+  { pergunta: "19. Veículo elétrico com pane, conduta segura?", respostas: ["Tentar religar sem sinalizar", "Ignorar", "Acelerar", "Sinalizar e desligar motor"], correta: 3 },
+  { pergunta: "20. Derrapagem em estrada com gelo, atitude correta?", respostas: ["Manter direção firme e reduzir velocidade", "Frear bruscamente", "Acelerar", "Virar rapidamente"], correta: 0 },
+  { pergunta: "21. Sinal de alerta de obras, conduta correta?", respostas: ["Acelerar", "Ignorar", "Reduzir velocidade e seguir indicação", "Buzinar"], correta: 2 },
+  { pergunta: "22. Condutor desorientado, atitude correta?", respostas: ["Buzinar", "Encostar com segurança e chamar ajuda", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "23. Obstáculo visível à noite, conduta segura?", respostas: ["Reduzir velocidade e sinalizar", "Passar rápido", "Ignorar", "Acelerar"], correta: 0 },
+  { pergunta: "24. Condutor inconsciente, conduta correta?", respostas: ["Ignorar", "Acelerar", "Parar veículo com segurança e chamar ajuda médica", "Buzinar"], correta: 2 },
+  { pergunta: "25. Condutor fadigado, atitude correta?", respostas: ["Continuar dirigindo", "Parar e descansar", "Ignorar", "Acelerar"], correta: 1 }
+],
+
+13: [
+  { pergunta: "1. Derrapagem em estrada molhada, conduta correta?", respostas: ["Acelerar", "Virar rapidamente", "Frear bruscamente", "Manter direção firme e reduzir velocidade"], correta: 3 },
+  { pergunta: "2. Veículo preso em lama, atitude correta?", respostas: ["Chamar ajuda e usar técnicas seguras", "Empurrar sozinho", "Ignorar", "Acelerar"], correta: 0 },
+  { pergunta: "3. Condutor embriagado, conduta correta?", respostas: ["Acelerar", "Ignorar", "Encostar e acionar polícia", "Continuar dirigindo"], correta: 2 },
+  { pergunta: "4. Veículo capotado, primeira ação?", respostas: ["Buzinar", "Ignorar", "Tentar virar sozinho", "Sinalizar e acionar emergência sem mover feridos"], correta: 3 },
+  { pergunta: "5. Condutor distraído com celular, atitude correta?", respostas: ["Acelerar", "Ignorar", "Reduzir velocidade e manter distância", "Buzinar"], correta: 2 },
+  { pergunta: "6. Passageiro passando mal, ação correta?", respostas: ["Ignorar", "Parar e buscar ajuda médica", "Dar água e continuar viagem", "Mandar esperar"], correta: 1 },
+  { pergunta: "7. Derramamento de combustível, conduta correta?", respostas: ["Manter distância e avisar autoridades", "Passar rapidamente", "Tentar limpar sozinho", "Ignorar"], correta: 0 },
+  { pergunta: "8. Veículo de emergência atrás, conduta correta?", respostas: ["Dar prioridade e encostar à direita", "Ignorar", "Acelerar", "Continuar normalmente"], correta: 0 },
+  { pergunta: "9. Fogo próximo à estrada, atitude segura?", respostas: ["Tentar apagar sozinho", "Manter distância e avisar bombeiros", "Passar rápido", "Ignorar"], correta: 1 },
+  { pergunta: "10. Lombada com água, conduta correta?", respostas: ["Buzinar", "Reduzir velocidade e contornar", "Passar rápido", "Ignorar"], correta: 1 },
+  { pergunta: "11. Condutor desorientado, ação correta?", respostas: ["Encostar com segurança e chamar ajuda", "Buzinar", "Ignorar", "Acelerar"], correta: 0 },
+  { pergunta: "12. Condutor fadigado, conduta correta?", respostas: ["Ignorar", "Continuar dirigindo", "Parar e descansar", "Acelerar"], correta: 2 },
+  { pergunta: "13. Veículo preso em enchente, atitude segura?", respostas: ["Tentar atravessar sozinho", "Ignorar", "Acelerar", "Sair com segurança e chamar ajuda"], correta: 3 },
+  { pergunta: "14. Buraco grande na estrada, conduta segura?", respostas: ["Acelerar", "Passar rápido", "Reduzir velocidade e contornar", "Ignorar"], correta: 2 },
+  { pergunta: "15. Condutor inconsciente, conduta correta?", respostas: ["Buzinar", "Acelerar", "Encostar e chamar ajuda médica", "Ignorar"], correta: 2 },
+  { pergunta: "16. Derrapagem em estrada com gelo, ação correta?", respostas: ["Virar rapidamente", "Acelerar", "Frear bruscamente", "Manter direção firme e reduzir velocidade"], correta: 3 },
+  { pergunta: "17. Sinal de alerta de obras, conduta correta?", respostas: ["Reduzir velocidade e seguir indicação", "Acelerar", "Buzinar", "Ignorar"], correta: 0 },
+  { pergunta: "18. Veículo elétrico com pane, primeira ação?", respostas: ["Tentar religar sem sinalizar", "Sinalizar e desligar motor", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "19. Condutor com sintomas de intoxicação, atitude segura?", respostas: ["Acelerar", "Encostar, chamar ajuda e não dirigir", "Continuar dirigindo", "Ignorar"], correta: 1 },
+  { pergunta: "20. Obstáculo visível à noite, conduta correta?", respostas: ["Ignorar", "Acelerar", "Passar rápido", "Reduzir velocidade e sinalizar"], correta: 3 },
+  { pergunta: "21. Passageiro passando mal, ação correta?", respostas: ["Dar água e continuar", "Parar e buscar ajuda médica", "Ignorar", "Mandar esperar"], correta: 1 },
+  { pergunta: "22. Veículo capotado, conduta correta?", respostas: ["Sinalizar e acionar emergência sem mover feridos", "Tentar virar sozinho", "Buzinar", "Ignorar"], correta: 0 },
+  { pergunta: "23. Condutor distraído com celular, conduta correta?", respostas: ["Acelerar", "Ignorar", "Reduzir velocidade e manter distância", "Buzinar"], correta: 2 },
+  { pergunta: "24. Veículo preso em lama, conduta segura?", respostas: ["Empurrar sozinho", "Ignorar", "Chamar ajuda e usar técnicas seguras", "Acelerar"], correta: 2 },
+  { pergunta: "25. Veículo de emergência atrás, conduta correta?", respostas: ["Dar prioridade e encostar à direita", "Ignorar", "Acelerar", "Continuar normalmente"], correta: 0 }
+],
+
+
+14: [
+  { pergunta: "1. Veículo derrapando em curva, conduta correta?", respostas: ["Acelerar", "Manter direção firme e reduzir velocidade", "Virar rapidamente", "Frear bruscamente"], correta: 1 },
+  { pergunta: "2. Condutor embriagado, atitude correta?", respostas: ["Encostar e acionar polícia", "Ignorar", "Continuar dirigindo", "Acelerar"], correta: 0 },
+  { pergunta: "3. Veículo capotado, primeira ação?", respostas: ["Tentar virar sozinho", "Sinalizar e acionar emergência sem mover feridos", "Buzinar", "Ignorar"], correta: 1 },
+  { pergunta: "4. Obstáculo à noite, conduta segura?", respostas: ["Passar rápido", "Ignorar", "Reduzir velocidade e sinalizar", "Acelerar"], correta: 2 },
+  { pergunta: "5. Derrapagem em estrada com gelo, atitude correta?", respostas: ["Frear bruscamente", "Virar rapidamente", "Manter direção firme e reduzir velocidade", "Acelerar"], correta: 2 },
+  { pergunta: "6. Passageiro passando mal, conduta correta?", respostas: ["Ignorar", "Dar água e continuar", "Parar e buscar ajuda médica", "Mandar esperar"], correta: 2 },
+  { pergunta: "7. Veículo de emergência atrás, atitude correta?", respostas: ["Acelerar", "Dar prioridade e encostar à direita", "Ignorar", "Continuar normalmente"], correta: 1 },
+  { pergunta: "8. Derramamento de combustível, ação segura?", respostas: ["Ignorar", "Manter distância e avisar autoridades", "Tentar limpar sozinho", "Passar rapidamente"], correta: 1 },
+  { pergunta: "9. Veículo preso em lama, atitude correta?", respostas: ["Empurrar sozinho", "Ignorar", "Chamar ajuda e usar técnicas seguras", "Acelerar"], correta: 2 },
+  { pergunta: "10. Condutor fadigado, conduta correta?", respostas: ["Continuar dirigindo", "Ignorar", "Parar e descansar", "Acelerar"], correta: 2 },
+  { pergunta: "11. Fogo próximo à estrada, atitude segura?", respostas: ["Tentar apagar sozinho", "Manter distância e avisar bombeiros", "Ignorar", "Passar rápido"], correta: 1 },
+  { pergunta: "12. Veículo elétrico com pane, conduta correta?", respostas: ["Tentar religar sem sinalizar", "Ignorar", "Sinalizar e desligar motor", "Acelerar"], correta: 2 },
+  { pergunta: "13. Condutor desorientado, atitude correta?", respostas: ["Ignorar", "Encostar com segurança e chamar ajuda", "Buzinar", "Acelerar"], correta: 1 },
+  { pergunta: "14. Buraco grande na estrada, ação segura?", respostas: ["Acelerar", "Ignorar", "Reduzir velocidade e contornar", "Passar rápido"], correta: 2 },
+  { pergunta: "15. Condutor com sintomas de intoxicação, atitude correta?", respostas: ["Ignorar", "Acelerar", "Continuar dirigindo", "Encostar, chamar ajuda e não dirigir"], correta: 3 },
+  { pergunta: "16. Obstáculo visível à noite, conduta segura?", respostas: ["Ignorar", "Reduzir velocidade e sinalizar", "Acelerar", "Passar rápido"], correta: 1 },
+  { pergunta: "17. Condutor inconsciente, conduta correta?", respostas: ["Acelerar", "Buzinar", "Parar veículo com segurança e chamar ajuda médica", "Ignorar"], correta: 2 },
+  { pergunta: "18. Veículo capotado, conduta correta?", respostas: ["Ignorar", "Tentar virar sozinho", "Buzinar", "Sinalizar e acionar emergência sem mover feridos"], correta: 3 },
+  { pergunta: "19. Condutor distraído com celular, atitude correta?", respostas: ["Acelerar", "Ignorar", "Reduzir velocidade e manter distância", "Buzinar"], correta: 2 },
+  { pergunta: "20. Passageiro passando mal, conduta segura?", respostas: ["Dar água e continuar", "Mandar esperar", "Parar e buscar ajuda médica", "Ignorar"], correta: 2 },
+  { pergunta: "21. Derrapagem em estrada molhada, conduta correta?", respostas: ["Frear bruscamente", "Acelerar", "Virar rapidamente", "Manter direção firme e reduzir velocidade"], correta: 3 },
+  { pergunta: "22. Lombada com água, ação correta?", respostas: ["Buzinar", "Reduzir velocidade e contornar", "Passar rápido", "Ignorar"], correta: 1 },
+  { pergunta: "23. Condutor desmaiando, conduta segura?", respostas: ["Encostar e chamar ajuda médica", "Continuar dirigindo", "Acelerar", "Ignorar"], correta: 0 },
+  { pergunta: "24. Sinal de alerta de obras, conduta correta?", respostas: ["Ignorar", "Acelerar", "Buzinar", "Reduzir velocidade e seguir indicação"], correta: 3 },
+  { pergunta: "25. Veículo preso em enchente, atitude correta?", respostas: ["Sair com segurança e chamar ajuda", "Tentar atravessar sozinho", "Ignorar", "Acelerar"], correta: 0 }
+],
+
+15: [
+  { pergunta: "1. Condutor fadigado, conduta correta?", respostas: ["Ignorar", "Continuar dirigindo", "Parar e descansar", "Acelerar"], correta: 2 },
+  { pergunta: "2. Veículo de emergência atrás, atitude correta?", respostas: ["Dar prioridade e encostar à direita", "Ignorar", "Acelerar", "Continuar normalmente"], correta: 0 },
+  { pergunta: "3. Derrapagem em estrada com gelo, conduta correta?", respostas: ["Virar rapidamente", "Acelerar", "Frear bruscamente", "Manter direção firme e reduzir velocidade"], correta: 3 },
+  { pergunta: "4. Veículo capotado, primeira ação?", respostas: ["Buzinar", "Ignorar", "Tentar virar sozinho", "Sinalizar e acionar emergência sem mover feridos"], correta: 3 },
+  { pergunta: "5. Condutor desorientado, atitude correta?", respostas: ["Ignorar", "Encostar com segurança e chamar ajuda", "Buzinar", "Acelerar"], correta: 1 },
+  { pergunta: "6. Passageiro passando mal, conduta correta?", respostas: ["Ignorar", "Parar e buscar ajuda médica", "Dar água e continuar viagem", "Mandar esperar"], correta: 1 },
+  { pergunta: "7. Veículo preso em lama, ação correta?", respostas: ["Empurrar sozinho", "Chamar ajuda e usar técnicas seguras", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "8. Derramamento de combustível, conduta correta?", respostas: ["Ignorar", "Passar rapidamente", "Manter distância e avisar autoridades", "Tentar limpar sozinho"], correta: 2 },
+  { pergunta: "9. Fogo próximo à estrada, atitude segura?", respostas: ["Tentar apagar sozinho", "Passar rápido", "Manter distância e avisar bombeiros", "Ignorar"], correta: 2 },
+  { pergunta: "10. Obstáculo à noite, conduta correta?", respostas: ["Reduzir velocidade e sinalizar", "Passar rápido", "Ignorar", "Acelerar"], correta: 0 },
+  { pergunta: "11. Buraco grande na estrada, conduta segura?", respostas: ["Reduzir velocidade e contornar", "Passar rápido", "Ignorar", "Acelerar"], correta: 0 },
+  { pergunta: "12. Condutor inconsciente, conduta correta?", respostas: ["Ignorar", "Acelerar", "Encostar e chamar ajuda médica", "Buzinar"], correta: 2 },
+  { pergunta: "13. Veículo elétrico com pane, conduta correta?", respostas: ["Sinalizar e desligar motor", "Ignorar", "Tentar religar sem sinalizar", "Acelerar"], correta: 0 },
+  { pergunta: "14. Condutor com sintomas de intoxicação, atitude segura?", respostas: ["Encostar, chamar ajuda e não dirigir", "Ignorar", "Continuar dirigindo", "Acelerar"], correta: 0 },
+  { pergunta: "15. Condutor distraído com celular, conduta correta?", respostas: ["Ignorar", "Acelerar", "Reduzir velocidade e manter distância", "Buzinar"], correta: 2 },
+  { pergunta: "16. Veículo preso em enchente, conduta correta?", respostas: ["Tentar atravessar sozinho", "Sair com segurança e chamar ajuda", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "17. Lombada com água, conduta correta?", respostas: ["Passar rápido", "Buzinar", "Ignorar", "Reduzir velocidade e contornar"], correta: 3 },
+  { pergunta: "18. Derrapagem em estrada molhada, conduta correta?", respostas: ["Acelerar", "Frear bruscamente", "Virar rapidamente", "Manter direção firme e reduzir velocidade"], correta: 3 },
+  { pergunta: "19. Condutor fadigado, atitude correta?", respostas: ["Acelerar", "Ignorar", "Parar e descansar", "Continuar dirigindo"], correta: 2 },
+  { pergunta: "20. Veículo de emergência atrás, conduta correta?", respostas: ["Continuar normalmente", "Dar prioridade e encostar à direita", "Ignorar", "Acelerar"], correta: 1 },
+  { pergunta: "21. Condutor desmaiando, conduta correta?", respostas: ["Encostar e chamar ajuda médica", "Ignorar", "Acelerar", "Continuar dirigindo"], correta: 0 },
+  { pergunta: "22. Derrapagem em curva, conduta segura?", respostas: ["Virar rapidamente", "Frear bruscamente", "Manter direção firme e reduzir velocidade", "Acelerar"], correta: 2 },
+  { pergunta: "23. Obstáculo visível à noite, conduta correta?", respostas: ["Acelerar", "Ignorar", "Reduzir velocidade e sinalizar", "Passar rápido"], correta: 2 },
+  { pergunta: "24. Fogo próximo à estrada, conduta segura?", respostas: ["Tentar apagar sozinho", "Ignorar", "Passar rápido", "Manter distância e avisar bombeiros"], correta: 3 },
+  { pergunta: "25. Veículo capotado, conduta correta?", respostas: ["Ignorar", "Buzinar", "Tentar virar sozinho", "Sinalizar e acionar emergência sem mover feridos"], correta: 3 }
+],
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+};
+
+
+
+
+
+
+
+    
+
+
+
+
+
+/* ============================
+   Variáveis de Controle
+============================ */
+let exameAtual = [];
+let indicePergunta = 0;
+let respostasSelecionadas = [];
+
+/* ============================
+   Funções do Exame
+============================ */
+
+function fecharExame() {
+    document.getElementById("area-exame").style.display = "none"; // esconde a caixa
+    respostasSelecionadas = []; // limpa respostas selecionadas
+    indicePergunta = 0;         // reinicia índice de pergunta
+    exameAtual = [];            // limpa exame atual
+}
+
+
+
+
+function abrirExame(id) {
+    exameAtual = exames[id];
+    indicePergunta = 0;
+    respostasSelecionadas = new Array(exameAtual.length).fill(null);
+    document.getElementById("area-exame").style.display = "block";
+    document.getElementById("resultado").style.display = "none";
+    mostrarPergunta();
+}
+
+function mostrarPergunta() {
+    let container = document.getElementById("pergunta-container");
+    container.innerHTML = "";
+
+    let p = document.createElement("h3");
+    p.textContent = `Pergunta ${indicePergunta + 1}: ${exameAtual[indicePergunta].pergunta}`;
+    container.appendChild(p);
+
+    exameAtual[indicePergunta].respostas.forEach((res, i) => {
+        let btn = document.createElement("button");
+        btn.textContent = res;
+        btn.className = "resposta";
+        btn.onclick = () => selecionarResposta(i);
+        if (respostasSelecionadas[indicePergunta] === i) {
+            btn.classList.add("resposta-selecionada");
+        }
+        container.appendChild(btn);
+    });
+}
+
+function selecionarResposta(i) {
+    respostasSelecionadas[indicePergunta] = i;
+    mostrarPergunta();
+}
+
+function proximaPergunta() {
+    if (indicePergunta < exameAtual.length - 1) {
+        indicePergunta++;
+        mostrarPergunta();
+    }
+}
+
+function voltarPergunta() {
+    if (indicePergunta > 0) {
+        indicePergunta--;
+        mostrarPergunta();
+    }
+}
+
+function terminarExame() {
+    let acertos = 0;
+    respostasSelecionadas.forEach((res, i) => {
+        if (res === exameAtual[i].correta) acertos++;
+    });
+    document.getElementById("resultado").style.display = "block";
+    document.getElementById("pontuacao").textContent = `Você acertou ${acertos} de ${exameAtual.length} perguntas.`;
+}
+</script>
+
+
+
+
+<footer style="text-align:center; margin-top:20px;">
+  <a href="https://www.hitwebcounter.com/" target="_blank">
+    <img src="https://hitwebcounter.com/counter/counter.php?page=YOUR_PAGE&style=0006&nbdigits=5&type=page&initCount=0" title="Web Counter" alt="counter" />
+  </a>
+</footer>

@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MECANICA BASICA - Exames</title>
+
+
+
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Código de Estrada</title>
+
+<button onclick="history.back()" style="padding:10px 20px; border-radius:8px; background-color:#3498db; color:white; border:none; cursor:pointer;">
+  Voltar
+</button>
+
+
+
+
+  <style>
+    /* Aqui vai todo o CSS */
+
+
+     .voltar-btn {
+  display: block;
+  margin: 20px auto;
+  padding: 10px 20px;
+  border-radius: 8px;
+  background-color: #e61b14;
+  color: white;
+  border: noe;
+  cursor: pointer;
+}
+
+
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+    }
+
+    .quiz-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .quiz-box {
+      background-color: #f0f0f0;
+      padding: 20px;
+      border-radius: 10px;
+      flex: 1 1 calc(25% - 20px); /* 4 caixas por linha no PC */
+      box-sizing: border-box;
+      min-width: 200px;
+    }
+
+    @media (max-width: 700px) {
+      .quiz-box {
+        flex: 1 1 calc(50% - 20px); /* 2 caixas por linha no celular */
+      }
+    }
+
+    @media (max-width: 400px) {
+      .quiz-box {
+        flex: 1 1 100%; /* 1 caixa por linha */
+      }
+    }
+  </style>
+</head>
+
+
+<style>
+/* ============================
+   CSS - Estilo Global e Exames
+============================ */
+
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-image: url('IMG/fundo.jpg'); /* coloque o nome da sua imagem */
+    background-size: cover;        /* cobre toda a tela */
+    background-repeat: no-repeat;  /* não repete */
+    background-position: center;   /* centraliza */
+    color: #000;
+    margin: 0;
+    padding: 0;
+
+}
+
+
+
+
+h1 {
+    color: #0033cc;
+    margin-top: 20px;
+}
+.exames-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 20px auto;
+}
+.exame {
+    cursor: pointer;
+    border: 2px solid #000;
+    border-radius: 15px;
+    overflow: hidden;
+    width: 220px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    background-color: #fff;
+}
+.exame img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.exame p {
+    background-color: #0033cc;
+    color: #fff;
+    margin: 0;
+    padding: 10px 0;
+    font-weight: bold;
+    font-size: 16px;
+}
+.exame:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.area-exame {
+    display: none;
+    position: fixed; /* Fixa no centro da tela */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    max-width: 650px;
+    padding: 25px;
+    border: 3px solid red;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    z-index: 999;
+
+    /* 🔹 Fundo com imagem */
+    background-image: url('IMG/temas.jpg'); /* 👉 coloque o nome da imagem aqui */
+    background-size: cover;       /* cobre toda a caixa */
+    background-position: center;  /* centraliza a imagem */
+    background-repeat: no-repeat; /* evita repetição */
+    
+    /* 🔹 Um leve filtro para manter legibilidade */
+    color: #d6c5c5;
+    backdrop-filter: brightness(0.95);
+}
+
+
+
+#pergunta-container h3 {
+    color: #f1f0f0ec;
+}
+.navegacao {
+    margin-top: 20px;
+}
+.navegacao button {
+    background-color: #d8dce400;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 25px;
+    margin: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s;
+}
+.navegacao button:hover {
+    background-color: #ac4fd6ab;
+    transform: scale(1.05);
+}
+.resposta {
+    display: block;
+    width: 90%;
+    margin: 10px auto;
+    padding: 12px;
+    border: 2px solid #f51d01f3;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background-color 0.3s, transform 0.2s;
+    background-color: #25457548;
+    color: #2cda09 ;
+}
+.resposta:hover {
+    background-color: #cce0ff;
+    transform: scale(1.02);
+}
+.resposta-selecionada {
+    background-color: #1ca809 !important;
+    border-color: #001a66;
+}
+#resultado {
+    margin-top: 15px;
+    padding: 10px;
+    border: 2px solid #0033cc;
+    border-radius: 15px;
+    background-color: #6b05dfe7;
+}
+#resultado h3 {
+    color: #dd1919;
+}
+#resultado p {
+    font-size: 18px;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+
+
+
+
+<h1>EXAMES MECANICA BASICA</h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="exames-container">
+    <div class="exame" onclick="abrirExame(1)">
+        <img src="IMG/FUNDOEXMECANICA.jpg" alt="Exame 1">
+        <p>EXAME 1</p>
+    </div>
+    <div class="exame" onclick="abrirExame(2)">
+        <img src="IMG/FUNDOEXMECANICA.jpg" alt="Exame 2">
+        <p>EXAME 2</p>
+    </div>
+    <div class="exame" onclick="abrirExame(3)">
+        <img src="IMG/FUNDOEXMECANICA.jpg" alt="Exame 3">
+        <p>EXAME 3</p>
+    </div>
+
+
+<div class="exame" onclick="abrirExame(4)">
+    <img src="IMG/FUNDOEXMECANICA.jpg"  alt="Exame 4">
+    <p>EXAME 4</p>
+</div>
+
+<div class="exame" onclick="abrirExame(5)">
+    <img src="IMG/FUNDOEXMECANICA.jpg" alt="Exame 5">
+    <p>EXAME 5</p>
+</div>
+
+<div class="exame" onclick="abrirExame(6)">
+    <img src="IMG/FUNDOEXMECANICA.jpg" alt="Exame 6">
+    <p>EXAME 6</p>
+</div>
+
+<div class="exame" onclick="abrirExame(7)">
+    <img src="IMG/FUNDOEXMECANICA.jpg" alt="Exame 7">
+    <p>EXAME 7</p>
+</div>
+
+<div class="exame" onclick="abrirExame(8)">
+    <img src="IMG/FUNDOEXMECANICA.jpg" alt="Exame 8">
+    <p>EXAME 8</p>
+</div>
+
+<div class="exame" onclick="abrirExame(9)">
+    <img src="IMG/FUNDOEXMECANICA.jpg" alt="Exame 9">
+    <p>EXAME 9</p>
+</div>
+
+<div class="exame" onclick="abrirExame(10)">
+    <img src="IMG/FUNDOEXMECANICA.jpg" alt="Exame 10">
+    <p>EXAME 10</p>
+</div>
+
+<div class="exame" onclick="abrirExame(11)">
+    <img src="IMG/FUNDOEXMECANICA.jpg" alt="Exame 11">
+    <p>EXAME 11</p>
+</div>
+
+
+<div class="exame" onclick="abrirExame(12)">
+    <img src="IMG/FUNDOEXMECANICA.jpg" alt=" exame 12">
+    <p>EXAME 12</p>
+</div>
+
+<div class="exame" onclick="abrirExame(13)">
+    <img src="IMG/FUNDOEXMECANICA.jpg" alt="Exame 13">
+    <p>EXAME 13</p>
+</div>
+
+<div class="exame" onclick="abrirExame(14)">
+    <img src="IMG/FUNDOEXMECANICA.jpg" alt="Exame 14">
+    <p>EXAME 14</p>
+</div>
+
+<div class="exame" onclick="abrirExame(15)">
+    <img src="IMG/FUNDOEXMECANICA.jpg" alt="Exame 15">
+    <p>EXAME 15</p>
+</div>
+
+
+
+
+
+
+
+
+</div>
+
+<div id="area-exame" class="area-exame">
+    <button id="fechar-exame" onclick="fecharExame()" style="position:absolute; top:10px; right:15px; font-size:20px; font-weight:bold; border:none; background:none; cursor:pointer;">&times;</button>
+    <h2 id="titulo-exame">Exame</h2>
+    <div id="pergunta-container"></div>
+    <div class="navegacao">
+        <button onclick="voltarPergunta()">Anterior</button>
+        <button onclick="proximaPergunta()">Próxima</button>
+        <button onclick="terminarExame()">Terminar</button>
+    </div>
+    <div id="resultado" style="display:none;">
+        <h3>Resultado:</h3>
+        <p id="pontuacao"></p>
+    </div>
+</div>
+
+
+<script>
+/* ============================
+   Estrutura dos Exames
+============================ */
+
+
+
+
+/*  ===================================
+    TODOS EXAMES   ESTAO NO LET EXAMES SO ABRR >... NO 277
+======================================
+
+
+
+*/         
+let exames = {
+    
+     // EXAME 1 - MECÂNICA BÁSICA
+1: [
+  { pergunta: "1. Qual a função principal do óleo no motor?", respostas: ["Lubrificar as peças móveis", "Resfriar o radiador", "Acender as velas", "Transmitir combustível"], correta: 0 },
+  { pergunta: "2. Para que serve o filtro de ar?", respostas: ["Limpar o combustível", "Evitar entrada de poeira no motor", "Lubrificar o motor", "Controlar a bateria"], correta: 1 },
+  { pergunta: "3. Qual é a função da bateria?", respostas: ["Fornecer energia elétrica para partida e acessórios", "Resfriar o motor", "Regular a pressão dos pneus", "Acionar o óleo"], correta: 2 },
+  { pergunta: "4. O que indica uma luz vermelha no painel do carro?", respostas: ["Problema grave ou emergência", "Tudo está normal", "Economia de combustível", "Filtro de ar limpo"], correta: 0 },
+  { pergunta: "5. Quando devemos trocar o óleo do motor?", respostas: ["Segundo recomendação do fabricante", "Nunca", "Só quando o motor falhar", "Quando a luz do rádio acender"], correta: 3 },
+  { pergunta: "6. O que é o radiador?", respostas: ["Sistema de resfriamento do motor", "Sistema de freios", "Parte da suspensão", "Filtro de óleo"], correta: 1 },
+  { pergunta: "7. Qual a função do alternador?", respostas: ["Carregar a bateria e fornecer energia elétrica", "Resfriar o motor", "Controlar os pneus", "Lubrificar o motor"], correta: 2 },
+  { pergunta: "8. Para que servem os freios ABS?", respostas: ["Evitar o travamento das rodas ao frear", "Aumentar velocidade", "Ligar o motor automaticamente", "Controlar combustível"], correta: 3 },
+  { pergunta: "9. O que indica baixa pressão nos pneus?", respostas: ["Desgaste irregular e risco de acidente", "Economia de combustível", "Melhor desempenho", "Mais velocidade"], correta: 1 },
+  { pergunta: "10. Qual a função das velas de ignição?", respostas: ["Acender a mistura de ar e combustível", "Lubrificar o motor", "Resfriar o radiador", "Medir a pressão dos pneus"], correta: 2 },
+  { pergunta: "11. O que é o sistema de suspensão?", respostas: ["Amortecer impactos e manter estabilidade", "Frear o veículo", "Fornecer energia elétrica", "Lubrificar o motor"], correta: 0 },
+  { pergunta: "12. Qual é a função do líquido de arrefecimento?", respostas: ["Evitar superaquecimento do motor", "Aumentar o consumo de combustível", "Lubrificar o câmbio", "Acelerar o carro"], correta: 3 },
+  { pergunta: "13. Para que serve o filtro de combustível?", respostas: ["Evitar sujeira no motor", "Resfriar os pneus", "Controlar o óleo", "Ligar os faróis"], correta: 1 },
+  { pergunta: "14. O que é o catalisador?", respostas: ["Reduzir poluentes na emissão do veículo", "Controlar óleo do motor", "Regular pneus", "Lubrificar motor"], correta: 2 },
+  { pergunta: "15. Qual a função do câmbio automático?", respostas: ["Trocar marchas automaticamente", "Frear o carro", "Resfriar motor", "Acionar faróis"], correta: 0 },
+  { pergunta: "16. O que é a embreagem?", respostas: ["Permite acoplamento e desacoplamento do motor às rodas", "Lubrifica o motor", "Acelera o carro", "Controla luzes do painel"], correta: 3 },
+  { pergunta: "17. Qual a função do diferencial?", respostas: ["Distribuir torque entre as rodas", "Aumentar velocidade", "Controlar óleo", "Frear o carro"], correta: 2 },
+  { pergunta: "18. Para que serve o fluido de freio?", respostas: ["Transmitir força de frenagem", "Lubrificar motor", "Resfriar pneus", "Ligar faróis"], correta: 0 },
+  { pergunta: "19. O que é o sistema de direção hidráulica?", respostas: ["Facilitar a direção do veículo", "Frear o carro", "Aumentar a potência do motor", "Controlar pneus"], correta: 1 },
+  { pergunta: "20. Qual a função do alternador?", respostas: ["Carregar a bateria e alimentar sistemas elétricos", "Resfriar o motor", "Lubrificar freios", "Acender faróis"], correta: 3 },
+  { pergunta: "21. O que significa luz amarela do motor acesa?", respostas: ["Aviso de manutenção ou problema leve", "Motor desligado", "Pneu vazio", "Freio acionado"], correta: 2 },
+  { pergunta: "22. Para que serve o sistema de injeção eletrônica?", respostas: ["Controlar quantidade de combustível no motor", "Lubrificar óleo", "Frear automaticamente", "Ligar faróis"], correta: 1 },
+  { pergunta: "23. O que indica um vazamento de óleo?", respostas: ["Problema no motor ou lubrificação", "Bateria fraca", "Pneu furado", "Filtro de ar limpo"], correta: 0 },
+  { pergunta: "24. Para que serve a junta do motor?", respostas: ["Evitar vazamentos entre partes do motor", "Frear o carro", "Acelerar automaticamente", "Controlar pneus"], correta: 3 },
+  { pergunta: "25. O que é o sensor de temperatura do motor?", respostas: ["Detectar temperatura e evitar superaquecimento", "Lubrificar motor", "Frear veículo", "Acionar faróis"], correta: 2 },
+],
+
+// EXAME 2 - MECÂNICA BÁSICA
+2: [
+  { pergunta: "1. Qual a função principal do óleo no motor?", respostas: ["Lubrificar as peças móveis", "Resfriar o radiador", "Acender as velas", "Transmitir combustível"], correta: 2 },
+  { pergunta: "2. Para que serve o filtro de ar?", respostas: ["Limpar o combustível", "Evitar entrada de poeira no motor", "Lubrificar o motor", "Controlar a bateria"], correta: 3 },
+  { pergunta: "3. Qual é a função da bateria?", respostas: ["Fornecer energia elétrica para partida e acessórios", "Resfriar o motor", "Regular a pressão dos pneus", "Acionar o óleo"], correta: 1 },
+  { pergunta: "4. O que indica uma luz vermelha no painel do carro?", respostas: ["Problema grave ou emergência", "Tudo está normal", "Economia de combustível", "Filtro de ar limpo"], correta: 3 },
+  { pergunta: "5. Quando devemos trocar o óleo do motor?", respostas: ["Segundo recomendação do fabricante", "Nunca", "Só quando o motor falhar", "Quando a luz do rádio acender"], correta: 0 },
+  { pergunta: "6. O que é o radiador?", respostas: ["Sistema de resfriamento do motor", "Sistema de freios", "Parte da suspensão", "Filtro de óleo"], correta: 2 },
+  { pergunta: "7. Qual a função do alternador?", respostas: ["Carregar a bateria e fornecer energia elétrica", "Resfriar o motor", "Controlar os pneus", "Lubrificar o motor"], correta: 1 },
+  { pergunta: "8. Para que servem os freios ABS?", respostas: ["Evitar o travamento das rodas ao frear", "Aumentar velocidade", "Ligar o motor automaticamente", "Controlar combustível"], correta: 0 },
+  { pergunta: "9. O que indica baixa pressão nos pneus?", respostas: ["Desgaste irregular e risco de acidente", "Economia de combustível", "Melhor desempenho", "Mais velocidade"], correta: 2 },
+  { pergunta: "10. Qual a função das velas de ignição?", respostas: ["Acender a mistura de ar e combustível", "Lubrificar o motor", "Resfriar o radiador", "Medir a pressão dos pneus"], correta: 3 },
+  { pergunta: "11. O que é o sistema de suspensão?", respostas: ["Amortecer impactos e manter estabilidade", "Frear o veículo", "Fornecer energia elétrica", "Lubrificar o motor"], correta: 1 },
+  { pergunta: "12. Qual é a função do líquido de arrefecimento?", respostas: ["Evitar superaquecimento do motor", "Aumentar o consumo de combustível", "Lubrificar o câmbio", "Acelerar o carro"], correta: 2 },
+  { pergunta: "13. Para que serve o filtro de combustível?", respostas: ["Evitar sujeira no motor", "Resfriar os pneus", "Controlar o óleo", "Ligar os faróis"], correta: 3 },
+  { pergunta: "14. O que é o catalisador?", respostas: ["Reduzir poluentes na emissão do veículo", "Controlar óleo do motor", "Regular pneus", "Lubrificar motor"], correta: 0 },
+  { pergunta: "15. Qual a função do câmbio automático?", respostas: ["Trocar marchas automaticamente", "Frear o carro", "Resfriar motor", "Acionar faróis"], correta: 1 },
+  { pergunta: "16. O que é a embreagem?", respostas: ["Permite acoplamento e desacoplamento do motor às rodas", "Lubrifica o motor", "Acelera o carro", "Controla luzes do painel"], correta: 2 },
+  { pergunta: "17. Qual a função do diferencial?", respostas: ["Distribuir torque entre as rodas", "Aumentar velocidade", "Controlar óleo", "Frear o carro"], correta: 3 },
+  { pergunta: "18. Para que serve o fluido de freio?", respostas: ["Transmitir força de frenagem", "Lubrificar motor", "Resfriar pneus", "Ligar faróis"], correta: 1 },
+  { pergunta: "19. O que é o sistema de direção hidráulica?", respostas: ["Facilitar a direção do veículo", "Frear o carro", "Aumentar a potência do motor", "Controlar pneus"], correta: 0 },
+  { pergunta: "20. Qual a função do alternador?", respostas: ["Carregar a bateria e alimentar sistemas elétricos", "Resfriar o motor", "Lubrificar freios", "Acender faróis"], correta: 2 },
+  { pergunta: "21. O que significa luz amarela do motor acesa?", respostas: ["Aviso de manutenção ou problema leve", "Motor desligado", "Pneu vazio", "Freio acionado"], correta: 3 },
+  { pergunta: "22. Para que serve o sistema de injeção eletrônica?", respostas: ["Controlar quantidade de combustível no motor", "Lubrificar óleo", "Frear automaticamente", "Ligar faróis"], correta: 0 },
+  { pergunta: "23. O que indica um vazamento de óleo?", respostas: ["Problema no motor ou lubrificação", "Bateria fraca", "Pneu furado", "Filtro de ar limpo"], correta: 2 },
+  { pergunta: "24. Para que serve a junta do motor?", respostas: ["Evitar vazamentos entre partes do motor", "Frear o carro", "Acelerar automaticamente", "Controlar pneus"], correta: 1 },
+  { pergunta: "25. O que é o sensor de temperatura do motor?", respostas: ["Detectar temperatura e evitar superaquecimento", "Lubrificar motor", "Frear veículo", "Acionar faróis"], correta: 3 },
+],
+
+// EXAME 3 - MECÂNICA BÁSICA
+3: [
+  { pergunta: "1. Qual a função principal do óleo no motor?", respostas: ["Lubrificar as peças móveis", "Resfriar o radiador", "Acender as velas", "Transmitir combustível"], correta: 3 },
+  { pergunta: "2. Para que serve o filtro de ar?", respostas: ["Limpar o combustível", "Evitar entrada de poeira no motor", "Lubrificar o motor", "Controlar a bateria"], correta: 0 },
+  { pergunta: "3. Qual é a função da bateria?", respostas: ["Fornecer energia elétrica para partida e acessórios", "Resfriar o motor", "Regular a pressão dos pneus", "Acionar o óleo"], correta: 1 },
+  { pergunta: "4. O que indica uma luz vermelha no painel do carro?", respostas: ["Problema grave ou emergência", "Tudo está normal", "Economia de combustível", "Filtro de ar limpo"], correta: 2 },
+  { pergunta: "5. Quando devemos trocar o óleo do motor?", respostas: ["Segundo recomendação do fabricante", "Nunca", "Só quando o motor falhar", "Quando a luz do rádio acender"], correta: 3 },
+  { pergunta: "6. O que é o radiador?", respostas: ["Sistema de resfriamento do motor", "Sistema de freios", "Parte da suspensão", "Filtro de óleo"], correta: 0 },
+  { pergunta: "7. Qual a função do alternador?", respostas: ["Carregar a bateria e fornecer energia elétrica", "Resfriar o motor", "Controlar os pneus", "Lubrificar o motor"], correta: 2 },
+  { pergunta: "8. Para que servem os freios ABS?", respostas: ["Evitar o travamento das rodas ao frear", "Aumentar velocidade", "Ligar o motor automaticamente", "Controlar combustível"], correta: 1 },
+  { pergunta: "9. O que indica baixa pressão nos pneus?", respostas: ["Desgaste irregular e risco de acidente", "Economia de combustível", "Melhor desempenho", "Mais velocidade"], correta: 3 },
+  { pergunta: "10. Qual a função das velas de ignição?", respostas: ["Acender a mistura de ar e combustível", "Lubrificar o motor", "Resfriar o radiador", "Medir a pressão dos pneus"], correta: 0 },
+  { pergunta: "11. O que é o sistema de suspensão?", respostas: ["Amortecer impactos e manter estabilidade", "Frear o veículo", "Fornecer energia elétrica", "Lubrificar o motor"], correta: 2 },
+  { pergunta: "12. Qual é a função do líquido de arrefecimento?", respostas: ["Evitar superaquecimento do motor", "Aumentar o consumo de combustível", "Lubrificar o câmbio", "Acelerar o carro"], correta: 1 },
+  { pergunta: "13. Para que serve o filtro de combustível?", respostas: ["Evitar sujeira no motor", "Resfriar os pneus", "Controlar o óleo", "Ligar os faróis"], correta: 3 },
+  { pergunta: "14. O que é o catalisador?", respostas: ["Reduzir poluentes na emissão do veículo", "Controlar óleo do motor", "Regular pneus", "Lubrificar motor"], correta: 1 },
+  { pergunta: "15. Qual a função do câmbio automático?", respostas: ["Trocar marchas automaticamente", "Frear o carro", "Resfriar motor", "Acionar faróis"], correta: 2 },
+  { pergunta: "16. O que é a embreagem?", respostas: ["Permite acoplamento e desacoplamento do motor às rodas", "Lubrifica o motor", "Acelera o carro", "Controla luzes do painel"], correta: 1 },
+  { pergunta: "17. Qual a função do diferencial?", respostas: ["Distribuir torque entre as rodas", "Aumentar velocidade", "Controlar óleo", "Frear o carro"], correta: 0 },
+  { pergunta: "18. Para que serve o fluido de freio?", respostas: ["Transmitir força de frenagem", "Lubrificar motor", "Resfriar pneus", "Ligar faróis"], correta: 3 },
+  { pergunta: "19. O que é o sistema de direção hidráulica?", respostas: ["Facilitar a direção do veículo", "Frear o carro", "Aumentar a potência do motor", "Controlar pneus"], correta: 2 },
+  { pergunta: "20. Qual a função do alternador?", respostas: ["Carregar a bateria e alimentar sistemas elétricos", "Resfriar o motor", "Lubrificar freios", "Acender faróis"], correta: 1 },
+  { pergunta: "21. O que significa luz amarela do motor acesa?", respostas: ["Aviso de manutenção ou problema leve", "Motor desligado", "Pneu vazio", "Freio acionado"], correta: 0 },
+  { pergunta: "22. Para que serve o sistema de injeção eletrônica?", respostas: ["Controlar quantidade de combustível no motor", "Lubrificar óleo", "Frear automaticamente", "Ligar faróis"], correta: 2 },
+  { pergunta: "23. O que indica um vazamento de óleo?", respostas: ["Problema no motor ou lubrificação", "Bateria fraca", "Pneu furado", "Filtro de ar limpo"], correta: 1 },
+  { pergunta: "24. Para que serve a junta do motor?", respostas: ["Evitar vazamentos entre partes do motor", "Frear o carro", "Acelerar automaticamente", "Controlar pneus"], correta: 0 },
+  { pergunta: "25. O que é o sensor de temperatura do motor?", respostas: ["Detectar temperatura e evitar superaquecimento", "Lubrificar motor", "Frear veículo", "Acionar faróis"], correta: 3 },
+],
+
+
+// EXAME 4 - MECÂNICA BÁSICA
+4: [
+  { pergunta: "1. Qual a função principal do óleo no motor?", respostas: ["Lubrificar as peças móveis", "Resfriar o radiador", "Acender as velas", "Transmitir combustível"], correta: 1 },
+  { pergunta: "2. Para que serve o filtro de ar?", respostas: ["Limpar o combustível", "Evitar entrada de poeira no motor", "Lubrificar o motor", "Controlar a bateria"], correta: 3 },
+  { pergunta: "3. Qual é a função da bateria?", respostas: ["Fornecer energia elétrica para partida e acessórios", "Resfriar o motor", "Regular a pressão dos pneus", "Acionar o óleo"], correta: 0 },
+  { pergunta: "4. O que indica uma luz vermelha no painel do carro?", respostas: ["Problema grave ou emergência", "Tudo está normal", "Economia de combustível", "Filtro de ar limpo"], correta: 2 },
+  { pergunta: "5. Quando devemos trocar o óleo do motor?", respostas: ["Segundo recomendação do fabricante", "Nunca", "Só quando o motor falhar", "Quando a luz do rádio acender"], correta: 3 },
+  { pergunta: "6. O que é o radiador?", respostas: ["Sistema de resfriamento do motor", "Sistema de freios", "Parte da suspensão", "Filtro de óleo"], correta: 0 },
+  { pergunta: "7. Qual a função do alternador?", respostas: ["Carregar a bateria e fornecer energia elétrica", "Resfriar o motor", "Controlar os pneus", "Lubrificar o motor"], correta: 1 },
+  { pergunta: "8. Para que servem os freios ABS?", respostas: ["Evitar o travamento das rodas ao frear", "Aumentar velocidade", "Ligar o motor automaticamente", "Controlar combustível"], correta: 2 },
+  { pergunta: "9. O que indica baixa pressão nos pneus?", respostas: ["Desgaste irregular e risco de acidente", "Economia de combustível", "Melhor desempenho", "Mais velocidade"], correta: 3 },
+  { pergunta: "10. Qual a função das velas de ignição?", respostas: ["Acender a mistura de ar e combustível", "Lubrificar o motor", "Resfriar o radiador", "Medir a pressão dos pneus"], correta: 1 },
+  { pergunta: "11. O que é o sistema de suspensão?", respostas: ["Amortecer impactos e manter estabilidade", "Frear o veículo", "Fornecer energia elétrica", "Lubrificar o motor"], correta: 0 },
+  { pergunta: "12. Qual é a função do líquido de arrefecimento?", respostas: ["Evitar superaquecimento do motor", "Aumentar o consumo de combustível", "Lubrificar o câmbio", "Acelerar o carro"], correta: 2 },
+  { pergunta: "13. Para que serve o filtro de combustível?", respostas: ["Evitar sujeira no motor", "Resfriar os pneus", "Controlar o óleo", "Ligar os faróis"], correta: 3 },
+  { pergunta: "14. O que é o catalisador?", respostas: ["Reduzir poluentes na emissão do veículo", "Controlar óleo do motor", "Regular pneus", "Lubrificar motor"], correta: 0 },
+  { pergunta: "15. Qual a função do câmbio automático?", respostas: ["Trocar marchas automaticamente", "Frear o carro", "Resfriar motor", "Acionar faróis"], correta: 1 },
+  { pergunta: "16. O que é a embreagem?", respostas: ["Permite acoplamento e desacoplamento do motor às rodas", "Lubrifica o motor", "Acelera o carro", "Controla luzes do painel"], correta: 2 },
+  { pergunta: "17. Qual a função do diferencial?", respostas: ["Distribuir torque entre as rodas", "Aumentar velocidade", "Controlar óleo", "Frear o carro"], correta: 3 },
+  { pergunta: "18. Para que serve o fluido de freio?", respostas: ["Transmitir força de frenagem", "Lubrificar motor", "Resfriar pneus", "Ligar faróis"], correta: 0 },
+  { pergunta: "19. O que é o sistema de direção hidráulica?", respostas: ["Facilitar a direção do veículo", "Frear o carro", "Aumentar a potência do motor", "Controlar pneus"], correta: 1 },
+  { pergunta: "20. Qual a função do alternador?", respostas: ["Carregar a bateria e alimentar sistemas elétricos", "Resfriar o motor", "Lubrificar freios", "Acender faróis"], correta: 2 },
+  { pergunta: "21. O que significa luz amarela do motor acesa?", respostas: ["Aviso de manutenção ou problema leve", "Motor desligado", "Pneu vazio", "Freio acionado"], correta: 3 },
+  { pergunta: "22. Para que serve o sistema de injeção eletrônica?", respostas: ["Controlar quantidade de combustível no motor", "Lubrificar óleo", "Frear automaticamente", "Ligar faróis"], correta: 0 },
+  { pergunta: "23. O que indica um vazamento de óleo?", respostas: ["Problema no motor ou lubrificação", "Bateria fraca", "Pneu furado", "Filtro de ar limpo"], correta: 1 },
+  { pergunta: "24. Para que serve a junta do motor?", respostas: ["Evitar vazamentos entre partes do motor", "Frear o carro", "Acelerar automaticamente", "Controlar pneus"], correta: 2 },
+  { pergunta: "25. O que é o sensor de temperatura do motor?", respostas: ["Detectar temperatura e evitar superaquecimento", "Lubrificar motor", "Frear veículo", "Acionar faróis"], correta: 3 },
+],
+
+// EXAME 5 - MECÂNICA BÁSICA
+5: [
+  { pergunta: "1. Qual a função principal do óleo no motor?", respostas: ["Lubrificar as peças móveis", "Resfriar o radiador", "Acender as velas", "Transmitir combustível"], correta: 2 },
+  { pergunta: "2. Para que serve o filtro de ar?", respostas: ["Limpar o combustível", "Evitar entrada de poeira no motor", "Lubrificar o motor", "Controlar a bateria"], correta: 0 },
+  { pergunta: "3. Qual é a função da bateria?", respostas: ["Fornecer energia elétrica para partida e acessórios", "Resfriar o motor", "Regular a pressão dos pneus", "Acionar o óleo"], correta: 3 },
+  { pergunta: "4. O que indica uma luz vermelha no painel do carro?", respostas: ["Problema grave ou emergência", "Tudo está normal", "Economia de combustível", "Filtro de ar limpo"], correta: 1 },
+  { pergunta: "5. Quando devemos trocar o óleo do motor?", respostas: ["Segundo recomendação do fabricante", "Nunca", "Só quando o motor falhar", "Quando a luz do rádio acender"], correta: 2 },
+  { pergunta: "6. O que é o radiador?", respostas: ["Sistema de resfriamento do motor", "Sistema de freios", "Parte da suspensão", "Filtro de óleo"], correta: 3 },
+  { pergunta: "7. Qual a função do alternador?", respostas: ["Carregar a bateria e fornecer energia elétrica", "Resfriar o motor", "Controlar os pneus", "Lubrificar o motor"], correta: 0 },
+  { pergunta: "8. Para que servem os freios ABS?", respostas: ["Evitar o travamento das rodas ao frear", "Aumentar velocidade", "Ligar o motor automaticamente", "Controlar combustível"], correta: 1 },
+  { pergunta: "9. O que indica baixa pressão nos pneus?", respostas: ["Desgaste irregular e risco de acidente", "Economia de combustível", "Melhor desempenho", "Mais velocidade"], correta: 2 },
+  { pergunta: "10. Qual a função das velas de ignição?", respostas: ["Acender a mistura de ar e combustível", "Lubrificar o motor", "Resfriar o radiador", "Medir a pressão dos pneus"], correta: 3 },
+  { pergunta: "11. O que é o sistema de suspensão?", respostas: ["Amortecer impactos e manter estabilidade", "Frear o veículo", "Fornecer energia elétrica", "Lubrificar o motor"], correta: 0 },
+  { pergunta: "12. Qual é a função do líquido de arrefecimento?", respostas: ["Evitar superaquecimento do motor", "Aumentar o consumo de combustível", "Lubrificar o câmbio", "Acelerar o carro"], correta: 1 },
+  { pergunta: "13. Para que serve o filtro de combustível?", respostas: ["Evitar sujeira no motor", "Resfriar os pneus", "Controlar o óleo", "Ligar os faróis"], correta: 2 },
+  { pergunta: "14. O que é o catalisador?", respostas: ["Reduzir poluentes na emissão do veículo", "Controlar óleo do motor", "Regular pneus", "Lubrificar motor"], correta: 3 },
+  { pergunta: "15. Qual a função do câmbio automático?", respostas: ["Trocar marchas automaticamente", "Frear o carro", "Resfriar motor", "Acionar faróis"], correta: 0 },
+  { pergunta: "16. O que é a embreagem?", respostas: ["Permite acoplamento e desacoplamento do motor às rodas", "Lubrifica o motor", "Acelera o carro", "Controla luzes do painel"], correta: 1 },
+  { pergunta: "17. Qual a função do diferencial?", respostas: ["Distribuir torque entre as rodas", "Aumentar velocidade", "Controlar óleo", "Frear o carro"], correta: 2 },
+  { pergunta: "18. Para que serve o fluido de freio?", respostas: ["Transmitir força de frenagem", "Lubrificar motor", "Resfriar pneus", "Ligar faróis"], correta: 3 },
+  { pergunta: "19. O que é o sistema de direção hidráulica?", respostas: ["Facilitar a direção do veículo", "Frear o carro", "Aumentar a potência do motor", "Controlar pneus"], correta: 0 },
+  { pergunta: "20. Qual a função do alternador?", respostas: ["Carregar a bateria e alimentar sistemas elétricos", "Resfriar o motor", "Lubrificar freios", "Acender faróis"], correta: 1 },
+  { pergunta: "21. O que significa luz amarela do motor acesa?", respostas: ["Aviso de manutenção ou problema leve", "Motor desligado", "Pneu vazio", "Freio acionado"], correta: 2 },
+  { pergunta: "22. Para que serve o sistema de injeção eletrônica?", respostas: ["Controlar quantidade de combustível no motor", "Lubrificar óleo", "Frear automaticamente", "Ligar faróis"], correta: 3 },
+  { pergunta: "23. O que indica um vazamento de óleo?", respostas: ["Problema no motor ou lubrificação", "Bateria fraca", "Pneu furado", "Filtro de ar limpo"], correta: 0 },
+  { pergunta: "24. Para que serve a junta do motor?", respostas: ["Evitar vazamentos entre partes do motor", "Frear o carro", "Acelerar automaticamente", "Controlar pneus"], correta: 1 },
+  { pergunta: "25. O que é o sensor de temperatura do motor?", respostas: ["Detectar temperatura e evitar superaquecimento", "Lubrificar motor", "Frear veículo", "Acionar faróis"], correta: 2 },
+],
+
+// EXAME 6 - MECÂNICA BÁSICA
+6: [
+  { pergunta: "1. Qual a função principal do óleo no motor?", respostas: ["Lubrificar as peças móveis", "Resfriar o radiador", "Acender as velas", "Transmitir combustível"], correta: 0 },
+  { pergunta: "2. Para que serve o filtro de ar?", respostas: ["Limpar o combustível", "Evitar entrada de poeira no motor", "Lubrificar o motor", "Controlar a bateria"], correta: 1 },
+  { pergunta: "3. Qual é a função da bateria?", respostas: ["Fornecer energia elétrica para partida e acessórios", "Resfriar o motor", "Regular a pressão dos pneus", "Acionar o óleo"], correta: 2 },
+  { pergunta: "4. O que indica uma luz vermelha no painel do carro?", respostas: ["Problema grave ou emergência", "Tudo está normal", "Economia de combustível", "Filtro de ar limpo"], correta: 3 },
+  { pergunta: "5. Quando devemos trocar o óleo do motor?", respostas: ["Segundo recomendação do fabricante", "Nunca", "Só quando o motor falhar", "Quando a luz do rádio acender"], correta: 0 },
+  { pergunta: "6. O que é o radiador?", respostas: ["Sistema de resfriamento do motor", "Sistema de freios", "Parte da suspensão", "Filtro de óleo"], correta: 1 },
+  { pergunta: "7. Qual a função do alternador?", respostas: ["Carregar a bateria e fornecer energia elétrica", "Resfriar o motor", "Controlar os pneus", "Lubrificar o motor"], correta: 3 },
+  { pergunta: "8. Para que servem os freios ABS?", respostas: ["Evitar o travamento das rodas ao frear", "Aumentar velocidade", "Ligar o motor automaticamente", "Controlar combustível"], correta: 0 },
+  { pergunta: "9. O que indica baixa pressão nos pneus?", respostas: ["Desgaste irregular e risco de acidente", "Economia de combustível", "Melhor desempenho", "Mais velocidade"], correta: 1 },
+  { pergunta: "10. Qual a função das velas de ignição?", respostas: ["Acender a mistura de ar e combustível", "Lubrificar o motor", "Resfriar o radiador", "Medir a pressão dos pneus"], correta: 2 },
+  { pergunta: "11. O que é o sistema de suspensão?", respostas: ["Amortecer impactos e manter estabilidade", "Frear o veículo", "Fornecer energia elétrica", "Lubrificar o motor"], correta: 3 },
+  { pergunta: "12. Qual é a função do líquido de arrefecimento?", respostas: ["Evitar superaquecimento do motor", "Aumentar o consumo de combustível", "Lubrificar o câmbio", "Acelerar o carro"], correta: 0 },
+  { pergunta: "13. Para que serve o filtro de combustível?", respostas: ["Evitar sujeira no motor", "Resfriar os pneus", "Controlar o óleo", "Ligar os faróis"], correta: 1 },
+  { pergunta: "14. O que é o catalisador?", respostas: ["Reduzir poluentes na emissão do veículo", "Controlar óleo do motor", "Regular pneus", "Lubrificar motor"], correta: 2 },
+  { pergunta: "15. Qual a função do câmbio automático?", respostas: ["Trocar marchas automaticamente", "Frear o carro", "Resfriar motor", "Acionar faróis"], correta: 3 },
+  { pergunta: "16. O que é a embreagem?", respostas: ["Permite acoplamento e desacoplamento do motor às rodas", "Lubrifica o motor", "Acelera o carro", "Controla luzes do painel"], correta: 0 },
+  { pergunta: "17. Qual a função do diferencial?", respostas: ["Distribuir torque entre as rodas", "Aumentar velocidade", "Controlar óleo", "Frear o carro"], correta: 1 },
+  { pergunta: "18. Para que serve o fluido de freio?", respostas: ["Transmitir força de frenagem", "Lubrificar motor", "Resfriar pneus", "Ligar faróis"], correta: 2 },
+  { pergunta: "19. O que é o sistema de direção hidráulica?", respostas: ["Facilitar a direção do veículo", "Frear o carro", "Aumentar a potência do motor", "Controlar pneus"], correta: 3 },
+  { pergunta: "20. Qual a função do alternador?", respostas: ["Carregar a bateria e alimentar sistemas elétricos", "Resfriar o motor", "Lubrificar freios", "Acender faróis"], correta: 0 },
+  { pergunta: "21. O que significa luz amarela do motor acesa?", respostas: ["Aviso de manutenção ou problema leve", "Motor desligado", "Pneu vazio", "Freio acionado"], correta: 1 },
+  { pergunta: "22. Para que serve o sistema de injeção eletrônica?", respostas: ["Controlar quantidade de combustível no motor", "Lubrificar óleo", "Frear automaticamente", "Ligar faróis"], correta: 2 },
+  { pergunta: "23. O que indica um vazamento de óleo?", respostas: ["Problema no motor ou lubrificação", "Bateria fraca", "Pneu furado", "Filtro de ar limpo"], correta: 3 },
+  { pergunta: "24. Para que serve a junta do motor?", respostas: ["Evitar vazamentos entre partes do motor", "Frear o carro", "Acelerar automaticamente", "Controlar pneus"], correta: 0 },
+  { pergunta: "25. O que é o sensor de temperatura do motor?", respostas: ["Detectar temperatura e evitar superaquecimento", "Lubrificar motor", "Frear veículo", "Acionar faróis"], correta: 1 },
+],
+
+
+
+// EXAME 7 - MECÂNICA BÁSICA
+7: [
+  { pergunta: "1. Qual a função do óleo no motor?", respostas: ["Lubrificar peças móveis", "Resfriar o radiador", "Acender velas", "Transmitir combustível"], correta: 3 },
+  { pergunta: "2. Para que serve o filtro de ar?", respostas: ["Evitar sujeira no motor", "Lubrificar óleo", "Resfriar pneus", "Controlar luzes"], correta: 0 },
+  { pergunta: "3. Qual a função da bateria?", respostas: ["Fornecer energia elétrica", "Frear veículo", "Lubrificar motor", "Resfriar radiador"], correta: 1 },
+  { pergunta: "4. O que indica luz vermelha no painel?", respostas: ["Emergência", "Motor normal", "Economia de combustível", "Filtro limpo"], correta: 2 },
+  { pergunta: "5. Quando trocar o óleo do motor?", respostas: ["Seguindo fabricante", "Nunca", "Ao quebrar motor", "Quando luz acender"], correta: 0 },
+  { pergunta: "6. O que é o radiador?", respostas: ["Resfriar motor", "Frear carro", "Amortecer impactos", "Lubrificar motor"], correta: 3 },
+  { pergunta: "7. Função do alternador?", respostas: ["Carregar bateria", "Lubrificar óleo", "Resfriar motor", "Controlar pneus"], correta: 2 },
+  { pergunta: "8. Freios ABS servem para?", respostas: ["Evitar travamento das rodas", "Acelerar carro", "Ligar motor", "Economizar combustível"], correta: 0 },
+  { pergunta: "9. Baixa pressão nos pneus indica?", respostas: ["Desgaste e risco", "Mais velocidade", "Melhor desempenho", "Economia"], correta: 1 },
+  { pergunta: "10. Função das velas de ignição?", respostas: ["Acender mistura ar/combustível", "Lubrificar motor", "Resfriar radiador", "Controlar pneus"], correta: 2 },
+  { pergunta: "11. Sistema de suspensão?", respostas: ["Amortecer impactos", "Frear veículo", "Dar energia elétrica", "Lubrificar motor"], correta: 3 },
+  { pergunta: "12. Líquido de arrefecimento?", respostas: ["Evitar superaquecimento", "Aumentar consumo", "Lubrificar câmbio", "Acelerar carro"], correta: 0 },
+  { pergunta: "13. Filtro de combustível?", respostas: ["Evitar sujeira", "Resfriar pneus", "Controlar óleo", "Acender faróis"], correta: 1 },
+  { pergunta: "14. Catalisador serve para?", respostas: ["Reduzir poluentes", "Controlar óleo", "Regular pneus", "Lubrificar motor"], correta: 2 },
+  { pergunta: "15. Função câmbio automático?", respostas: ["Trocar marchas", "Frear carro", "Resfriar motor", "Acionar faróis"], correta: 3 },
+  { pergunta: "16. O que é a embreagem?", respostas: ["Acoplar e desacoplar motor", "Lubrificar motor", "Acelerar carro", "Controlar luzes"], correta: 0 },
+  { pergunta: "17. Função do diferencial?", respostas: ["Distribuir torque", "Aumentar velocidade", "Controlar óleo", "Frear"], correta: 1 },
+  { pergunta: "18. Fluido de freio serve para?", respostas: ["Transmitir força da frenagem", "Lubrificar motor", "Resfriar pneus", "Acender faróis"], correta: 2 },
+  { pergunta: "19. Direção hidráulica serve para?", respostas: ["Facilitar direção", "Frear carro", "Aumentar potência", "Controlar pneus"], correta: 3 },
+  { pergunta: "20. Função do alternador?", respostas: ["Carregar bateria", "Resfriar motor", "Lubrificar freios", "Acender faróis"], correta: 0 },
+  { pergunta: "21. Luz amarela do motor acesa?", respostas: ["Aviso manutenção leve", "Motor desligado", "Pneu vazio", "Freio acionado"], correta: 1 },
+  { pergunta: "22. Sistema de injeção eletrônica?", respostas: ["Controlar combustível", "Lubrificar óleo", "Frear automaticamente", "Acender faróis"], correta: 2 },
+  { pergunta: "23. Vazamento de óleo indica?", respostas: ["Problema motor", "Bateria fraca", "Pneu furado", "Filtro limpo"], correta: 3 },
+  { pergunta: "24. Função da junta do motor?", respostas: ["Evitar vazamentos", "Frear carro", "Acelerar motor", "Controlar pneus"], correta: 0 },
+  { pergunta: "25. Sensor de temperatura do motor?", respostas: ["Detectar temperatura", "Lubrificar motor", "Frear veículo", "Acionar faróis"], correta: 1 },
+],
+
+// EXAME 8 - MECÂNICA BÁSICA
+8: [
+  { pergunta: "1. Qual a função do óleo?", respostas: ["Lubrificar peças", "Resfriar radiador", "Acender velas", "Transmitir combustível"], correta: 1 },
+  { pergunta: "2. Filtro de ar?", respostas: ["Evitar poeira", "Lubrificar motor", "Resfriar pneus", "Controlar luzes"], correta: 2 },
+  { pergunta: "3. Função da bateria?", respostas: ["Energia elétrica", "Frear carro", "Lubrificar motor", "Resfriar radiador"], correta: 3 },
+  { pergunta: "4. Luz vermelha no painel?", respostas: ["Emergência", "Motor normal", "Economia combustível", "Filtro limpo"], correta: 0 },
+  { pergunta: "5. Trocar óleo quando?", respostas: ["Fabricante", "Nunca", "Quebra do motor", "Luz acesa"], correta: 1 },
+  { pergunta: "6. Radiador serve para?", respostas: ["Resfriar motor", "Frear carro", "Amortecer impactos", "Lubrificar motor"], correta: 2 },
+  { pergunta: "7. Alternador?", respostas: ["Carregar bateria", "Lubrificar óleo", "Resfriar motor", "Controlar pneus"], correta: 3 },
+  { pergunta: "8. Freios ABS?", respostas: ["Evitar travamento", "Acelerar carro", "Ligar motor", "Economizar combustível"], correta: 0 },
+  { pergunta: "9. Baixa pressão pneus?", respostas: ["Desgaste e risco", "Mais velocidade", "Melhor desempenho", "Economia"], correta: 1 },
+  { pergunta: "10. Velas de ignição?", respostas: ["Acender mistura", "Lubrificar motor", "Resfriar radiador", "Controlar pneus"], correta: 2 },
+  { pergunta: "11. Suspensão?", respostas: ["Amortecer impactos", "Frear veículo", "Dar energia elétrica", "Lubrificar motor"], correta: 3 },
+  { pergunta: "12. Líquido de arrefecimento?", respostas: ["Evitar superaquecimento", "Aumentar consumo", "Lubrificar câmbio", "Acelerar carro"], correta: 0 },
+  { pergunta: "13. Filtro combustível?", respostas: ["Evitar sujeira", "Resfriar pneus", "Controlar óleo", "Acender faróis"], correta: 1 },
+  { pergunta: "14. Catalisador?", respostas: ["Reduz poluentes", "Controlar óleo", "Regular pneus", "Lubrificar motor"], correta: 2 },
+  { pergunta: "15. Câmbio automático?", respostas: ["Trocar marchas", "Frear carro", "Resfriar motor", "Acionar faróis"], correta: 3 },
+  { pergunta: "16. Embreagem?", respostas: ["Acoplar motor", "Lubrificar motor", "Acelerar carro", "Controlar luzes"], correta: 0 },
+  { pergunta: "17. Diferencial?", respostas: ["Distribuir torque", "Aumentar velocidade", "Controlar óleo", "Frear"], correta: 1 },
+  { pergunta: "18. Fluido freio?", respostas: ["Transmitir força", "Lubrificar motor", "Resfriar pneus", "Acender faróis"], correta: 2 },
+  { pergunta: "19. Direção hidráulica?", respostas: ["Facilitar direção", "Frear carro", "Aumentar potência", "Controlar pneus"], correta: 3 },
+  { pergunta: "20. Alternador?", respostas: ["Carregar bateria", "Resfriar motor", "Lubrificar freios", "Acender faróis"], correta: 0 },
+  { pergunta: "21. Luz amarela motor?", respostas: ["Aviso leve", "Motor desligado", "Pneu vazio", "Freio acionado"], correta: 1 },
+  { pergunta: "22. Injeção eletrônica?", respostas: ["Controlar combustível", "Lubrificar óleo", "Frear automaticamente", "Acender faróis"], correta: 2 },
+  { pergunta: "23. Vazamento óleo?", respostas: ["Problema motor", "Bateria fraca", "Pneu furado", "Filtro limpo"], correta: 3 },
+  { pergunta: "24. Junta do motor?", respostas: ["Evitar vazamentos", "Frear carro", "Acelerar motor", "Controlar pneus"], correta: 0 },
+  { pergunta: "25. Sensor temperatura motor?", respostas: ["Detectar temperatura", "Lubrificar motor", "Frear veículo", "Acionar faróis"], correta: 1 },
+],
+
+// EXAME 9 - MECÂNICA BÁSICA
+9: [
+  { pergunta: "1. Óleo motor?", respostas: ["Lubrificar peças", "Resfriar radiador", "Acender velas", "Transmitir combustível"], correta: 2 },
+  { pergunta: "2. Filtro de ar?", respostas: ["Evitar poeira", "Lubrificar motor", "Resfriar pneus", "Controlar luzes"], correta: 3 },
+  { pergunta: "3. Função bateria?", respostas: ["Energia elétrica", "Frear carro", "Lubrificar motor", "Resfriar radiador"], correta: 0 },
+  { pergunta: "4. Luz vermelha painel?", respostas: ["Emergência", "Motor normal", "Economia combustível", "Filtro limpo"], correta: 1 },
+  { pergunta: "5. Trocar óleo?", respostas: ["Fabricante", "Nunca", "Quebra do motor", "Luz acesa"], correta: 2 },
+  { pergunta: "6. Radiador?", respostas: ["Resfriar motor", "Frear carro", "Amortecer impactos", "Lubrificar motor"], correta: 3 },
+  { pergunta: "7. Alternador?", respostas: ["Carregar bateria", "Lubrificar óleo", "Resfriar motor", "Controlar pneus"], correta: 0 },
+  { pergunta: "8. Freios ABS?", respostas: ["Evitar travamento", "Acelerar carro", "Ligar motor", "Economizar combustível"], correta: 1 },
+  { pergunta: "9. Baixa pressão pneus?", respostas: ["Desgaste e risco", "Mais velocidade", "Melhor desempenho", "Economia"], correta: 2 },
+  { pergunta: "10. Velas ignição?", respostas: ["Acender mistura", "Lubrificar motor", "Resfriar radiador", "Controlar pneus"], correta: 3 },
+  { pergunta: "11. Suspensão?", respostas: ["Amortecer impactos", "Frear veículo", "Dar energia elétrica", "Lubrificar motor"], correta: 0 },
+  { pergunta: "12. Líquido arrefecimento?", respostas: ["Evitar superaquecimento", "Aumentar consumo", "Lubrificar câmbio", "Acelerar carro"], correta: 1 },
+  { pergunta: "13. Filtro combustível?", respostas: ["Evitar sujeira", "Resfriar pneus", "Controlar óleo", "Acender faróis"], correta: 2 },
+  { pergunta: "14. Catalisador?", respostas: ["Reduz poluentes", "Controlar óleo", "Regular pneus", "Lubrificar motor"], correta: 3 },
+  { pergunta: "15. Câmbio automático?", respostas: ["Trocar marchas", "Frear carro", "Resfriar motor", "Acionar faróis"], correta: 0 },
+  { pergunta: "16. Embreagem?", respostas: ["Acoplar motor", "Lubrificar motor", "Acelerar carro", "Controlar luzes"], correta: 1 },
+  { pergunta: "17. Diferencial?", respostas: ["Distribuir torque", "Aumentar velocidade", "Controlar óleo", "Frear"], correta: 2 },
+  { pergunta: "18. Fluido freio?", respostas: ["Transmitir força", "Lubrificar motor", "Resfriar pneus", "Acender faróis"], correta: 3 },
+  { pergunta: "19. Direção hidráulica?", respostas: ["Facilitar direção", "Frear carro", "Aumentar potência", "Controlar pneus"], correta: 0 },
+  { pergunta: "20. Alternador?", respostas: ["Carregar bateria", "Resfriar motor", "Lubrificar freios", "Acender faróis"], correta: 1 },
+  { pergunta: "21. Luz amarela motor?", respostas: ["Aviso leve", "Motor desligado", "Pneu vazio", "Freio acionado"], correta: 2 },
+  { pergunta: "22. Injeção eletrônica?", respostas: ["Controlar combustível", "Lubrificar óleo", "Frear automaticamente", "Acender faróis"], correta: 3 },
+  { pergunta: "23. Vazamento óleo?", respostas: ["Problema motor", "Bateria fraca", "Pneu furado", "Filtro limpo"], correta: 0 },
+  { pergunta: "24. Junta motor?", respostas: ["Evitar vazamentos", "Frear carro", "Acelerar motor", "Controlar pneus"], correta: 1 },
+  { pergunta: "25. Sensor temperatura?", respostas: ["Detectar temperatura", "Lubrificar motor", "Frear veículo", "Acionar faróis"], correta: 2 },
+],
+
+
+
+// EXAME 10 - MECÂNICA BÁSICA
+10: [
+  { pergunta: "1. Qual a função do óleo do motor?", respostas: ["Lubrificar peças móveis", "Resfriar o radiador", "Acender velas", "Transmitir combustível"], correta: 1 },
+  { pergunta: "2. Para que serve o filtro de ar?", respostas: ["Evitar poeira no motor", "Lubrificar motor", "Resfriar pneus", "Controlar luzes"], correta: 2 },
+  { pergunta: "3. Função da bateria?", respostas: ["Fornecer energia elétrica", "Frear veículo", "Lubrificar motor", "Resfriar radiador"], correta: 3 },
+  { pergunta: "4. Luz vermelha acesa no painel indica?", respostas: ["Problema grave", "Motor normal", "Economia de combustível", "Filtro limpo"], correta: 0 },
+  { pergunta: "5. Quando trocar o óleo?", respostas: ["Segundo fabricante", "Nunca", "Quando quebrar motor", "Quando luz acender"], correta: 2 },
+  { pergunta: "6. Radiador serve para?", respostas: ["Resfriar motor", "Frear carro", "Amortecer impactos", "Lubrificar motor"], correta: 3 },
+  { pergunta: "7. Alternador?", respostas: ["Carregar bateria", "Lubrificar óleo", "Resfriar motor", "Controlar pneus"], correta: 0 },
+  { pergunta: "8. Freios ABS?", respostas: ["Evitar travamento das rodas", "Acelerar carro", "Ligar motor", "Economizar combustível"], correta: 1 },
+  { pergunta: "9. Baixa pressão nos pneus indica?", respostas: ["Desgaste irregular", "Mais velocidade", "Melhor desempenho", "Economia"], correta: 2 },
+  { pergunta: "10. Função das velas de ignição?", respostas: ["Acender mistura ar/combustível", "Lubrificar motor", "Resfriar radiador", "Controlar pneus"], correta: 3 },
+  { pergunta: "11. Sistema de suspensão?", respostas: ["Amortecer impactos", "Frear veículo", "Dar energia elétrica", "Lubrificar motor"], correta: 0 },
+  { pergunta: "12. Líquido de arrefecimento?", respostas: ["Evitar superaquecimento", "Aumentar consumo", "Lubrificar câmbio", "Acelerar carro"], correta: 1 },
+  { pergunta: "13. Filtro de combustível?", respostas: ["Evitar sujeira no motor", "Resfriar pneus", "Controlar óleo", "Acender faróis"], correta: 2 },
+  { pergunta: "14. Catalisador serve para?", respostas: ["Reduzir poluentes", "Controlar óleo", "Regular pneus", "Lubrificar motor"], correta: 3 },
+  { pergunta: "15. Função do câmbio automático?", respostas: ["Trocar marchas", "Frear carro", "Resfriar motor", "Acionar faróis"], correta: 0 },
+  { pergunta: "16. Embreagem?", respostas: ["Acoplar/desacoplar motor", "Lubrificar motor", "Acelerar carro", "Controlar luzes"], correta: 1 },
+  { pergunta: "17. Diferencial?", respostas: ["Distribuir torque", "Aumentar velocidade", "Controlar óleo", "Frear"], correta: 2 },
+  { pergunta: "18. Fluido de freio?", respostas: ["Transmitir força da frenagem", "Lubrificar motor", "Resfriar pneus", "Acender faróis"], correta: 3 },
+  { pergunta: "19. Direção hidráulica?", respostas: ["Facilitar direção", "Frear carro", "Aumentar potência", "Controlar pneus"], correta: 0 },
+  { pergunta: "20. Função do alternador?", respostas: ["Carregar bateria", "Resfriar motor", "Lubrificar freios", "Acender faróis"], correta: 1 },
+  { pergunta: "21. Luz amarela do motor acesa?", respostas: ["Aviso manutenção leve", "Motor desligado", "Pneu vazio", "Freio acionado"], correta: 2 },
+  { pergunta: "22. Sistema de injeção eletrônica?", respostas: ["Controlar combustível", "Lubrificar óleo", "Frear automaticamente", "Acender faróis"], correta: 3 },
+  { pergunta: "23. Vazamento de óleo indica?", respostas: ["Problema no motor", "Bateria fraca", "Pneu furado", "Filtro limpo"], correta: 0 },
+  { pergunta: "24. Função da junta do motor?", respostas: ["Evitar vazamentos", "Frear carro", "Acelerar motor", "Controlar pneus"], correta: 1 },
+  { pergunta: "25. Sensor de temperatura do motor?", respostas: ["Detectar temperatura", "Lubrificar motor", "Frear veículo", "Acionar faróis"], correta: 2 },
+],
+
+// EXAME 11 - MECÂNICA BÁSICA
+11: [
+  { pergunta: "1. Óleo do motor?", respostas: ["Lubrificar peças", "Resfriar radiador", "Acender velas", "Transmitir combustível"], correta: 3 },
+  { pergunta: "2. Filtro de ar?", respostas: ["Evitar poeira", "Lubrificar motor", "Resfriar pneus", "Controlar luzes"], correta: 0 },
+  { pergunta: "3. Bateria serve para?", respostas: ["Fornecer energia elétrica", "Frear carro", "Lubrificar motor", "Resfriar radiador"], correta: 1 },
+  { pergunta: "4. Luz vermelha painel?", respostas: ["Emergência", "Motor normal", "Economia combustível", "Filtro limpo"], correta: 2 },
+  { pergunta: "5. Trocar óleo?", respostas: ["Fabricante", "Nunca", "Quando quebrar motor", "Luz acesa"], correta: 3 },
+  { pergunta: "6. Radiador?", respostas: ["Resfriar motor", "Frear carro", "Amortecer impactos", "Lubrificar motor"], correta: 0 },
+  { pergunta: "7. Alternador?", respostas: ["Carregar bateria", "Lubrificar óleo", "Resfriar motor", "Controlar pneus"], correta: 1 },
+  { pergunta: "8. Freios ABS?", respostas: ["Evitar travamento", "Acelerar carro", "Ligar motor", "Economizar combustível"], correta: 2 },
+  { pergunta: "9. Baixa pressão pneus?", respostas: ["Desgaste irregular", "Mais velocidade", "Melhor desempenho", "Economia"], correta: 3 },
+  { pergunta: "10. Velas de ignição?", respostas: ["Acender mistura", "Lubrificar motor", "Resfriar radiador", "Controlar pneus"], correta: 0 },
+  { pergunta: "11. Suspensão?", respostas: ["Amortecer impactos", "Frear veículo", "Dar energia elétrica", "Lubrificar motor"], correta: 1 },
+  { pergunta: "12. Líquido arrefecimento?", respostas: ["Evitar superaquecimento", "Aumentar consumo", "Lubrificar câmbio", "Acelerar carro"], correta: 2 },
+  { pergunta: "13. Filtro combustível?", respostas: ["Evitar sujeira", "Resfriar pneus", "Controlar óleo", "Acender faróis"], correta: 3 },
+  { pergunta: "14. Catalisador?", respostas: ["Reduz poluentes", "Controlar óleo", "Regular pneus", "Lubrificar motor"], correta: 0 },
+  { pergunta: "15. Câmbio automático?", respostas: ["Trocar marchas", "Frear carro", "Resfriar motor", "Acionar faróis"], correta: 1 },
+  { pergunta: "16. Embreagem?", respostas: ["Acoplar motor", "Lubrificar motor", "Acelerar carro", "Controlar luzes"], correta: 2 },
+  { pergunta: "17. Diferencial?", respostas: ["Distribuir torque", "Aumentar velocidade", "Controlar óleo", "Frear"], correta: 3 },
+  { pergunta: "18. Fluido freio?", respostas: ["Transmitir força", "Lubrificar motor", "Resfriar pneus", "Acender faróis"], correta: 0 },
+  { pergunta: "19. Direção hidráulica?", respostas: ["Facilitar direção", "Frear carro", "Aumentar potência", "Controlar pneus"], correta: 1 },
+  { pergunta: "20. Alternador?", respostas: ["Carregar bateria", "Resfriar motor", "Lubrificar freios", "Acender faróis"], correta: 2 },
+  { pergunta: "21. Luz amarela motor?", respostas: ["Aviso leve", "Motor desligado", "Pneu vazio", "Freio acionado"], correta: 3 },
+  { pergunta: "22. Injeção eletrônica?", respostas: ["Controlar combustível", "Lubrificar óleo", "Frear automaticamente", "Acender faróis"], correta: 0 },
+  { pergunta: "23. Vazamento óleo?", respostas: ["Problema motor", "Bateria fraca", "Pneu furado", "Filtro limpo"], correta: 1 },
+  { pergunta: "24. Junta motor?", respostas: ["Evitar vazamentos", "Frear carro", "Acelerar motor", "Controlar pneus"], correta: 2 },
+  { pergunta: "25. Sensor temperatura?", respostas: ["Detectar temperatura", "Lubrificar motor", "Frear veículo", "Acionar faróis"], correta: 3 },
+],
+
+// EXAME 12 - MECÂNICA BÁSICA
+12: [
+  { pergunta: "1. Óleo motor?", respostas: ["Lubrificar peças", "Resfriar radiador", "Acender velas", "Transmitir combustível"], correta: 0 },
+  { pergunta: "2. Filtro de ar?", respostas: ["Evitar poeira", "Lubrificar motor", "Resfriar pneus", "Controlar luzes"], correta: 1 },
+  { pergunta: "3. Bateria serve para?", respostas: ["Fornecer energia elétrica", "Frear carro", "Lubrificar motor", "Resfriar radiador"], correta: 2 },
+  { pergunta: "4. Luz vermelha painel?", respostas: ["Emergência", "Motor normal", "Economia combustível", "Filtro limpo"], correta: 3 },
+  { pergunta: "5. Trocar óleo?", respostas: ["Fabricante", "Nunca", "Quando quebrar motor", "Luz acesa"], correta: 0 },
+  { pergunta: "6. Radiador?", respostas: ["Resfriar motor", "Frear carro", "Amortecer impactos", "Lubrificar motor"], correta: 1 },
+  { pergunta: "7. Alternador?", respostas: ["Carregar bateria", "Lubrificar óleo", "Resfriar motor", "Controlar pneus"], correta: 2 },
+  { pergunta: "8. Freios ABS?", respostas: ["Evitar travamento", "Acelerar carro", "Ligar motor", "Economizar combustível"], correta: 3 },
+  { pergunta: "9. Baixa pressão pneus?", respostas: ["Desgaste irregular", "Mais velocidade", "Melhor desempenho", "Economia"], correta: 0 },
+  { pergunta: "10. Velas de ignição?", respostas: ["Acender mistura", "Lubrificar motor", "Resfriar radiador", "Controlar pneus"], correta: 1 },
+  { pergunta: "11. Suspensão?", respostas: ["Amortecer impactos", "Frear veículo", "Dar energia elétrica", "Lubrificar motor"], correta: 2 },
+  { pergunta: "12. Líquido arrefecimento?", respostas: ["Evitar superaquecimento", "Aumentar consumo", "Lubrificar câmbio", "Acelerar carro"], correta: 3 },
+  { pergunta: "13. Filtro combustível?", respostas: ["Evitar sujeira", "Resfriar pneus", "Controlar óleo", "Acender faróis"], correta: 0 },
+  { pergunta: "14. Catalisador?", respostas: ["Reduz poluentes", "Controlar óleo", "Regular pneus", "Lubrificar motor"], correta: 1 },
+  { pergunta: "15. Câmbio automático?", respostas: ["Trocar marchas", "Frear carro", "Resfriar motor", "Acionar faróis"], correta: 2 },
+  { pergunta: "16. Embreagem?", respostas: ["Acoplar motor", "Lubrificar motor", "Acelerar carro", "Controlar luzes"], correta: 3 },
+  { pergunta: "17. Diferencial?", respostas: ["Distribuir torque", "Aumentar velocidade", "Controlar óleo", "Frear"], correta: 0 },
+  { pergunta: "18. Fluido freio?", respostas: ["Transmitir força", "Lubrificar motor", "Resfriar pneus", "Acender faróis"], correta: 1 },
+  { pergunta: "19. Direção hidráulica?", respostas: ["Facilitar direção", "Frear carro", "Aumentar potência", "Controlar pneus"], correta: 2 },
+  { pergunta: "20. Alternador?", respostas: ["Carregar bateria", "Resfriar motor", "Lubrificar freios", "Acender faróis"], correta: 3 },
+  { pergunta: "21. Luz amarela motor?", respostas: ["Aviso leve", "Motor desligado", "Pneu vazio", "Freio acionado"], correta: 0 },
+  { pergunta: "22. Injeção eletrônica?", respostas: ["Controlar combustível", "Lubrificar óleo", "Frear automaticamente", "Acender faróis"], correta: 1 },
+  { pergunta: "23. Vazamento óleo?", respostas: ["Problema motor", "Bateria fraca", "Pneu furado", "Filtro limpo"], correta: 2 },
+  { pergunta: "24. Junta motor?", respostas: ["Evitar vazamentos", "Frear carro", "Acelerar motor", "Controlar pneus"], correta: 3 },
+  { pergunta: "25. Sensor temperatura?", respostas: ["Detectar temperatura", "Lubrificar motor", "Frear veículo", "Acionar faróis"], correta: 0 },
+],
+
+
+
+// EXAME 13 - MECÂNICA BÁSICA
+13: [
+  { pergunta: "1. Função do óleo do motor?", respostas: ["Lubrificar peças móveis", "Resfriar radiador", "Acender velas", "Transmitir combustível"], correta: 2 },
+  { pergunta: "2. Para que serve o filtro de ar?", respostas: ["Evitar sujeira no motor", "Lubrificar motor", "Resfriar pneus", "Controlar luzes"], correta: 3 },
+  { pergunta: "3. Função da bateria?", respostas: ["Fornecer energia elétrica", "Frear veículo", "Lubrificar motor", "Resfriar radiador"], correta: 0 },
+  { pergunta: "4. Luz vermelha no painel indica?", respostas: ["Emergência", "Motor normal", "Economia de combustível", "Filtro limpo"], correta: 1 },
+  { pergunta: "5. Quando trocar o óleo?", respostas: ["Seguindo fabricante", "Nunca", "Quando quebrar motor", "Quando luz acender"], correta: 3 },
+  { pergunta: "6. Radiador serve para?", respostas: ["Resfriar motor", "Frear carro", "Amortecer impactos", "Lubrificar motor"], correta: 2 },
+  { pergunta: "7. Alternador?", respostas: ["Carregar bateria", "Lubrificar óleo", "Resfriar motor", "Controlar pneus"], correta: 1 },
+  { pergunta: "8. Freios ABS?", respostas: ["Evitar travamento das rodas", "Acelerar carro", "Ligar motor", "Economizar combustível"], correta: 0 },
+  { pergunta: "9. Baixa pressão pneus indica?", respostas: ["Desgaste irregular", "Mais velocidade", "Melhor desempenho", "Economia"], correta: 3 },
+  { pergunta: "10. Função das velas de ignição?", respostas: ["Acender mistura ar/combustível", "Lubrificar motor", "Resfriar radiador", "Controlar pneus"], correta: 1 },
+  { pergunta: "11. Sistema de suspensão?", respostas: ["Amortecer impactos", "Frear veículo", "Dar energia elétrica", "Lubrificar motor"], correta: 2 },
+  { pergunta: "12. Líquido de arrefecimento?", respostas: ["Evitar superaquecimento", "Aumentar consumo", "Lubrificar câmbio", "Acelerar carro"], correta: 0 },
+  { pergunta: "13. Filtro de combustível?", respostas: ["Evitar sujeira", "Resfriar pneus", "Controlar óleo", "Acender faróis"], correta: 3 },
+  { pergunta: "14. Catalisador serve para?", respostas: ["Reduzir poluentes", "Controlar óleo", "Regular pneus", "Lubrificar motor"], correta: 1 },
+  { pergunta: "15. Função do câmbio automático?", respostas: ["Trocar marchas", "Frear carro", "Resfriar motor", "Acionar faróis"], correta: 2 },
+  { pergunta: "16. Embreagem?", respostas: ["Acoplar/desacoplar motor", "Lubrificar motor", "Acelerar carro", "Controlar luzes"], correta: 0 },
+  { pergunta: "17. Diferencial?", respostas: ["Distribuir torque", "Aumentar velocidade", "Controlar óleo", "Frear"], correta: 3 },
+  { pergunta: "18. Fluido de freio?", respostas: ["Transmitir força da frenagem", "Lubrificar motor", "Resfriar pneus", "Acender faróis"], correta: 1 },
+  { pergunta: "19. Direção hidráulica?", respostas: ["Facilitar direção", "Frear carro", "Aumentar potência", "Controlar pneus"], correta: 2 },
+  { pergunta: "20. Função do alternador?", respostas: ["Carregar bateria", "Resfriar motor", "Lubrificar freios", "Acender faróis"], correta: 3 },
+  { pergunta: "21. Luz amarela do motor acesa?", respostas: ["Aviso manutenção leve", "Motor desligado", "Pneu vazio", "Freio acionado"], correta: 0 },
+  { pergunta: "22. Sistema de injeção eletrônica?", respostas: ["Controlar combustível", "Lubrificar óleo", "Frear automaticamente", "Acender faróis"], correta: 1 },
+  { pergunta: "23. Vazamento de óleo indica?", respostas: ["Problema no motor", "Bateria fraca", "Pneu furado", "Filtro limpo"], correta: 2 },
+  { pergunta: "24. Função da junta do motor?", respostas: ["Evitar vazamentos", "Frear carro", "Acelerar motor", "Controlar pneus"], correta: 3 },
+  { pergunta: "25. Sensor de temperatura do motor?", respostas: ["Detectar temperatura", "Lubrificar motor", "Frear veículo", "Acionar faróis"], correta: 0 },
+],
+
+// EXAME 14 - MECÂNICA BÁSICA
+14: [
+  { pergunta: "1. Óleo motor?", respostas: ["Lubrificar peças", "Resfriar radiador", "Acender velas", "Transmitir combustível"], correta: 1 },
+  { pergunta: "2. Filtro de ar?", respostas: ["Evitar poeira", "Lubrificar motor", "Resfriar pneus", "Controlar luzes"], correta: 2 },
+  { pergunta: "3. Bateria serve para?", respostas: ["Fornecer energia elétrica", "Frear carro", "Lubrificar motor", "Resfriar radiador"], correta: 3 },
+  { pergunta: "4. Luz vermelha painel?", respostas: ["Emergência", "Motor normal", "Economia combustível", "Filtro limpo"], correta: 0 },
+  { pergunta: "5. Trocar óleo?", respostas: ["Fabricante", "Nunca", "Quando quebrar motor", "Luz acesa"], correta: 1 },
+  { pergunta: "6. Radiador?", respostas: ["Resfriar motor", "Frear carro", "Amortecer impactos", "Lubrificar motor"], correta: 2 },
+  { pergunta: "7. Alternador?", respostas: ["Carregar bateria", "Lubrificar óleo", "Resfriar motor", "Controlar pneus"], correta: 3 },
+  { pergunta: "8. Freios ABS?", respostas: ["Evitar travamento", "Acelerar carro", "Ligar motor", "Economizar combustível"], correta: 0 },
+  { pergunta: "9. Baixa pressão pneus?", respostas: ["Desgaste irregular", "Mais velocidade", "Melhor desempenho", "Economia"], correta: 1 },
+  { pergunta: "10. Velas de ignição?", respostas: ["Acender mistura", "Lubrificar motor", "Resfriar radiador", "Controlar pneus"], correta: 2 },
+  { pergunta: "11. Suspensão?", respostas: ["Amortecer impactos", "Frear veículo", "Dar energia elétrica", "Lubrificar motor"], correta: 3 },
+  { pergunta: "12. Líquido arrefecimento?", respostas: ["Evitar superaquecimento", "Aumentar consumo", "Lubrificar câmbio", "Acelerar carro"], correta: 0 },
+  { pergunta: "13. Filtro combustível?", respostas: ["Evitar sujeira", "Resfriar pneus", "Controlar óleo", "Acender faróis"], correta: 1 },
+  { pergunta: "14. Catalisador?", respostas: ["Reduz poluentes", "Controlar óleo", "Regular pneus", "Lubrificar motor"], correta: 2 },
+  { pergunta: "15. Câmbio automático?", respostas: ["Trocar marchas", "Frear carro", "Resfriar motor", "Acionar faróis"], correta: 3 },
+  { pergunta: "16. Embreagem?", respostas: ["Acoplar motor", "Lubrificar motor", "Acelerar carro", "Controlar luzes"], correta: 0 },
+  { pergunta: "17. Diferencial?", respostas: ["Distribuir torque", "Aumentar velocidade", "Controlar óleo", "Frear"], correta: 1 },
+  { pergunta: "18. Fluido freio?", respostas: ["Transmitir força", "Lubrificar motor", "Resfriar pneus", "Acender faróis"], correta: 2 },
+  { pergunta: "19. Direção hidráulica?", respostas: ["Facilitar direção", "Frear carro", "Aumentar potência", "Controlar pneus"], correta: 3 },
+  { pergunta: "20. Alternador?", respostas: ["Carregar bateria", "Resfriar motor", "Lubrificar freios", "Acender faróis"], correta: 0 },
+  { pergunta: "21. Luz amarela motor?", respostas: ["Aviso leve", "Motor desligado", "Pneu vazio", "Freio acionado"], correta: 1 },
+  { pergunta: "22. Injeção eletrônica?", respostas: ["Controlar combustível", "Lubrificar óleo", "Frear automaticamente", "Acender faróis"], correta: 2 },
+  { pergunta: "23. Vazamento óleo?", respostas: ["Problema motor", "Bateria fraca", "Pneu furado", "Filtro limpo"], correta: 3 },
+  { pergunta: "24. Junta motor?", respostas: ["Evitar vazamentos", "Frear carro", "Acelerar motor", "Controlar pneus"], correta: 0 },
+  { pergunta: "25. Sensor temperatura?", respostas: ["Detectar temperatura", "Lubrificar motor", "Frear veículo", "Acionar faróis"], correta: 1 },
+],
+
+// EXAME 15 - MECÂNICA BÁSICA
+15: [
+  { pergunta: "1. Óleo motor?", respostas: ["Lubrificar peças", "Resfriar radiador", "Acender velas", "Transmitir combustível"], correta: 2 },
+  { pergunta: "2. Filtro de ar?", respostas: ["Evitar poeira", "Lubrificar motor", "Resfriar pneus", "Controlar luzes"], correta: 3 },
+  { pergunta: "3. Bateria serve para?", respostas: ["Fornecer energia elétrica", "Frear carro", "Lubrificar motor", "Resfriar radiador"], correta: 0 },
+  { pergunta: "4. Luz vermelha painel?", respostas: ["Emergência", "Motor normal", "Economia combustível", "Filtro limpo"], correta: 1 },
+  { pergunta: "5. Trocar óleo?", respostas: ["Fabricante", "Nunca", "Quando quebrar motor", "Luz acesa"], correta: 2 },
+  { pergunta: "6. Radiador?", respostas: ["Resfriar motor", "Frear carro", "Amortecer impactos", "Lubrificar motor"], correta: 3 },
+  { pergunta: "7. Alternador?", respostas: ["Carregar bateria", "Lubrificar óleo", "Resfriar motor", "Controlar pneus"], correta: 0 },
+  { pergunta: "8. Freios ABS?", respostas: ["Evitar travamento", "Acelerar carro", "Ligar motor", "Economizar combustível"], correta: 1 },
+  { pergunta: "9. Baixa pressão pneus?", respostas: ["Desgaste irregular", "Mais velocidade", "Melhor desempenho", "Economia"], correta: 2 },
+  { pergunta: "10. Velas de ignição?", respostas: ["Acender mistura", "Lubrificar motor", "Resfriar radiador", "Controlar pneus"], correta: 3 },
+  { pergunta: "11. Suspensão?", respostas: ["Amortecer impactos", "Frear veículo", "Dar energia elétrica", "Lubrificar motor"], correta: 0 },
+  { pergunta: "12. Líquido arrefecimento?", respostas: ["Evitar superaquecimento", "Aumentar consumo", "Lubrificar câmbio", "Acelerar carro"], correta: 1 },
+  { pergunta: "13. Filtro combustível?", respostas: ["Evitar sujeira", "Resfriar pneus", "Controlar óleo", "Acender faróis"], correta: 2 },
+  { pergunta: "14. Catalisador?", respostas: ["Reduz poluentes", "Controlar óleo", "Regular pneus", "Lubrificar motor"], correta: 3 },
+  { pergunta: "15. Câmbio automático?", respostas: ["Trocar marchas", "Frear carro", "Resfriar motor", "Acionar faróis"], correta: 0 },
+  { pergunta: "16. Embreagem?", respostas: ["Acoplar motor", "Lubrificar motor", "Acelerar carro", "Controlar luzes"], correta: 1 },
+  { pergunta: "17. Diferencial?", respostas: ["Distribuir torque", "Aumentar velocidade", "Controlar óleo", "Frear"], correta: 2 },
+  { pergunta: "18. Fluido freio?", respostas: ["Transmitir força", "Lubrificar motor", "Resfriar pneus", "Acender faróis"], correta: 3 },
+  { pergunta: "19. Direção hidráulica?", respostas: ["Facilitar direção", "Frear carro", "Aumentar potência", "Controlar pneus"], correta: 0 },
+  { pergunta: "20. Alternador?", respostas: ["Carregar bateria", "Resfriar motor", "Lubrificar freios", "Acender faróis"], correta: 1 },
+  { pergunta: "21. Luz amarela motor?", respostas: ["Aviso leve", "Motor desligado", "Pneu vazio", "Freio acionado"], correta: 2 },
+  { pergunta: "22. Injeção eletrônica?", respostas: ["Controlar combustível", "Lubrificar óleo", "Frear automaticamente", "Acender faróis"], correta: 3 },
+  { pergunta: "23. Vazamento óleo?", respostas: ["Problema motor", "Bateria fraca", "Pneu furado", "Filtro limpo"], correta: 0 },
+  { pergunta: "24. Junta motor?", respostas: ["Evitar vazamentos", "Frear carro", "Acelerar motor", "Controlar pneus"], correta: 1 },
+  { pergunta: "25. Sensor temperatura?", respostas: ["Detectar temperatura", "Lubrificar motor", "Frear veículo", "Acionar faróis"], correta: 2 },
+],
+
+
+
+
+
+
+
+
+
+
+
+
+};
+
+/* ============================
+   Variáveis de Controle
+============================ */
+let exameAtual = [];
+let indicePergunta = 0;
+let respostasSelecionadas = [];
+
+/* ============================
+   Funções do Exame
+============================ */
+
+function fecharExame() {
+    document.getElementById("area-exame").style.display = "none"; // esconde a caixa
+    respostasSelecionadas = []; // limpa respostas selecionadas
+    indicePergunta = 0;         // reinicia índice de pergunta
+    exameAtual = [];            // limpa exame atual
+}
+
+
+
+
+function abrirExame(id) {
+    exameAtual = exames[id];
+    indicePergunta = 0;
+    respostasSelecionadas = new Array(exameAtual.length).fill(null);
+    document.getElementById("area-exame").style.display = "block";
+    document.getElementById("resultado").style.display = "none";
+    mostrarPergunta();
+}
+
+function mostrarPergunta() {
+    let container = document.getElementById("pergunta-container");
+    container.innerHTML = "";
+
+    let p = document.createElement("h3");
+    p.textContent = `Pergunta ${indicePergunta + 1}: ${exameAtual[indicePergunta].pergunta}`;
+    container.appendChild(p);
+
+    exameAtual[indicePergunta].respostas.forEach((res, i) => {
+        let btn = document.createElement("button");
+        btn.textContent = res;
+        btn.className = "resposta";
+        btn.onclick = () => selecionarResposta(i);
+        if (respostasSelecionadas[indicePergunta] === i) {
+            btn.classList.add("resposta-selecionada");
+        }
+        container.appendChild(btn);
+    });
+}
+
+function selecionarResposta(i) {
+    respostasSelecionadas[indicePergunta] = i;
+    mostrarPergunta();
+}
+
+function proximaPergunta() {
+    if (indicePergunta < exameAtual.length - 1) {
+        indicePergunta++;
+        mostrarPergunta();
+    }
+}
+
+function voltarPergunta() {
+    if (indicePergunta > 0) {
+        indicePergunta--;
+        mostrarPergunta();
+    }
+}
+
+function terminarExame() {
+    let acertos = 0;
+    respostasSelecionadas.forEach((res, i) => {
+        if (res === exameAtual[i].correta) acertos++;
+    });
+    document.getElementById("resultado").style.display = "block";
+    document.getElementById("pontuacao").textContent = `Você acertou ${acertos} de ${exameAtual.length} perguntas.`;
+}
+</script>
+
+
+
+
+<footer style="text-align:center; margin-top:20px;">
+  <a href="https://www.hitwebcounter.com/" target="_blank">
+    <img src="https://hitwebcounter.com/counter/counter.php?page=YOUR_PAGE&style=0006&nbdigits=5&type=page&initCount=0" title="Web Counter" alt="counter" />
+  </a>
+</footer>

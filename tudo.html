@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sinais — Em Desenvolvimento</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(180deg, #0b1220, #071028);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 30px;
+      border-radius: 15px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+      animation: fadeIn 1s ease forwards;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #cbd5e1;
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 100px;
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 14px;
+      resize: none;
+      outline: none;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      margin-bottom: 15px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    .btn-whatsapp {
+      background-color: #25d366;
+      color: #000;
+    }
+
+    .btn-home {
+      background-color: #2563eb;
+      color: #fff;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    footer {
+      margin-top: 15px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🚧 AINDA EM DESENVOLVIMENTO</h1>
+    <p>Estamos a trabalhar nesta secção dos sinais de trânsito. Enquanto isso, envie uma sugestão para melhorar o site!</p>
+
+    <textarea id="sugestao" placeholder="Escreva aqui sua sugestão..."></textarea>
+
+    <div class="buttons">
+      <button class="btn btn-whatsapp" id="enviar">📩 Enviar pelo WhatsApp</button>
+      <button class="btn btn-home" onclick="window.location.href='index.html'">🏠 Voltar à página inicial</button>
+    </div>
+
+    <footer>© 2025 — Página de Sinais</footer>
+  </div>
+
+  <script>
+    document.getElementById("enviar").addEventListener("click", function() {
+      const sugestao = document.getElementById("sugestao").value.trim();
+      if (sugestao === "") {
+        alert("Por favor, escreva uma sugestão antes de enviar.");
+        return;
+      }
+
+      const numero = "258870228203"; // teu número no formato internacional (258 é o código de Moçambique)
+      const texto = encodeURIComponent("Sugestão para o site de Sinais de Trânsito:\n\n" + sugestao);
+      const url = `https://wa.me/${numero}?text=${texto}`;
+      window.open(url, "_blank");
+    });
+  </script>
+</body>
+</html>
